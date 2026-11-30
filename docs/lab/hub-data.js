@@ -15,7 +15,7 @@ run: [
   },
   { id: "slides", t: "0:05", m: 25, page: "learn", open: [], slides: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
     title: "Slides: RAG from zero",
-    you: "Listen and answer the quick questions in chat. Tokens, why a model makes things up, how meaning becomes numbers, and the RAG idea: find the right pages first, then answer.",
+    you: "Listen and answer the quick questions in chat. Tokens, why a model makes things up, and the RAG idea: find the right pages first. For chunking, embeddings and cosine similarity we open the Explainer (Learn page) and move the sliders together.",
   },
   { id: "visual", t: "0:30", m: 15, page: "learn", open: [], slides: [18],
     title: "The visual diagram: RAG, step by step",

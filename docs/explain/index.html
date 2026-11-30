@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From text to answer: chunking, embeddings, cosine similarity · DeepFlow RAG</title>
+<style>
+:root{--bg:#0B183B;--card:#12275A;--card2:#0E2050;--line:#2A4A8F;--ink:#F4F7FD;--muted:#B4C3E3;--orange:#FF9F40;--blue:#8FB3FF;--green:#4CD08A;--red:#FF7A7A;--violet:#C9A6FF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{background:linear-gradient(135deg,#05378E,#0B183B 75%);border-bottom:1px solid var(--line);padding:34px 0 26px}
+.kick{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--orange);text-transform:uppercase}
+h1{font-size:34px;line-height:1.15;margin:10px 0 8px}
+h2{font-size:26px;margin:0 0 6px;line-height:1.2}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.sub{color:var(--muted)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.num{display:inline-block;background:var(--orange);color:#0B183B;font-weight:800;border-radius:8px;padding:1px 9px;margin-right:8px;font-size:15px;vertical-align:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}h1{font-size:28px}}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+label{font-size:14px;color:var(--muted)}
+input[type=range]{width:180px;accent-color:var(--orange)}
+select,textarea,input[type=text]{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:15px}
+textarea{width:100%;min-height:120px;resize:vertical}
+button{background:var(--orange);color:#0B183B;border:0;border-radius:9px;padding:8px 14px;font:600 15px/1.2 inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--muted)}
+.callout{border-left:4px solid var(--orange);background:rgba(255,159,64,.08);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.callout.blue{border-color:var(--blue);background:rgba(143,179,255,.08)}
+.journey{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.journey a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.journey a:hover{border-color:var(--orange)}
+.arrow{color:var(--orange);font-weight:800}
+.chunks{line-height:2.1;font-size:15px}
+.chunks .c{border-radius:6px;padding:2px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chunks .ov{outline:2px dashed #fff;outline-offset:-1px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.legend span{font-size:13px;border-radius:6px;padding:2px 8px;color:#0B183B;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--card2);color:var(--muted);font-weight:600}
+td.n{font-family:ui-monospace,Consolas,monospace;text-align:right}
+.bar{height:12px;border-radius:6px;background:var(--blue)}
+.res{display:grid;grid-template-columns:30px 1fr 64px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.res.top{background:rgba(76,208,138,.09)}
+.res .s{font-family:ui-monospace,Consolas,monospace;text-align:right}
+svg text{font-family:Inter,system-ui,sans-serif}
+.arch{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:820px){.arch{grid-template-columns:1fr}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 10px}
+.flow span{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px}
+.flow span.new{border-color:var(--orange);color:var(--orange)}
+.flow i{color:var(--muted);font-style:normal}
+.tag{font-size:13px;color:var(--muted)}
+.tag b{color:var(--ink)}
+.quiz button{margin:4px 6px 4px 0}
+.fb{margin-top:8px;font-size:15px}
+.ok{color:var(--green)}.no{color:var(--red)}
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kick">DeepFlow · Session 4 · explainer</div>
+  <h1>From text to answer: chunking, embeddings and cosine similarity</h1>
+  <p class="sub">How a RAG system finds the right paragraph for your question, one step at a time. Every box below is something you can change and watch.</p>
+  <nav class="journey" aria-label="The journey">
+    <a href="#chunk">📄 Documents</a><span class="arrow">→</span>
+    <a href="#chunk">✂️ 1 · Chunks</a><span class="arrow">→</span>
+    <a href="#embed">🔢 2 · Embeddings</a><span class="arrow">→</span>
+    <a href="#cosine">📐 3 · Cosine similarity</a><span class="arrow">→</span>
+    <a href="#search">🔎 4 · Top-k search</a><span class="arrow">→</span>
+    <a href="#arch">🧠 5 · The LLM, and 8 ways to wire it</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- ───────────────────────── 1 · CHUNKING ───────────────────────── -->
+<section id="chunk">
+  <h2><span class="num">1</span>Chunking: cut the documents into pieces</h2>
+  <p class="sub">An LLM can't read your whole library for every question, and a search works better on small pieces. So, once, before any question arrives, we cut every document into <b>chunks</b>.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Try it</h3>
+      <div class="row" style="margin:6px 0 10px">
+        <label for="cStrat">Method</label>
+        <select id="cStrat">
+          <option value="words">Fixed size (N words)</option>
+          <option value="sent">Sentences, grouped up to N words</option>
+          <option value="para">Paragraphs (one article = one chunk)</option>
+        </select>
+      </div>
+      <div class="row"><label for="cSize">Chunk size</label><input type="range" id="cSize" min="10" max="120" value="40"><b class="mono" id="cSizeV">40</b> words</div>
+      <div class="row"><label for="cOv">Overlap</label><input type="range" id="cOv" min="0" max="30" value="8"><b class="mono" id="cOvV">8</b> words</div>
+      <p class="tag" style="margin-top:8px" id="cStat"></p>
+      <details><summary class="tag">Edit the text</summary><textarea id="cText"></textarea></details>
+    </div>
+    <div class="card">
+      <h3>What each method does</h3>
+      <p><b>Fixed size:</b> every N words, no matter where sentences end. Simple and fast, but it can cut a rule in half.</p>
+      <p><b>Sentences:</b> keeps whole sentences and fills a chunk up to N words. Fewer broken facts.</p>
+      <p><b>Paragraphs / structure:</b> follows the document's own sections (here, one Article each). Great when the document is well organised.</p>
+      <p><b>Overlap</b> repeats the last words of a chunk at the start of the next one, so a fact that sits on a border is still whole in at least one chunk. <span class="pill">dashed outline = repeated words</span></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="legend" id="cLegend"></div>
+    <div class="chunks" id="cOut"></div>
+  </div>
+  <div class="callout"><b>The trade-off.</b> Small chunks are precise but can lose context (“within 48 hours” without “justify an absence”). Big chunks keep context but carry noise, and every word you send to the LLM costs time and money. Most teams start around 200–500 tokens with 10–20% overlap, then <b>measure</b> (Hit@3, Recall@3) and adjust.</div>
+</section>
+
+<!-- ───────────────────────── 2 · EMBEDDINGS ───────────────────────── -->
+<section id="embed">
+  <h2><span class="num">2</span>Embeddings: turn each chunk into a list of numbers</h2>
+  <p class="sub">A computer can't compare meanings directly. An <b>embedding model</b> reads a text and returns a <b>vector</b>: a list of numbers, the text's coordinates on a “map of meaning”. Texts that mean similar things get similar numbers, even with no word in common.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>A toy embedding you can read</h3>
+      <p>Real models use 384 to 3,072 numbers that nobody can name. To <i>see</i> the idea, this page uses 6 numbers, one per topic. Each number counts how strongly the text talks about that topic (including French words).</p>
+      <label for="eText">Type any sentence</label>
+      <input type="text" id="eText" style="width:100%;margin:6px 0 10px" value="When is the rattrapage exam?">
+      <div id="eVec"></div>
+      <p class="tag" style="margin-top:8px">“rattrapage” and “retake” both push the <b>exams</b> number up. That's why meaning search finds a chunk that uses different words from your question.</p>
+    </div>
+    <div class="card">
+      <h3>The map of meaning</h3>
+      <svg id="eMap" viewBox="0 0 420 330" width="100%" role="img" aria-label="Chunks placed on a map by topic, with your sentence as an orange dot"></svg>
+      <p class="tag">Each grey dot is a chunk; the orange dot is your sentence. Close on the map = similar meaning. (A real model's map has hundreds of directions; this is a flattened picture of the 6 toy ones.)</p>
+    </div>
+  </div>
+  <div class="callout blue"><b>Two rules that break RAG when forgotten.</b> 1) The question must be embedded with the <b>same model</b> as the chunks, or they land on different maps. 2) Embeddings capture meaning, not exact strings: for codes like <span class="mono">NET-503</span>, add keyword search (BM25) next to them. That combination is called <b>hybrid search</b>.</div>
+</section>
+
+<!-- ───────────────────────── 3 · COSINE ───────────────────────── -->
+<section id="cosine">
+  <h2><span class="num">3</span>Cosine similarity: how close are two vectors?</h2>
+  <p class="sub">Think of each vector as an arrow from the centre of the map. <b>Cosine similarity</b> looks only at the <b>angle</b> between two arrows, not their length.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Turn the arrow</h3>
+      <svg id="cosSvg" viewBox="0 0 320 240" width="100%" role="img" aria-label="Two arrows and the angle between them"></svg>
+      <div class="row"><label for="ang">Angle</label><input type="range" id="ang" min="0" max="180" value="35"><b class="mono" id="angV">35°</b></div>
+      <div class="row"><label for="len">Length of B</label><input type="range" id="len" min="30" max="100" value="100"><b class="mono" id="lenV">1.0</b></div>
+    </div>
+    <div class="card">
+      <h3>Read the number</h3>
+      <p style="font-size:30px;margin:0" class="mono" id="cosV">0.82</p>
+      <p id="cosWord" class="sub"></p>
+      <table style="margin-top:8px">
+        <tr><th>cos = 1</th><td>same direction: same meaning</td></tr>
+        <tr><th>cos ≈ 0</th><td>90°: unrelated</td></tr>
+        <tr><th>cos = −1</th><td>opposite directions (rare with text)</td></tr>
+      </table>
+      <p class="tag" style="margin-top:10px">Shrink arrow B: the cosine doesn't change, because a long chunk and a short chunk about the same thing should still match. <b>Dot product</b> would grow with length; <b>Euclidean distance</b> measures the gap between arrow tips. If vectors are normalised to length 1, cosine and dot product give the same ranking.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>The formula, worked out with real numbers</h3>
+    <p class="mono" style="font-size:17px">cos(A, B) = (A · B) ÷ (|A| × |B|)</p>
+    <p class="tag">A · B = multiply the numbers position by position and add them up. |A| = the length of A = √(sum of its numbers squared).</p>
+    <div class="row" style="margin:8px 0"><label for="wQ">Question</label><input type="text" id="wQ" value="Can I resit the exam if I lose my scholarship?" style="min-width:240px"><label for="wC">Chunk</label><select id="wC"></select></div>
+    <div id="worked"></div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 4 · SEARCH ───────────────────────── -->
+<section id="search">
+  <h2><span class="num">4</span>Search: score every chunk, keep the top k</h2>
+  <p class="sub">When a question arrives: embed it (same model), compute its cosine with every chunk vector, sort, and send the <b>top k</b> chunks to the LLM with the question. A vector database (Qdrant, FAISS, Chroma, pgvector…) does this fast for millions of chunks, using an index such as <b>HNSW</b> so it doesn't have to compare with every single one.</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:8px">
+      <label for="sQ">Question</label><input type="text" id="sQ" value="Can I borrow books from the bibliothèque?" style="flex:1;min-width:240px">
+      <label for="sK">k</label><input type="range" id="sK" min="1" max="6" value="3" style="width:110px"><b class="mono" id="sKV">3</b>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <span class="tag">Try:</span>
+      <button class="ghost" data-q="When is the rattrapage session?">rattrapage</button>
+      <button class="ghost" data-q="My wifi password expired">wifi password</button>
+      <button class="ghost" data-q="How long is the stage in 4th year?">stage (FR)</button>
+      <button class="ghost" data-q="What is the official color of the faculty?">not in the docs</button>
+    </div>
+    <div id="sOut"></div>
+    <p class="tag" id="sNote" style="margin-top:8px"></p>
+  </div>
+  <div class="callout">This is the exact moment the workshop's main question comes from. If the needed chunk is <b>not</b> in the top k, the LLM never sees the fact: a <b>retrieval failure</b>. If it <b>is</b> there and the answer is still wrong: a <b>generation failure</b>.</div>
+</section>
+
+<!-- ───────────────────────── 5 · ARCHITECTURES ───────────────────────── -->
+<section id="arch">
+  <h2><span class="num">5</span>Eight ways to wire a RAG system</h2>
+  <p class="sub">Steps 1–4 are <b>Naive RAG</b>, the base of everything. The other seven change <span style="color:var(--orange)">one part</span> of it to fix a specific weakness. Start naive, measure, and only add a piece when your numbers show the problem it fixes.</p>
+  <div class="arch" id="archList"></div>
+
+  <div class="card quiz" style="margin-top:18px">
+    <h3>Which one would you pick?</h3>
+    <div id="pick"></div>
+  </div>
+</section>
+
+<!-- ───────────────────────── CHECK ───────────────────────── -->
+<section id="check" style="border-bottom:0">
+  <h2>Check yourself (not graded)</h2>
+  <div class="card quiz" id="selfcheck"></div>
+</section>
+
+</main>
+<footer><div class="wrap">DeepFlow AI club × Pie &amp; AI · GenAI Session 4 · The toy embedding on this page is a teaching device; the workshop's Practice Lab and notebooks use real BM25 and real embedding models. Documents are the workshop's practice faculty documents.</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ── 1 · chunking ─────────────────────────────────────────────── */
+const SAMPLE = `Article 1 - Attendance
+Attendance at lab sessions (practical work) is mandatory. Any absence must be justified within 48 hours through the student portal, with a supporting document. A student with more than three unjustified absences in the lab sessions of a module is barred from the final exam of that module and must sit the retake session.
+
+Article 2 - Final-year project
+The final-year project (PFE) is carried out in pairs, unless the department grants an exceptional authorization for an individual project. The project topic must be validated by the academic supervisor before 31 October. A change of topic after this date requires a written request to the head of department.
+
+Article 3 - Internship
+The mandatory fourth-year internship lasts a minimum of six weeks. It can take place in a company, a public institution or a research laboratory, in Tunisia or abroad. The internship report must be submitted before the date announced by the department.`;
+const COLORS = ["#FFB870", "#8FB3FF", "#7EE0A8", "#E6A6FF", "#FFE07A", "#FF9C9C", "#7FE3E3", "#C8D2E8"];
+$("cText").value = SAMPLE;
+
+function makeChunks(text, strat, size, ov) {
+  // returns [{start, end}] in word indexes over text.split(/\s+/)
+  const words = text.split(/\s+/).filter(Boolean);
+  const out = [];
+  if (strat === "words") {
+    let s = 0;
+    while (s < words.length) { out.push({ s, e: Math.min(words.length, s + size) }); if (s + size >= words.length) break; s += Math.max(1, size - ov); }
+    return { words, out };
+  }
+  // sentence or paragraph units, as word ranges
+  const units = [];
+  let idx = 0;
+  const pieces = strat === "para" ? text.split(/\n\s*\n/) : text.split(/(?<=[.!?])\s+|\n+/);
+  for (const p of pieces) { const n = p.split(/\s+/).filter(Boolean).length; if (n) { units.push({ s: idx, e: idx + n }); idx += n; } }
+  if (strat === "para") return { words, out: units };
+  let cur = null;
+  for (const u of units) {
+    if (cur && u.e - cur.s <= size) cur.e = u.e;
+    else { if (cur) out.push(cur); cur = { s: u.s, e: u.e }; }
+  }
+  if (cur) out.push(cur);
+  // overlap: start each chunk ov words earlier (never before the previous chunk's start)
+  for (let i = 1; i < out.length; i++) out[i].s = Math.max(out[i - 1].s + 1, out[i].s - ov);
+  return { words, out };
+}
+
+function renderChunks() {
+  const strat = $("cStrat").value, size = +$("cSize").value, ov = Math.min(+$("cOv").value, size - 1);
+  $("cSizeV").textContent = size; $("cOvV").textContent = ov;
+  $("cSize").disabled = strat === "para"; $("cOv").disabled = strat === "para";
+  const { words, out } = makeChunks($("cText").value, strat, size, ov);
+  // owner = first chunk covering the word; overlap = covered by 2+
+  const owner = new Array(words.length).fill(-1), cover = new Array(words.length).fill(0);
+  out.forEach((c, i) => { for (let w = c.s; w < c.e; w++) { cover[w]++; if (owner[w] < 0) owner[w] = i; } });
+  // paint each word with the colour of the LATEST chunk covering it, outline if repeated
+  const latest = new Array(words.length).fill(-1);
+  out.forEach((c, i) => { for (let w = c.s; w < c.e; w++) latest[w] = i; });
+  let html = "", open = null;
+  words.forEach((w, i) => {
+    const key = latest[i] + (cover[i] > 1 ? "o" : "");
+    if (key !== open) { if (open !== null) html += "</span> "; html += `<span class="c${cover[i] > 1 ? " ov" : ""}" style="background:${COLORS[latest[i] % COLORS.length]};color:#0B183B">`; open = key; }
+    else html += " ";
+    html += esc(w);
+  });
+  if (open !== null) html += "</span>";
+  $("cOut").innerHTML = html;
+  $("cLegend").innerHTML = out.map((c, i) => `<span style="background:${COLORS[i % COLORS.length]}">chunk ${i + 1} · ${c.e - c.s} words</span>`).join("");
+  const repeated = cover.filter(x => x > 1).length;
+  $("cStat").innerHTML = `<b>${out.length}</b> chunks from ${words.length} words · ${repeated} words repeated by overlap`;
+}
+["cStrat", "cSize", "cOv", "cText"].forEach(id => $(id).addEventListener("input", renderChunks));
+renderChunks();
+
+/* ── toy embedding: 6 named topics ────────────────────────────── */
+const TOPICS = [
+  { name: "exams", color: "#FFB870", words: "exam exams retake rattrapage session sessions grade grades capped final module modules examen examens note notes resit absence absences attendance" },
+  { name: "projects", color: "#7EE0A8", words: "internship internships stage project projects pfe pairs supervisor defense defenses report company jury topic" },
+  { name: "library", color: "#8FB3FF", words: "library bibliothèque bibliotheque book books borrow borrowing loan loans livre livres renew reading room study" },
+  { name: "IT", color: "#E6A6FF", words: "wifi password account accounts portal net 503 auth 401 error device devices gpu cluster email login internet réseau" },
+  { name: "housing", color: "#7FE3E3", words: "housing residence dorm room bus transport shuttle logement foyer rent campus parking" },
+  { name: "money", color: "#FFE07A", words: "scholarship scholarships fee fees bourse frais pay payment tuition money grant cost" },
+];
+const VOCAB = TOPICS.map(t => new Set(t.words.split(/\s+/)));
+const tok = s => (s.toLowerCase().normalize("NFC").match(/[a-zà-ÿ0-9]+/g) || []);
+function embed(text) {
+  const v = new Array(TOPICS.length).fill(0);
+  for (const w of tok(text)) TOPICS.forEach((t, i) => { if (VOCAB[i].has(w)) v[i] += 1; });
+  return v;
+}
+const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+const norm = a => Math.sqrt(dot(a, a));
+const cosine = (a, b) => (norm(a) && norm(b)) ? dot(a, b) / (norm(a) * norm(b)) : 0;
+
+const CHUNKS = [
+  { src: "academic_regulations", text: "A student with more than three unjustified absences in the lab sessions of a module is barred from the final exam and must sit the retake session." },
+  { src: "events_calendar", text: "Retake exams (rattrapage) are held from 5 to 16 July 2027. Results of the retake session are published at the end of July." },
+  { src: "academic_regulations", text: "The mandatory fourth-year internship lasts a minimum of six weeks, in a company, a public institution or a research laboratory." },
+  { src: "academic_regulations", text: "The final-year project (PFE) is carried out in pairs, and the topic must be validated by the academic supervisor before 31 October." },
+  { src: "library_services", text: "With a valid student card you can borrow up to five books at the same time, for 14 days. A loan can be renewed twice online." },
+  { src: "it_services", text: "AUTH-401: your password has expired. Reset it on the self-service portal, then reconnect to the campus wifi." },
+  { src: "housing_transport", text: "The university residence offers shared rooms; a free shuttle bus runs between the residence and the campus every 30 minutes." },
+  { src: "scholarships_fees", text: "Merit scholarships cover the registration fees; the application closes on 15 November through the student portal." },
+];
+CHUNKS.forEach(c => { c.v = embed(c.text); });
+
+/* map: each topic is a direction; a vector is placed at the weighted mean of its topic directions */
+const DIR = TOPICS.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / TOPICS.length; return [Math.cos(a), Math.sin(a)]; });
+function place(v) {
+  const n = norm(v); if (!n) return [0, 0];
+  let x = 0, y = 0; v.forEach((w, i) => { x += DIR[i][0] * w / n; y += DIR[i][1] * w / n; });
+  return [x, y];
+}
+function drawMap(q) {
+  const W = 420, H = 330, cx = 210, cy = 165, R = 125, P = R * 0.74;   // P: dots stay inside the labels
+  let s = `<rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#0E2050"/>`;
+  TOPICS.forEach((t, i) => {
+    const [dx, dy] = DIR[i];
+    s += `<line x1="${cx}" y1="${cy}" x2="${cx + dx * R}" y2="${cy + dy * R}" stroke="${t.color}" stroke-opacity=".35" stroke-dasharray="3 4"/>`;
+    s += `<text x="${cx + dx * (R + 18)}" y="${cy + dy * (R + 18) + 4}" fill="${t.color}" font-size="13" text-anchor="middle" font-weight="600">${t.name}</text>`;
+  });
+  CHUNKS.forEach((c, i) => {
+    const [x, y] = place(c.v);
+    s += `<circle cx="${cx + x * P}" cy="${cy + y * P}" r="6" fill="#C8D2E8"><title>${esc(c.text)}</title></circle>`;
+    s += `<text x="${cx + x * P + 9}" y="${cy + y * P + 4}" fill="#B4C3E3" font-size="12">#${i + 1}</text>`;
+  });
+  if (norm(q)) { const [x, y] = place(q); s += `<circle cx="${cx + x * P}" cy="${cy + y * P}" r="9" fill="#FF9F40" stroke="#fff" stroke-width="2"><title>your sentence</title></circle>`; }
+  else s += `<text x="${cx}" y="${H - 14}" fill="#FF9F40" font-size="13" text-anchor="middle">no topic words found: your sentence sits at the centre</text>`;
+  $("eMap").innerHTML = s;
+}
+function vecHtml(v) {
+  return `<table><tr>${TOPICS.map(t => `<th style="color:${t.color}">${t.name}</th>`).join("")}</tr><tr>${v.map(x => `<td class="n">${x}</td>`).join("")}</tr></table>`;
+}
+function renderEmbed() { const v = embed($("eText").value); $("eVec").innerHTML = `<p class="tag" style="margin:0 0 4px">Its vector:</p>` + vecHtml(v); drawMap(v); }
+$("eText").addEventListener("input", renderEmbed);
+renderEmbed();
+
+/* ── 3 · cosine ───────────────────────────────────────────────── */
+function renderCos() {
+  const a = +$("ang").value, L = +$("len").value / 100;
+  $("angV").textContent = a + "°"; $("lenV").textContent = L.toFixed(1);
+  const ox = 150, oy = 175, R = 125, rad = a * Math.PI / 180;
+  const bx = ox + Math.cos(rad) * R * L, by = oy - Math.sin(rad) * R * L;
+  const arcR = 34, ax2 = ox + Math.cos(rad) * arcR, ay2 = oy - Math.sin(rad) * arcR;
+  const cosv = Math.cos(rad);
+  $("cosSvg").innerHTML = `
+    <defs><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9F40"/></marker>
+    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8FB3FF"/></marker></defs>
+    <rect width="320" height="240" rx="12" fill="#0E2050"/>
+    <line x1="${ox}" y1="${oy}" x2="${ox + R}" y2="${oy}" stroke="#FF9F40" stroke-width="4" marker-end="url(#ma)"/>
+    <line x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" stroke="#8FB3FF" stroke-width="4" marker-end="url(#mb)"/>
+    <path d="M ${ox + arcR} ${oy} A ${arcR} ${arcR} 0 0 0 ${ax2} ${ay2}" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <text x="${ox + R}" y="${oy + 26}" fill="#FF9F40" font-size="14" font-weight="700" text-anchor="end">A (question)</text>
+    <text x="${bx > 220 ? bx - 6 : bx + 6}" y="${Math.max(18, by - 10)}" fill="#8FB3FF" font-size="14" font-weight="700" text-anchor="${bx > 220 ? "end" : "start"}">B (chunk)</text>
+    <text x="${ox + 40}" y="${oy - 12}" fill="#fff" font-size="13">${a}°</text>`;
+  $("cosV").textContent = cosv.toFixed(2);
+  $("cosWord").textContent = cosv > 0.9 ? "Very similar: almost the same direction." : cosv > 0.6 ? "Related: a good candidate." : cosv > 0.2 ? "Weakly related." : cosv > -0.2 ? "Unrelated: about 90°." : "Pointing away from each other.";
+}
+["ang", "len"].forEach(id => $(id).addEventListener("input", renderCos));
+renderCos();
+
+/* worked example */
+$("wC").innerHTML = CHUNKS.map((c, i) => `<option value="${i}">#${i + 1} ${esc(c.text.slice(0, 42))}…</option>`).join("");
+$("wC").value = "1";
+function renderWorked() {
+  const q = embed($("wQ").value), c = CHUNKS[+$("wC").value].v;
+  const prods = q.map((x, i) => x * c[i]);
+  const d = dot(q, c), nq = norm(q), nc = norm(c), cs = cosine(q, c);
+  $("worked").innerHTML = `
+    <table>
+      <tr><th></th>${TOPICS.map(t => `<th style="color:${t.color}">${t.name}</th>`).join("")}<th>result</th></tr>
+      <tr><th>Question A</th>${q.map(x => `<td class="n">${x}</td>`).join("")}<td class="n">|A| = √(${q.map(x => x * x).join("+")}) = ${nq.toFixed(2)}</td></tr>
+      <tr><th>Chunk B</th>${c.map(x => `<td class="n">${x}</td>`).join("")}<td class="n">|B| = √(${c.map(x => x * x).join("+")}) = ${nc.toFixed(2)}</td></tr>
+      <tr><th>A × B</th>${prods.map(x => `<td class="n">${x}</td>`).join("")}<td class="n">A · B = ${d}</td></tr>
+    </table>
+    <p class="mono" style="margin-top:10px;font-size:16px">cos = ${d} ÷ (${nq.toFixed(2)} × ${nc.toFixed(2)}) = <b style="color:var(--orange)">${(nq && nc) ? cs.toFixed(2) : "0 (one vector is all zeros)"}</b></p>`;
+}
+["wQ", "wC"].forEach(id => $(id).addEventListener("input", renderWorked));
+renderWorked();
+
+/* ── 4 · search ───────────────────────────────────────────────── */
+function renderSearch() {
+  const q = embed($("sQ").value), k = +$("sK").value;
+  $("sKV").textContent = k;
+  const ranked = CHUNKS.map((c, i) => ({ i, c, s: cosine(q, c.v) })).sort((a, b) => b.s - a.s);
+  $("sOut").innerHTML = ranked.map((r, n) => `
+    <div class="res ${n < k && r.s > 0 ? "top" : ""}"><b class="mono">#${r.i + 1}</b>
+      <div><div>${esc(r.c.text)}</div><div class="tag">${r.c.src}.txt ${n < k && r.s > 0 ? "· <b style='color:var(--green)'>sent to the LLM</b>" : ""}</div>
+      <div class="bar" style="width:${Math.max(2, r.s * 100)}%;margin-top:4px"></div></div>
+      <span class="s">${r.s.toFixed(2)}</span></div>`).join("");
+  $("sNote").textContent = !norm(q)
+    ? "Nothing matched any topic: every score is 0. A good system should answer “I don't know” here instead of guessing. Real embeddings would still return the nearest chunks, which is why a similarity threshold matters."
+    : (() => { const sent = ranked.slice(0, k).filter(r => r.s > 0).length; return `${sent} chunk${sent === 1 ? "" : "s"} (green) go${sent === 1 ? "es" : ""} to the LLM with your question${sent < k ? ` (only ${sent} scored above 0, so fewer than k = ${k})` : ""}. Everything else is invisible to it.`; })();
+}
+["sQ", "sK"].forEach(id => $(id).addEventListener("input", renderSearch));
+document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => { $("sQ").value = b.dataset.q; renderSearch(); }));
+renderSearch();
+
+/* ── 5 · architectures ────────────────────────────────────────── */
+const ARCH = [
+  { n: "Naive RAG", flow: ["Question", "Embed", "Vector DB", "Top-k chunks", "Prompt", "LLM"], neu: [],
+    idea: "Exactly steps 1–4 on this page, then the LLM answers from the top chunks.",
+    use: "Your starting point, and often enough.", risk: "Fails when the question's words or meaning don't match the chunks well.", ours: "What the Python Practice notebook builds." },
+  { n: "Multimodal RAG", flow: ["Question", "Embed", "Vector DB (text + images + tables)", "Top-k", "Prompt", "LLM"], neu: [2],
+    idea: "The documents include images, diagrams, tables or audio, embedded so they share one map with text.",
+    use: "Manuals with screenshots, slides, scanned forms, product photos.", risk: "Image embeddings and captions can miss small details like numbers." },
+  { n: "HyDE", flow: ["Question", "LLM writes a fake answer", "Embed the fake answer", "Vector DB", "Top-k", "LLM"], neu: [1, 2],
+    idea: "Hypothetical Document Embeddings: an answer-shaped text lands closer to real answer chunks than a short question does.",
+    use: "Short or vague questions.", risk: "If the fake answer is wrong, it can steer the search the wrong way; one extra LLM call." },
+  { n: "Corrective RAG", flow: ["Question", "Retrieve", "Grade the chunks", "Good? use them / Bad? rewrite or web search", "LLM"], neu: [2, 3],
+    idea: "A checker scores the retrieved chunks before answering; weak results trigger a better query or another source.",
+    use: "When your documents are incomplete and a wrong answer is costly.", risk: "Slower; web results bring their own errors." },
+  { n: "Graph RAG", flow: ["Documents", "Extract entities + relations", "Knowledge graph", "Graph search", "LLM"], neu: [1, 2, 3],
+    idea: "Builds a graph of things and how they relate (student → module → exam), and follows the links.",
+    use: "Multi-step questions: “which rules apply to a 4th-year student on exchange?”", risk: "Building and updating the graph costs time and LLM calls." },
+  { n: "Hybrid RAG", flow: ["Question", "Vector search + graph search", "Merge both contexts", "LLM"], neu: [1, 2],
+    idea: "In this diagram, “hybrid” means vector DB + knowledge graph together.",
+    use: "Questions that need both a passage and a relationship.", risk: "Two systems to maintain.",
+    ours: "Careful: in the lab, “hybrid search” means BM25 keywords + embeddings. Same word, different combination." },
+  { n: "Adaptive RAG", flow: ["Question", "Router: retrieve or not? which search?", "Vector / graph / keyword / none", "LLM"], neu: [1, 2],
+    idea: "A router picks the cheapest path that works: answer directly, or choose the right search.",
+    use: "Mixed traffic: small talk, simple facts, hard multi-step questions.", risk: "A wrong routing decision skips the evidence." },
+  { n: "Agentic RAG", flow: ["Question", "Agent plans", "Tools: search, DBs, APIs, other agents (often via MCP)", "Memory", "LLM"], neu: [1, 2, 3],
+    idea: "An agent decides what to look up, in which order, checks results, and loops until it has enough.",
+    use: "Research-style tasks across many sources.", risk: "Slowest and costliest, and hardest to evaluate: log every step." },
+];
+$("archList").innerHTML = ARCH.map((a, i) => `
+  <div class="card"><h3>${i + 1} · ${a.n}</h3>
+    <div class="flow">${a.flow.map((f, j) => `<span class="${a.neu.includes(j) ? "new" : ""}">${esc(f)}</span>`).join("<i>→</i>")}</div>
+    <p style="margin-bottom:6px">${esc(a.idea)}</p>
+    <p class="tag" style="margin:0"><b>Use when:</b> ${esc(a.use)}</p>
+    <p class="tag" style="margin:0"><b>Watch out:</b> ${esc(a.risk)}</p>
+    ${a.ours ? `<p class="tag" style="margin:6px 0 0;color:var(--orange)">${esc(a.ours)}</p>` : ""}
+  </div>`).join("");
+
+/* quizzes (not graded, checked in the page) */
+function quiz(host, items) {
+  host.innerHTML = items.map((it, i) => `<div style="margin:0 0 14px"><p style="margin:0 0 4px"><b>${i + 1}.</b> ${esc(it.q)}</p>
+    <div>${it.o.map((o, j) => `<button class="ghost" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb" id="${host.id}-fb${i}"></div></div>`).join("");
+  host.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const it = items[+b.dataset.i], ok = +b.dataset.j === it.a;
+    $(`${host.id}-fb${b.dataset.i}`).innerHTML = ok ? `<span class="ok">✅ Yes.</span> ${esc(it.why)}` : `<span class="no">❌ Not this one.</span> Try again.`;
+  }));
+}
+quiz($("pick"), [
+  { q: "Students type 3-word questions like “retake dates?” and search keeps missing.", o: ["HyDE", "Graph RAG", "Multimodal RAG"], a: 0, why: "A fake full answer is a better search key than 3 words." },
+  { q: "Your handbook is half screenshots of forms.", o: ["Adaptive RAG", "Multimodal RAG", "Corrective RAG"], a: 1, why: "The evidence is in images, so they need to be searchable too." },
+  { q: "“Which rules apply to a 4th-year exchange student with a scholarship?” crosses 3 documents.", o: ["Naive RAG", "Graph RAG", "HyDE"], a: 1, why: "Following relations between entities is what graphs are for." },
+  { q: "Half the chat is “hi” and “thanks”; retrieving for those wastes money.", o: ["Adaptive RAG", "Agentic RAG", "Hybrid RAG"], a: 0, why: "A router can skip retrieval when it isn't needed." },
+]);
+$("selfcheck").id = "selfcheck";
+quiz($("selfcheck"), [
+  { q: "Why do we add overlap between chunks?", o: ["To make chunks bigger", "So a fact on a border is whole in at least one chunk", "Because the LLM needs it"], a: 1, why: "Overlap protects facts that sit where one chunk ends and the next begins." },
+  { q: "What does an embedding model return for a chunk?", o: ["A summary", "A list of numbers (a vector)", "A list of keywords"], a: 1, why: "Similar meanings get similar vectors." },
+  { q: "Two vectors point in the same direction, but one is twice as long. Cosine similarity?", o: ["0.5", "1", "2"], a: 1, why: "Cosine only looks at the angle, and the angle is 0°." },
+  { q: "The right chunk was ranked 5th and k = 3. What kind of failure is it?", o: ["Retrieval failure", "Generation failure"], a: 0, why: "The fact never reached the LLM. Try a bigger k, other chunk sizes or hybrid search." },
+]);
+</script>
+</body>
+</html>

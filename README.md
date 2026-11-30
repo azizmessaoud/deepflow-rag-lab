@@ -18,6 +18,7 @@ Every AI engineering idea in this workshop comes with one moment from real life 
 |---|---|---|
 | Workshop guide: what RAG is, when to use it, pipeline, design trade-offs and troubleshooting | [RAG_WORKSHOP_GUIDE.md](RAG_WORKSHOP_GUIDE.md) | students and facilitators |
 | **Practice Lab**: join with the class code, plan, 5 Stations, simulator and visual | [docs/lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) | everyone, during the session and after |
+| **Explained**: chunking, embeddings, cosine similarity, top-k search and the 8 RAG architectures, with sliders | [docs/explain](https://azizmessaoud.github.io/deepflow-rag-lab/explain/) | everyone, during the slides and after |
 | RAG, step by step (pipeline + stack recommender) | [docs/visual](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) | everyone |
 | RAG under the microscope (simulator) | [docs/simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) | everyone |
 | Notebooks with their outputs | [site/notebooks](https://azizmessaoud.github.io/deepflow-rag-lab/notebooks/) | everyone, to read before running |
