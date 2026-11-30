@@ -8,7 +8,7 @@ Every AI engineering idea in this workshop comes with one moment from real life 
 
 **The one skill to leave with:** look at a bad answer and say whether it is a **retrieval failure** (the needed fact never came back) or a **generation failure** (the fact came back and the model ignored or changed it), and point to the evidence.
 
-**Default path:** the simulator and the five Stations, in the browser, no key needed. The Team Notebook is optional depth for teams with a coder and a working API key.
+**The 2-hour session, in order:** slides → the visual diagram (RAG, step by step) → the lab, Station by Station → Python practice in Colab (no key) → Kahoot → finishing block. Everything is free: GitHub Pages, Google Colab and Kahoot's free plan. Students join the Practice Lab with a class code said live, so the teacher's results sheet records their Station and notebook scores. The goal: the class averages at least 70% on the closing Kahoot.
 
 <p align="center"><img src="assets/rag-step-by-step.gif" width="760" alt="The RAG pipeline building itself step by step"></p>
 
@@ -16,13 +16,14 @@ Every AI engineering idea in this workshop comes with one moment from real life 
 
 | What | Link | Who |
 |---|---|---|
-| **Live Lab**: join, 5 Stations, live leaderboard, Wall | [DeepFlow RAG Live Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) | everyone, during the session |
 | Workshop guide: what RAG is, when to use it, pipeline, design trade-offs and troubleshooting | [RAG_WORKSHOP_GUIDE.md](RAG_WORKSHOP_GUIDE.md) | students and facilitators |
-| **Practice Lab**: the same Stations, simulator and visual, progress kept in your browser | [docs/lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) | anyone, any time |
+| **Practice Lab**: join with the class code, plan, 5 Stations, simulator and visual | [docs/lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) | everyone, during the session and after |
 | RAG, step by step (pipeline + stack recommender) | [docs/visual](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) | everyone |
 | RAG under the microscope (simulator) | [docs/simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) | everyone |
 | Notebooks with their outputs | [site/notebooks](https://azizmessaoud.github.io/deepflow-rag-lab/notebooks/) | everyone, to read before running |
-| **Team Notebook** (optional depth) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Team_Notebook.ipynb) | a team with a coder and a working key |
+| **Python Practice** (no key): build a tiny search, Hit@3, Recall@3, diagnose two wrong answers, 7 auto-checks | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb) | everyone, at 1:20 |
+| RAG from scratch in 5 steps (the live build, no key) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) | the presenter at 0:32, anyone after |
+| **Team Notebook** (fast finishers, needs a free key) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Team_Notebook.ipynb) | a team with a coder and a working key |
 | RAG on your laptop with Groq: Session 3's `main.py` plus retrieval and scoring, same `.env` key | [groq_rag/](groq_rag/) | anyone who did Session 3 |
 | **Production Notebook** (LangChain, Qdrant, reranking, Ragas-style metrics) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Production_Lab.ipynb) | engineers |
 

@@ -24,6 +24,7 @@ async function save() {
   if (window.__PRACTICE && me) {
     try { localStorage.setItem("dflab-me", JSON.stringify(me)); }
     catch { $("tMsg").textContent = "Browser storage is unavailable; your progress may not survive refresh."; }
+    if (window.Collect && window.Collect.enabled) window.Collect.push(me, tuneBest);
     return;
   }
   if (!db || !uid || !me) return;
@@ -54,10 +55,21 @@ function renderMe() {
 function renderBanners() {
   const b = $("banners");
   let html = "";
-  if (window.__PRACTICE) html += `<div class="banner warn"><b>Practice Lab: self-guided.</b> Exercises are not graded here. Your answers and tuning history stay in this browser; during the session, use the Live Lab for team activities.</div>`;
+  const C = window.Collect;
+  if (window.__PRACTICE && C && C.enabled && me && me.code) {
+    const s = C.state;
+    const txt = s === "sent" ? "saved to the class results"
+      : s === "sending" || s === "pending" ? "sending to the class results…"
+      : s.startsWith("error:") ? `not sent: ${s.slice(6)} <button class="sm ghost" id="resend">Send again</button>`
+      : "connected to the class results";
+    html += `<div class="banner ${s.startsWith("error:") ? "err" : "warn"}"><b>Class session.</b> Your first name, team and answers go to the teacher's results sheet. <span class="mono">${txt}</span></div>`;
+  }
+  else if (window.__PRACTICE) html += `<div class="banner warn"><b>Practice Lab: self-guided.</b> Exercises are not graded here. Your answers and tuning history stay in this browser.</div>`;
   else if (!db) html += `<div class="banner err"><b>No shared database in this view.</b> Use the local practice exercises and record your reasoning.</div>`;
   else if (writeBlocked) html += `<div class="banner warn"><b>Your account can read this lab but not write to it.</b> Work through the exercises and keep your notes locally.</div>`;
   b.innerHTML = html;
+  const rs = $("resend");
+  if (rs) rs.onclick = () => { C.push(me, tuneBest); C.flush(); };
 }
 
 /* ── station 1 · diagnose ──────────────────────────────────────── */
@@ -367,11 +379,26 @@ function renderAll() {
 (async function boot() {
   $("boot").hidden = true; $("app").hidden = false;
   me = blank();
+  if (window.Collect) {
+    window.Collect.onState(renderBanners);
+    if (window.__PRACTICE && window.Collect.enabled) $("jCodeBox").hidden = false;
+  }
   renderAll();
 
   $("joinBtn").onclick = async () => {
     const n = $("jName").value.trim(), t = $("jTeam").value.trim();
     if (!n) { $("joinMsg").textContent = "your name, please"; return; }
+    const C = window.Collect;
+    if (window.__PRACTICE && C && C.enabled) {
+      const code = $("jCode").value.trim();
+      if (!code) { $("joinMsg").textContent = "the class code, please (your teacher says it at the start)"; return; }
+      $("joinBtn").disabled = true; $("joinMsg").textContent = "checking the code…";
+      const res = await C.join(code, n, t || "no team");
+      $("joinBtn").disabled = false;
+      if (!res || !res.ok) { $("joinMsg").textContent = (res && res.error) || "could not join"; return; }
+      $("joinMsg").textContent = "";
+      me.code = code;
+    }
     me.name = n; me.team = t || "no team";
     await save(); renderAll();
     if (window.hubJoined) window.hubJoined();

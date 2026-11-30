@@ -196,7 +196,8 @@ details.card[open] summary{margin-bottom:10px}
    </div>
    <div id="joinSec"><div class="card">
     <h2>Join the lab</h2>
-    <p class="sub" style="margin-bottom:16px">Work through five self-guided stations. Your answers are saved in this browser; nothing is graded.</p>
+    <p class="sub" style="margin-bottom:16px">Work through five stations. Your answers are saved in this browser. In a class session, type the class code your teacher gives you, and your first name, team and answers also go to the teacher's results sheet.</p>
+    <div id="jCodeBox" hidden style="margin-bottom:12px;max-width:260px"><label class="fl" for="jCode">Class code</label><input id="jCode" maxlength="20" placeholder="said live by your teacher" autocomplete="off"></div>
     <div class="two" style="gap:12px">
       <div><label class="fl" for="jName">Your name</label><input id="jName" maxlength="40" placeholder="Amira"></div>
       <div><label class="fl" for="jTeam">Team</label><input id="jTeam" maxlength="30" placeholder="Team 3"></div>
@@ -209,7 +210,7 @@ details.card[open] summary{margin-bottom:10px}
  </section>
  <section>
   <div class="wrap">
-   <div class="sec-head"><span class="num">PLAN</span><h2>90 minutes, step by step</h2></div>
+   <div class="sec-head"><span class="num">PLAN</span><h2>2 hours, step by step</h2></div>
    <p class="sub">The highlighted row is where we are now. The last column tells you which page of this lab to open.</p>
    <div class="card" style="padding:4px 0;overflow-x:auto"><table class="plan" id="planTable"></table></div>
    <p class="xs muted" style="margin-top:7px">Move through the stations at your own pace; your progress stays in this browser.</p>
@@ -235,7 +236,9 @@ details.card[open] summary{margin-bottom:10px}
     <div class="card"><h3 style="margin-bottom:10px">Get set up</h3>
      <ol class="sm" style="margin:0;padding-left:20px;line-height:1.75">
       <li>Play the warm-up quest on the <a href="#learn">Learn page</a>.</li>
-      <li>Open the simulator on the <a href="#learn">Learn page</a> and run one question. That is all most teams need: Breakout 1 starts in the simulator.</li>
+      <li>Open the simulator on the <a href="#learn">Learn page</a> and run one question.</li>
+      <li>Sign in to <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> once with your Google account, and open the Python Practice notebook from the <a href="#kit">Kit page</a>. Run its first cell; it should print “14 documents”. No key needed.</li>
+      <li>Have your phone ready for the Kahoot at the end.</li>
       <li><b>Optional, only if your team will run the Team Notebook:</b> create a free Gemini API key in <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> (one key per team, each from its own project, kept private), or reuse your Groq key from Session 3. Open the Team Notebook from the <a href="#kit">Kit page</a>, add the key as a Colab secret named <span class="mono">GEMINI_API_KEY</span> or <span class="mono">GROQ_API_KEY</span>, and run only the first cell: it should print “model in use”.</li>
      </ol></div>
    </div>
@@ -418,7 +421,11 @@ details.card[open] summary{margin-bottom:10px}
  <section>
   <div class="wrap">
    <div class="sec-head"><span class="num">NOTEBOOKS</span><h2>Build it in code</h2></div>
-   <p class="sub">Optional depth. Breakout 1 starts in the simulator; a team with a coder and a working key may continue in the Team Notebook. It accepts a Gemini key or your Groq key from last session. Engineers who finish early take the Production Notebook, or run RAG on their laptop with Groq.</p>
+   <p class="sub">Everyone does the Python Practice at 1:20: no key, no cost, about 25 minutes. Fast finishers continue in the Team Notebook (needs a free Gemini key or your Groq key from last session). Engineers take the Production Notebook, or run RAG on their laptop with Groq.</p>
+   <div class="card dl" style="margin-bottom:14px;border-color:var(--orange)"><span class="ic">.ipynb</span><div><h3>Python Practice (everyone, no key)</h3>
+      <p class="sm muted" style="margin:5px 0 10px">Build a tiny search in plain Python, see which chunks come back (green = the evidence), write Hit@3 and Recall@3, tune the chunk size, and diagnose two wrong answers. 7 checks say ✅ or ❌ with a hint. The last cell sends your score to your teacher.</p>
+      <div class="row"><a href="https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb" target="_blank" rel="noopener"><button class="sm">Open in Colab</button></a>
+        <a href="../notebooks/RAG_Python_Practice.ipynb" download><button class="ghost sm">Download</button></a></div></div></div>
    <div class="two">
     <div class="card dl"><span class="ic">.ipynb</span><div><h3>Team Notebook</h3>
       <p class="sm muted" style="margin:5px 0 10px">Beginner friendly. 2 TODOs with rescue cells, the three-question experiment, Hit@3, the challenge, the AI-judge take-home.</p>
@@ -521,6 +528,8 @@ window.claude = window.claude || { use: async () => null };
 <script src="engine.js"></script>
 <script src="lab-data.js"></script>
 <script src="hub-data.js"></script>
+<script src="collect-config.js"></script>
+<script src="collect.js"></script>
 <script src="lab.js"></script>
 <script src="hub.js"></script>
 </body>

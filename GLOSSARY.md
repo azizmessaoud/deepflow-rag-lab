@@ -1,6 +1,6 @@
 # DeepFlow RAG Workshop
 
-The words we use for GenAI Session 4: a 90-minute online workshop where student teams build, test and break a RAG assistant, and learn to tell where a bad answer went wrong.
+The words we use for GenAI Session 4: a 2-hour online workshop where student teams build, test and break a RAG assistant, and learn to tell where a bad answer went wrong.
 
 ## Where students work
 

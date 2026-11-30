@@ -35,26 +35,27 @@ Open [RAG, step by step](docs/visual/index.html). Click through the two lanes, r
 
 The demo's 2D map is an illustration of a high-dimensional vector space. Similarity is useful for ranking candidates; it does not prove that a passage is correct or sufficient.
 
-## Connect the guide to the 90-minute workshop
+## Connect the guide to the 2-hour workshop
 
-Use the deck to set the question, the visual to show the pipeline, and the simulator and Stations to test one claim. The guide gives students the explanation they can return to after the live session.
+Use the deck to set the question, the visual diagram to show the pipeline, the Stations to practise the judgement, and the Python notebook to build it in code. The guide gives students the explanation they can return to after the live session.
 
 **The one skill to leave with:** look at a bad answer and name it a **retrieval failure** (the needed fact never reached the model) or a **generation failure** (the fact was retrieved, but the model ignored or changed it), then point to the evidence. Every block below either builds toward that skill or can be cut.
 
-**Default path:** the simulator and the Stations, in the browser, with no API key. The Team Notebook is optional depth for teams with a coder and a working key; the Production Notebook is for engineers after the session.
+**Success:** the class averages at least 70% on the closing Kahoot. The Practice Lab (joined with a class code) and the notebook's last cell also send each student's scores to the teacher's results sheet.
 
 | Time | Workshop step | Deck | Use | Learning point |
 |---|---|---:|---|---|
-| 0:00–0:10 | Welcome, teams and roles; question wall and check-in | 1–6 | Live Lab: Start and Wall | Join the Live Lab, pick roles, post one question. |
-| 0:10–0:22 | Stump a closed-book model; the two failure types; the pipeline and embeddings (two short games, 12 minutes) | 7–12 | Visual: offline and online lanes | Retrieval finds evidence; generation uses it. Either stage can fail. |
-| 0:22–0:30 | The simulator, together: one question, hit or miss? | 13 | Simulator on the Learn page | Read what came back before judging the answer. |
-| 0:30–0:50 | Breakout 1: bet, then run three questions | 14–16 | Simulator; Team Notebook Part 1 is optional | Make a prediction, run it, inspect the returned passages. |
-| 0:50–0:58 | Back in main: the four checks, then Station 1 | 19 | Live Lab Station 1 | Was the fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. |
-| 0:58–1:13 | Breakout 2: metrics by hand, then the tuning tournament | 17–18 | Stations 2 and 3 | Name the metric precisely. Change one setting and compare on the same questions. |
-| 1:13–1:20 | Hallucination hunt | 20 | Station 4 | Quote the source words that disprove the unsupported claim. |
-| 1:20–1:30 | Gallery and drift, back to the Wall, closing | 21–24 | Wall, Station 5 | Explain the evidence, the change and the remaining uncertainty. Teaser: the Secure RAG Capstone is next. |
+| 0:00–0:05 | Welcome: join with the class code, pick a team | 1–3 | Practice Lab: Start | Everyone is in the lab before the first idea. |
+| 0:05–0:30 | Slides: RAG from zero | 4–14 | Deck, quick questions in chat | Tokens, hallucination, embeddings, and the RAG idea: find the right pages first. |
+| 0:30–0:45 | The visual diagram: RAG, step by step | 15–16 | Visual (Learn page), then one simulator run | Guess each step before the reveal. Read what came back before judging the answer. |
+| 0:45–1:00 | Lab, step by step: Stations 1 and 2 | 17–19 | Practice Lab | Was the fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Then Hit@3 and Recall@3 by hand. |
+| 1:00–1:15 | Lab, step by step: Stations 3 and 4 | 20 | Practice Lab | One change per run, bet first. Quote the source words that disprove the unsupported claim. |
+| 1:15–1:20 | Break | – | – | Open the Python Practice notebook so it is ready. |
+| 1:20–1:45 | Python practice | – | Python Practice notebook in Colab (no key) | Build the search, see the chunks, write Hit@3 and Recall@3, tune, diagnose. 7 checks with hints. |
+| 1:45–1:55 | Kahoot: 8 questions, podium | – | Kahoot (free plan) | The 70% check. |
+| 1:55–2:00 | Finishing block | 21–24 | Chat | One thing learned, one thing unsure. Teaser: the Secure RAG Capstone is next. |
 
-**If the session runs late,** cut in this order: (1) Breakout 2 shrinks to one tuning run per team, and the rest of Station 3 stays open until midnight; (2) Station 5 becomes homework. Stations 1 and 4 are never cut: they practise the core skill.
+**If the session runs late,** cut in this order: (1) Station 3 shrinks to one run; (2) Station 5 is homework; (3) skip the notebook's YOUR TURN 5. Station 1 and the Kahoot are never cut.
 
 **Metric note for slide 17:** the deck calls its binary “was a relevant chunk in the top three?” measure “Recall@3 (Hit rate).” In this guide, call that **Hit@3**. Keep **Recall@3** for relevant chunks retrieved divided by all relevant chunks in the corpus, as computed in the lab's metric exercise. This avoids teaching the same name for two formulas. The editable deck source is not in this repository, so the slide is not corrected; on slide 17 the facilitator says: “This slide says Recall@3; we call it Hit@3. Recall@3 is the one you compute in Station 2.”
 
@@ -211,9 +212,9 @@ The debugging order is: **corpus and parsing → retrieval coverage → ranking/
 
 ## Current workshop path
 
-Session 4 is a **90-minute online workshop**. During the session everyone uses the Live Lab; afterwards, the [Practice Lab](docs/lab/index.html) has the same Stations, simulator and visual, with progress kept in the browser. Demonstrate the [visual pipeline](docs/visual/index.html), then work in the simulator and the Stations. That is the default path, and it needs no API key: retrieval experiments run without generation. The Team Notebook is optional depth for teams with a coder and a working key.
+Session 4 is a **2-hour online workshop** for beginners. Everyone uses the [Practice Lab](docs/lab/index.html), joined with a class code said live, plus the Python Practice notebook in Colab and a closing Kahoot. Demonstrate the [visual pipeline](docs/visual/index.html), then work in the simulator and the Stations. That is the default path, and it needs no API key: retrieval experiments run without generation. The Team Notebook is optional depth for teams with a coder and a working key.
 
-Before presenting, rehearse the current repo's slides, the Live Lab and the Practice Lab together. Some supplied PDFs and planning documents describe an earlier Wednesday, 150-minute version; use the current 90-minute run of show for timing. Station 4 uses the student GPU rule (maximum 2 GPUs and 24 hours), contrasted with a master's rule of 72 hours. Keep the example and its source together when presenting.
+Before presenting, rehearse the current repo's slides, the Live Lab and the Practice Lab together. Some supplied PDFs and planning documents describe an earlier Wednesday, 150-minute version; use the current 2-hour run of show for timing. Station 4 uses the student GPU rule (maximum 2 GPUs and 24 hours), contrasted with a master's rule of 72 hours. Keep the example and its source together when presenting.
 
 For extended answers, see [FAQ.md](FAQ.md), [RAG_FAQ.md](RAG_FAQ.md), and the private facilitator notes in the workspace.
 

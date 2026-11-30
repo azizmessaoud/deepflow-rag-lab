@@ -56,13 +56,11 @@ iframe.nb{width:100%;height:85vh;border:1px solid var(--line);border-radius:12px
 
 NAV = [("", "Home"), ("guide/", "Workshop guide"), ("lab/", "Practice Lab"), ("visual/", "RAG step by step"), ("simulator/", "Simulator"),
        ("notebooks/", "Notebooks"), ("faq/", "FAQ")]
-LAB = "https://azizmessaoud.github.io/deepflow-rag-lab/lab/"
 
 
 def page(title, body, depth, active):
     up = "../" * depth
     nav = "".join(f'<a href="{up}{href}" class="{"on" if href == active else ""}">{label}</a>' for href, label in NAV)
-    nav += f'<a href="{LAB}">The lab ↗</a>'
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} · DeepFlow RAG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,9 +141,9 @@ def main():
     readme = site_links((ROOT / "README.md").read_text(encoding="utf-8"))
     readme = re.sub(r"^<p align=\"center\"><img src=\"assets/deepflow-logo.png\"[^\n]*\n", "", readme)
     cards = f"""<div class="cards">
-<a class="card" href="{LAB}"><b>Live Lab</b><span>During the session: join your team, live leaderboard, Wall</span></a>
+<a class="card" href="lab/"><b>Practice Lab</b><span>During the session: join with the class code, plan, 5 Stations, simulator and visual</span></a>
+<a class="card" href="notebooks/"><b>Python Practice</b><span>No key: build a tiny search, score it, 7 checks with hints</span></a>
 <a class="card" href="guide/"><b>Workshop guide</b><span>What RAG is, when to use it, design trade-offs and troubleshooting</span></a>
-<a class="card" href="lab/"><b>Practice Lab</b><span>The same 5 Stations, simulator and visual, any time. Progress stays in your browser</span></a>
 <a class="card" href="visual/"><b>RAG, step by step</b><span>The pipeline in 14 steps + a stack picked for your project</span></a>
 <a class="card" href="simulator/"><b>Simulator</b><span>Change chunk size and search method, watch retrieval</span></a>
 <a class="card" href="notebooks/"><b>Notebooks</b><span>Read the outputs, then open them in Colab</span></a>
