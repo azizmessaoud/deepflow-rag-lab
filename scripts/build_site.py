@@ -78,14 +78,14 @@ def md(text):
     return markdown.markdown(text, extensions=["tables", "fenced_code", "toc", "sane_lists"])
 
 
-REPO = "https://github.com/azizmessaoud/deepflow-rag-workshop"
+REPO = "https://github.com/azizmessaoud/deepflow-rag-lab"
 
 
 def site_links(text, depth=0):
     """README links point at github.io paths; inside the site, use relative ones.
     depth is how many folders below the site root the page lives."""
     up = "../" * depth
-    text = re.sub(r"https://[\w-]+\.github\.io/deepflow-rag-workshop/", up, text)
+    text = re.sub(r"https://[\w-]+\.github\.io/deepflow-rag-lab/", up, text)
     text = text.replace("](groq_rag/)", f"]({REPO}/tree/main/groq_rag)")
     text = text.replace("](.github/workflows/site.yml)", f"]({REPO}/blob/main/.github/workflows/site.yml)")
     return (text.replace("](FAQ.md)", f"]({up}faq/)").replace("](RAG_FAQ.md)", f"]({up}faq/#rag-faq-and-troubleshooting)")

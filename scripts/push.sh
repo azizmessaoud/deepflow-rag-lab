@@ -2,7 +2,7 @@
 # First-time setup: create the GitHub repo, push, turn on automatic publishing.
 # Needs git and the GitHub CLI (https://cli.github.com), logged in once with: gh auth login
 set -euo pipefail
-REPO=deepflow-rag-workshop
+REPO=deepflow-rag-lab
 cd "$(dirname "$0")/.."
 for t in git gh; do command -v "$t" >/dev/null || { echo "$t is not installed"; exit 1; }; done
 gh auth status >/dev/null 2>&1 || gh auth login

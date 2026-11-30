@@ -2,7 +2,7 @@
 # Run from anywhere:  powershell -ExecutionPolicy Bypass -File scripts\push.ps1
 # Needs Git and the GitHub CLI (https://cli.github.com), logged in once with: gh auth login
 $ErrorActionPreference = "Continue"   # native git/gh write progress to stderr; failures are checked with $LASTEXITCODE
-$repoName = "deepflow-rag-workshop"
+$repoName = "deepflow-rag-lab"
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
 foreach ($tool in "git", "gh") {

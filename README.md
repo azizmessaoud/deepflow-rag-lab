@@ -18,13 +18,13 @@ Every AI engineering idea in this workshop comes with one moment from real life 
 |---|---|---|
 | **Live Lab**: join, 5 Stations, live leaderboard, Wall | [DeepFlow RAG Live Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) | everyone, during the session |
 | Workshop guide: what RAG is, when to use it, pipeline, design trade-offs and troubleshooting | [RAG_WORKSHOP_GUIDE.md](RAG_WORKSHOP_GUIDE.md) | students and facilitators |
-| **Practice Lab**: the same Stations, simulator and visual, progress kept in your browser | [docs/lab](https://azizmessaoud.github.io/deepflow-rag-workshop/lab/) | anyone, any time |
-| RAG, step by step (pipeline + stack recommender) | [docs/visual](https://azizmessaoud.github.io/deepflow-rag-workshop/visual/) | everyone |
-| RAG under the microscope (simulator) | [docs/simulator](https://azizmessaoud.github.io/deepflow-rag-workshop/simulator/) | everyone |
-| Notebooks with their outputs | [site/notebooks](https://azizmessaoud.github.io/deepflow-rag-workshop/notebooks/) | everyone, to read before running |
-| **Team Notebook** (optional depth) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-workshop/blob/main/notebooks/RAG_Team_Notebook.ipynb) | a team with a coder and a working key |
+| **Practice Lab**: the same Stations, simulator and visual, progress kept in your browser | [docs/lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) | anyone, any time |
+| RAG, step by step (pipeline + stack recommender) | [docs/visual](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) | everyone |
+| RAG under the microscope (simulator) | [docs/simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) | everyone |
+| Notebooks with their outputs | [site/notebooks](https://azizmessaoud.github.io/deepflow-rag-lab/notebooks/) | everyone, to read before running |
+| **Team Notebook** (optional depth) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Team_Notebook.ipynb) | a team with a coder and a working key |
 | RAG on your laptop with Groq: Session 3's `main.py` plus retrieval and scoring, same `.env` key | [groq_rag/](groq_rag/) | anyone who did Session 3 |
-| **Production Notebook** (LangChain, Qdrant, reranking, Ragas-style metrics) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-workshop/blob/main/notebooks/RAG_Production_Lab.ipynb) | engineers |
+| **Production Notebook** (LangChain, Qdrant, reranking, Ragas-style metrics) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Production_Lab.ipynb) | engineers |
 
 ## Try every concept yourself
 
@@ -76,7 +76,7 @@ Needs [Git](https://git-scm.com/) and the [GitHub CLI](https://cli.github.com/) 
 - Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File scripts\push.ps1`
 - macOS or Linux: `bash scripts/push.sh`
 
-Run it signed in to GitHub as `azizmessaoud`: the links already point at `azizmessaoud/deepflow-rag-workshop`. The script creates that repository as a **public** repository, commits everything in this folder that `.gitignore` does not exclude, pushes, switches Pages to GitHub Actions, asks for an optional Gemini key to store as a secret, and starts the first build. The site appears at `https://azizmessaoud.github.io/deepflow-rag-workshop/` a few minutes later.
+Run it signed in to GitHub as `azizmessaoud`: the links already point at `azizmessaoud/deepflow-rag-lab`. The script creates that repository as a **public** repository, commits everything in this folder that `.gitignore` does not exclude, pushes, switches Pages to GitHub Actions, asks for an optional Gemini key to store as a secret, and starts the first build. The site appears at `https://azizmessaoud.github.io/deepflow-rag-lab/` a few minutes later.
 
 ### Repository layout
 
