@@ -53,7 +53,7 @@ Bigger looks better here, because nothing limits how much text you send. In Stat
 
 | File | Step |
 |---|---|
-| `docs/*.txt` | The 14 documents of the Faculty of Digital Sciences (same as the Live Lab, Practice Lab and Team Notebook) |
+| `docs/*.txt` | The 14 documents of the Faculty of Digital Sciences (same as the Practice Lab and Team Notebook) |
 | `rag_demo.py` | Load → chunk → BM25 index → retrieve → Groq answers with sources |
 | `evaluate.py` | Hit@k, Recall@k, MRR on 15 practice questions; optional LLM judge |
 | `questions.json` | Practice questions with the evidence that answers each |

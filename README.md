@@ -4,29 +4,54 @@
 
 **RAG & Evaluation: build, test and break a RAG assistant.** Saturday 5 December 2026, online. Led by Aziz Messaoud, DeepFlow AI club x Pie & AI. Follows Session 3, [Understanding LLMs](https://github.com/Hamzazighni25/groq_llm_demo) by Hamza Zighni.
 
-Every AI engineering idea in this workshop comes with one moment from real life and a tool you can open in your browser. No install needed for the tools. Engineers go deeper in the notebooks.
+## New here? Start with this
 
-**The one skill to leave with:** look at a bad answer and say whether it is a **retrieval failure** (the needed fact never came back) or a **generation failure** (the fact came back and the model ignored or changed it), and point to the evidence.
+**RAG in one sentence:** before the AI answers, it looks up the right pages in your documents, then answers from those pages.
 
-**The 2-hour session, in order:** slides → the visual diagram (RAG, step by step) → the lab, Station by Station → Python practice in Colab (no key) → Kahoot → finishing block. Everything is free: GitHub Pages, Google Colab and Kahoot's free plan. Students join the Practice Lab with a class code said live, so the teacher's results sheet records their Station and notebook scores. The goal: the class averages at least 70% on the closing Kahoot.
+**What you will learn:** when an AI answer is wrong, find out which part failed.
+
+- **Retrieval failure:** the right page was never found.
+- **Generation failure:** the right page was found, but the AI ignored it or changed it.
 
 <p align="center"><img src="assets/rag-step-by-step.gif" width="760" alt="The RAG pipeline building itself step by step"></p>
 
-## Start here
+## The 2-hour session: follow these steps
 
-| What | Link | Who |
+You need a laptop, a Google account and your phone. Nothing to install, no API key, no cost.
+
+| Step | What you do | Open |
 |---|---|---|
-| Workshop guide: what RAG is, when to use it, pipeline, design trade-offs and troubleshooting | [RAG_WORKSHOP_GUIDE.md](RAG_WORKSHOP_GUIDE.md) | students and facilitators |
-| **Practice Lab**: join with the class code, plan, 5 Stations, simulator and visual | [docs/lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) | everyone, during the session and after |
-| **Explained**: chunking, embeddings, cosine similarity, top-k search and the 8 RAG architectures, with sliders | [docs/explain](https://azizmessaoud.github.io/deepflow-rag-lab/explain/) | everyone, during the slides and after |
-| RAG, step by step (pipeline + stack recommender) | [docs/visual](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) | everyone |
-| RAG under the microscope (simulator) | [docs/simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) | everyone |
-| Notebooks with their outputs | [site/notebooks](https://azizmessaoud.github.io/deepflow-rag-lab/notebooks/) | everyone, to read before running |
-| **Python Practice** (no key): build a tiny search, Hit@3, Recall@3, diagnose two wrong answers, 7 auto-checks | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb) | everyone, at 1:20 |
-| RAG from scratch in 5 steps (the live build, no key) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) | the presenter at 0:32, anyone after |
-| **Team Notebook** (fast finishers, needs a free key) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Team_Notebook.ipynb) | a team with a coder and a working key |
-| RAG on your laptop with Groq: Session 3's `main.py` plus retrieval and scoring, same `.env` key | [groq_rag/](groq_rag/) | anyone who did Session 3 |
-| **Production Notebook** (LangChain, Qdrant, reranking, Ragas-style metrics) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Production_Lab.ipynb) | engineers |
+| 1 | Join with your name and team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) |
+| 2 | Watch the slides and try the sliders | [Explained: chunks, embeddings, cosine similarity](https://azizmessaoud.github.io/deepflow-rag-lab/explain/) |
+| 3 | Guess each step of RAG, then check | [RAG, step by step](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) |
+| 4 | Do Stations 1 to 4 with your team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#lab) |
+| 5 | Build a tiny search in Python | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb) |
+| 6 | Play the Kahoot | PIN shown live |
+| 7 | Say one thing you learned and one thing still unclear | session chat |
+
+**Lost?** Ask in the session chat, or read the [FAQ](FAQ.md).
+
+## Learn more after the session
+
+| Resource | Good for |
+|---|---|
+| [AI Architecture Design, Eng Sameh (MLOps MENA)](https://www.youtube.com/playlist?list=PLfBN40jBVI-U) | Video playlist, 5 sessions. Session 4 covers RAG: ingestion, chunking, vector DB and guardrails. Session 5 covers deploying it. |
+| [Workshop guide](RAG_WORKSHOP_GUIDE.md) | The full explanation in text |
+| [Simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) | Change one setting and watch the search change |
+| [RAG FAQ](RAG_FAQ.md) | Longer answers and troubleshooting |
+| [LangChain: RAG From Scratch](https://github.com/langchain-ai/rag-from-scratch) | Building RAG in code |
+| [Ragas metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/) | How answers are scored |
+
+## Extra notebooks (optional)
+
+| Notebook | For | Open |
+|---|---|---|
+| RAG from scratch in 5 steps | Watching the live build, no key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) |
+| Team Notebook | Fast finishers with a free key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Team_Notebook.ipynb) |
+| Production Notebook | Engineers | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Production_Lab.ipynb) |
+| RAG on your laptop with Groq | Anyone who did Session 3 | [groq_rag/](groq_rag/) |
+
+You can also [read the notebooks with their results](https://azizmessaoud.github.io/deepflow-rag-lab/notebooks/).
 
 ## Try every concept yourself
 
@@ -85,20 +110,13 @@ Run it signed in to GitHub as `azizmessaoud`: the links already point at `azizme
 ```
 notebooks/            Team Notebook and Production Notebook (no outputs, no keys)
 groq_rag/             RAG on your laptop with Groq (Session 3's setup)
-docs/lab/             Practice Lab (Stations, simulator, visual; no shared leaderboard)
+docs/lab/             Practice Lab (Stations, simulator, visual)
+docs/explain/         Chunking, embeddings and cosine similarity, explained
 docs/visual/          RAG, step by step (static page)
 docs/simulator/       RAG under the microscope (static page)
 scripts/build_site.py builds _site/ from the files above
 scripts/push.*        first-time setup and push
 .github/workflows/    the automatic build and publish
 ```
-
-## Go further
-
-- [Ragas metrics documentation](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/)
-- [LangChain: RAG From Scratch](https://github.com/langchain-ai/rag-from-scratch)
-- [MLOps MENA Community](https://mlopsmena.com/)
-
-Take-home: notebook Part 6, the AI judge. Label 5 answers yourself, run a one-sentence judge, count how often it disagrees with you. Post your table on the Live Lab's Wall.
 
 **Next:** the Secure RAG Capstone, where you build an assistant that cites its sources and refuses to guess.

@@ -1,6 +1,6 @@
 # Questions people ask
 
-Short, honest answers from the DeepFlow RAG & Evaluation workshop. Not here? Post it on the Live Lab's Wall.
+Short, honest answers from the DeepFlow RAG & Evaluation workshop. Not here? Ask in the session chat.
 
 ### Why not fine-tune the model instead?
 

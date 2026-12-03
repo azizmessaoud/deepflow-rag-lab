@@ -41,7 +41,7 @@ run: [
     title: "Kahoot: 8 questions, podium",
     you: "Join the Kahoot on your phone with the PIN on screen. Answer fast but read the question twice.",
   },
-  { id: "close", t: "1:55", m: 5, page: "wall", open: [1, 2, 3, 4, 5], slides: [24],
+  { id: "close", t: "1:55", m: 5, page: "start", open: [1, 2, 3, 4, 5], slides: [24],
     title: "Finishing block",
     you: "One sentence in chat: one thing you learned and one thing you are still unsure about. Next: the Secure RAG Capstone, where you build an assistant that cites its sources and refuses to guess.",
   },
@@ -50,7 +50,7 @@ run: [
 roles: [
   ["Driver", "Shares screen. The only one typing. Decides nothing alone."],
   ["Skeptic", "Asks “how do we know?” before every run. Writes the team's bet."],
-  ["Reporter", "Posts the team's finding on the Wall: failure, fix, number."],
+  ["Reporter", "Posts the team's finding in the session chat: failure, fix, number."],
 ],
 starters: [
   ["Mirror", "“So you're saying…”"],
@@ -105,6 +105,7 @@ videos: [
 ],
 
 resources: [
+  ["AI Architecture Design, Eng Sameh (video playlist)", "https://www.youtube.com/playlist?list=PLfBN40jBVI-U", "5 sessions from MLOps MENA. Session 4 covers RAG: ingestion, chunking, vector DB and guardrails. Session 5 covers deploying it."],
   ["Ragas metrics documentation", "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/", "Exact definitions of faithfulness, response relevancy, context precision and recall."],
   ["LangChain: RAG From Scratch", "https://github.com/langchain-ai/rag-from-scratch", "Notebooks that build RAG step by step."],
   ["MLOps MENA Community", "https://mlopsmena.com/", "Free MLOps and AI learning in Arabic and English, including RAG evaluation and drift."],

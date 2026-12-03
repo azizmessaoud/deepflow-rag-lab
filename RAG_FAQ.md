@@ -238,7 +238,7 @@ From the DeepFlow RAG & Evaluation workshop. Each question has a **short answer*
 | NameError on `chunks`, `collection` | A cell above was skipped | Run the troubleshooting cell; it says which variable is missing; run from the top |
 | TODO cell returns None | Student code incomplete | Run its rescue cell after 3 minutes, no shame |
 | Colab disconnected | Idle timeout or session limit | Reconnect, Runtime → Run all; files uploaded earlier are gone, the corpus is in the notebook |
-| Live Lab doesn't save score | View-only access | Copy the result code at the bottom of the Lab page and paste it in chat |
+| Practice Lab says answers were not sent | No connection to the results sheet | Your answers are still in your browser. Press **Send again** |
 | Download button does nothing | Browser declined or blocked the save | Click again and accept the prompt; or use the Colab badge from the GitHub README |
 | Breakout room silent | Team stuck or unclear | Join and ask the Skeptic: "What did you bet, and what happened?" |
 

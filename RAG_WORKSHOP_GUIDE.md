@@ -1,6 +1,6 @@
 # RAG Workshop Guide
 
-A student-friendly companion to the DeepFlow Live Lab, Practice Lab, slides, and visual demo. Use it to explain the idea simply, inspect the engineering choices, and diagnose a bad answer without guessing.
+A student-friendly companion to the DeepFlow Practice Lab, slides, and visual demo. Use it to explain the idea simply, inspect the engineering choices, and diagnose a bad answer without guessing.
 
 ## The one-sentence model
 
@@ -214,7 +214,7 @@ The debugging order is: **corpus and parsing → retrieval coverage → ranking/
 
 Session 4 is a **2-hour online workshop** for beginners. Everyone uses the [Practice Lab](docs/lab/index.html), joined with a class code said live, plus the Python Practice notebook in Colab and a closing Kahoot. Demonstrate the [visual pipeline](docs/visual/index.html), then work in the simulator and the Stations. That is the default path, and it needs no API key: retrieval experiments run without generation. The Team Notebook is optional depth for teams with a coder and a working key.
 
-Before presenting, rehearse the current repo's slides, the Live Lab and the Practice Lab together. Some supplied PDFs and planning documents describe an earlier Wednesday, 150-minute version; use the current 2-hour run of show for timing. Station 4 uses the student GPU rule (maximum 2 GPUs and 24 hours), contrasted with a master's rule of 72 hours. Keep the example and its source together when presenting.
+Before presenting, rehearse the current repo's slides and the Practice Lab together. Some supplied PDFs and planning documents describe an earlier Wednesday, 150-minute version; use the current 2-hour run of show for timing. Station 4 uses the student GPU rule (maximum 2 GPUs and 24 hours), contrasted with a master's rule of 72 hours. Keep the example and its source together when presenting.
 
 For extended answers, see [FAQ.md](FAQ.md), [RAG_FAQ.md](RAG_FAQ.md), and the private facilitator notes in the workspace.
 

@@ -4,20 +4,16 @@ The words we use for GenAI Session 4: a 2-hour online workshop where student tea
 
 ## Where students work
 
-**Live Lab**:
-The shared lab used during the session, with the join form, the five **Stations**, the live leaderboard and the Wall.
-_Avoid_: the lab, lab artifact, live page
-
 **Practice Lab**:
-The public copy of the **Stations**, simulator and visual that anyone can open at any time. Progress is kept only in the student's own browser.
+The site students use during and after the session: the join form, **Stations**, simulator and visual. Progress is kept only in the student's own browser.
 _Avoid_: the lab, docs lab, practice page
 
 **Station**:
-One of the five numbered exercises in the **Live Lab** and **Practice Lab**, each practising one skill.
+One of the five numbered exercises in the **Practice Lab**, each practising one skill.
 _Avoid_: exercise, game, level
 
 **Team Notebook**:
-The beginner Colab notebook a team's Driver may run during Breakout 1. It is optional depth; the simulator and **Stations** are the default path.
+The beginner Colab notebook a team's Driver may run after the Python Practice. It is optional.
 _Avoid_: the notebook, Colab
 
 **Production Notebook**:
