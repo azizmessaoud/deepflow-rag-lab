@@ -46,18 +46,17 @@ Use the deck to set the question, the visual diagram to show the pipeline, the S
 | Time | Workshop step | Deck | Use | Learning point |
 |---|---|---:|---|---|
 | 0:00–0:05 | Welcome: join with the class code, pick a team | 1–3 | Practice Lab: Start | Everyone is in the lab before the first idea. |
-| 0:05–0:30 | Slides: RAG from zero | 4–14 | Deck, quick questions in chat | Tokens, hallucination, embeddings, and the RAG idea: find the right pages first. |
-| 0:30–0:45 | The visual diagram: RAG, step by step | 15–16 | Visual (Learn page), then one simulator run | Guess each step before the reveal. Read what came back before judging the answer. |
-| 0:45–1:00 | Lab, step by step: Stations 1 and 2 | 17–19 | Practice Lab | Was the fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Then Hit@3 and Recall@3 by hand. |
-| 1:00–1:15 | Lab, step by step: Stations 3 and 4 | 20 | Practice Lab | One change per run, bet first. Quote the source words that disprove the unsupported claim. |
-| 1:15–1:20 | Break | – | – | Open the Python Practice notebook so it is ready. |
-| 1:20–1:45 | Python practice | – | Python Practice notebook in Colab (no key) | Build the search, see the chunks, write Hit@3 and Recall@3, tune, diagnose. 7 checks with hints. |
-| 1:45–1:55 | Kahoot: 8 questions, podium | – | Kahoot (free plan) | The 70% check. |
-| 1:55–2:00 | Finishing block | 21–24 | Chat | One thing learned, one thing unsure. Teaser: the Secure RAG Capstone is next. |
+| 0:05–0:30 | Slides: RAG from zero | 4–17 | Deck, quick questions in chat | Why AI guesses, chunks, embeddings, vector databases, hybrid search, reranking, chat with memory. |
+| 0:30–0:40 | The visual diagram: RAG, step by step | 18 | Visual (Learn page), then one simulator run | Guess each step before the reveal. |
+| 0:40–0:55 | Lab, step by step: Stations 1 and 2 | 19 | Practice Lab | Was the fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Then Hit@3 and Recall@3 by hand. |
+| 0:55–1:00 | Break, and start the notebook | 20 | Workshop Notebook, first two code cells | Installing happens during the break. |
+| 1:00–1:40 | Python: build your chatbot | 21 | Workshop Notebook in Colab (no key) | Part A: search. Part B: answers, conversational RAG with LangChain, diagnosis. 7 checks with hints. |
+| 1:40–1:50 | Kahoot: 8 questions, podium | 22 | Kahoot (free plan) | The 70% check. |
+| 1:50–2:00 | Finishing block | 23–25 | Chat | One thing learned, one thing unsure. Teaser: the Secure RAG Capstone is next. |
 
-**If the session runs late,** cut in this order: (1) Station 3 shrinks to one run; (2) Station 5 is homework; (3) skip the notebook's YOUR TURN 5. Station 1 and the Kahoot are never cut.
+**If the session runs late,** cut in this order: (1) Station 2; (2) the notebook's Hit@3 measurement; (3) the notebook's YOUR TURN 5. Station 1 and the Kahoot are never cut. Stations 3 to 5 are homework.
 
-**Metric note for slide 17:** the deck calls its binary “was a relevant chunk in the top three?” measure “Recall@3 (Hit rate).” In this guide, call that **Hit@3**. Keep **Recall@3** for relevant chunks retrieved divided by all relevant chunks in the corpus, as computed in the lab's metric exercise. This avoids teaching the same name for two formulas. The editable deck source is not in this repository, so the slide is not corrected; on slide 17 the facilitator says: “This slide says Recall@3; we call it Hit@3. Recall@3 is the one you compute in Station 2.”
+**Metric note:** **Hit@3** asks if at least one relevant chunk is in the top three. **Recall@3** is the relevant chunks retrieved divided by all relevant chunks in the corpus. Older decks call the first one “Recall@3 (Hit rate)”; use the names in this guide.
 
 ### One question, end to end
 
@@ -212,7 +211,7 @@ The debugging order is: **corpus and parsing → retrieval coverage → ranking/
 
 ## Current workshop path
 
-Session 4 is a **2-hour online workshop** for beginners. Everyone uses the [Practice Lab](docs/lab/index.html), joined with a class code said live, plus the Python Practice notebook in Colab and a closing Kahoot. Demonstrate the [visual pipeline](docs/visual/index.html), then work in the simulator and the Stations. That is the default path, and it needs no API key: retrieval experiments run without generation. The Team Notebook is optional depth for teams with a coder and a working key.
+Session 4 is a **2-hour online workshop** for beginners. Everyone uses the [Practice Lab](docs/lab/index.html), joined with a class code said live, plus the Workshop Notebook in Colab and a closing Kahoot. Demonstrate the [visual pipeline](docs/visual/index.html), then work in the simulator and the Stations. That is the default path, and it needs no API key: retrieval experiments run without generation. The Team Notebook is optional depth for teams with a coder and a working key.
 
 Before presenting, rehearse the current repo's slides and the Practice Lab together. Some supplied PDFs and planning documents describe an earlier Wednesday, 150-minute version; use the current 2-hour run of show for timing. Station 4 uses the student GPU rule (maximum 2 GPUs and 24 hours), contrasted with a master's rule of 72 hours. Keep the example and its source together when presenting.
 

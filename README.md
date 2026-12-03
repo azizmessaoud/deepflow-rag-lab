@@ -24,8 +24,8 @@ You need a laptop, a Google account and your phone. Nothing to install, no API k
 | 1 | Join with your name and team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) |
 | 2 | Watch the slides and try the sliders | [Explained: chunks, embeddings, cosine similarity](https://azizmessaoud.github.io/deepflow-rag-lab/explain/) |
 | 3 | Guess each step of RAG, then check | [RAG, step by step](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) |
-| 4 | Do Stations 1 to 4 with your team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#lab) |
-| 5 | Build a tiny search in Python | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb) |
+| 4 | Do Stations 1 and 2 with your team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#lab) |
+| 5 | Build your chatbot in Python | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb) |
 | 6 | Play the Kahoot | PIN shown live |
 | 7 | Say one thing you learned and one thing still unclear | session chat |
 
@@ -46,6 +46,7 @@ You need a laptop, a Google account and your phone. Nothing to install, no API k
 
 | Notebook | For | Open |
 |---|---|---|
+| Python Practice | More practice at home, no key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb) |
 | RAG from scratch in 5 steps | Watching the live build, no key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) |
 | Team Notebook | Fast finishers with a free key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Team_Notebook.ipynb) |
 | Production Notebook | Engineers | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Production_Lab.ipynb) |

@@ -142,7 +142,7 @@ def main():
     readme = re.sub(r"^<p align=\"center\"><img src=\"assets/deepflow-logo.png\"[^\n]*\n", "", readme)
     cards = f"""<div class="cards">
 <a class="card" href="lab/"><b>Practice Lab</b><span>During the session: join with the class code, plan, 5 Stations, simulator and visual</span></a>
-<a class="card" href="notebooks/"><b>Python Practice</b><span>No key: build a tiny search, score it, 7 checks with hints</span></a>
+<a class="card" href="notebooks/"><b>Workshop Notebook</b><span>No key: build a chatbot that reads documents, 7 checks with hints</span></a>
 <a class="card" href="guide/"><b>Workshop guide</b><span>What RAG is, when to use it, design trade-offs and troubleshooting</span></a>
 <a class="card" href="explain/"><b>Chunking, embeddings, cosine</b><span>Explained with sliders, plus the 8 RAG architectures</span></a>
 <a class="card" href="visual/"><b>RAG, step by step</b><span>The pipeline in 14 steps + a stack picked for your project</span></a>

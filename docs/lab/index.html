@@ -237,7 +237,7 @@ details.card[open] summary{margin-bottom:10px}
      <ol class="sm" style="margin:0;padding-left:20px;line-height:1.75">
       <li>Play the warm-up quest on the <a href="#learn">Learn page</a>.</li>
       <li>Open the simulator on the <a href="#learn">Learn page</a> and run one question.</li>
-      <li>Sign in to <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> once with your Google account, and open the Python Practice notebook from the <a href="#kit">Kit page</a>. Run its first cell; it should print “14 documents”. No key needed.</li>
+      <li>Sign in to <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> once with your Google account, and open the Workshop Notebook from the <a href="#kit">Kit page</a>. Run its first two code cells; the second should print “Ready: 14 documents”. No key needed.</li>
       <li>Have your phone ready for the Kahoot at the end.</li>
       <li><b>Optional, only if your team will run the Team Notebook:</b> create a free Gemini API key in <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> (one key per team, each from its own project, kept private), or reuse your Groq key from Session 3. Open the Team Notebook from the <a href="#kit">Kit page</a>, add the key as a Colab secret named <span class="mono">GEMINI_API_KEY</span> or <span class="mono">GROQ_API_KEY</span>, and run only the first cell: it should print “model in use”.</li>
      </ol></div>
@@ -424,8 +424,12 @@ details.card[open] summary{margin-bottom:10px}
  <section>
   <div class="wrap">
    <div class="sec-head"><span class="num">NOTEBOOKS</span><h2>Build it in code</h2></div>
-   <p class="sub">Everyone does the Python Practice at 1:20: no key, no cost, about 25 minutes. Fast finishers continue in the Team Notebook (needs a free Gemini key or your Groq key from last session). Engineers take the Production Notebook, or run RAG on their laptop with Groq.</p>
-   <div class="card dl" style="margin-bottom:14px;border-color:var(--orange)"><span class="ic">.ipynb</span><div><h3>Python Practice (everyone, no key)</h3>
+   <p class="sub">Everyone does the Workshop Notebook at 1:00: no key, no cost, about 40 minutes. Want to practise more at home? Do the Python Practice. Fast finishers continue in the Team Notebook (needs a free Gemini key or your Groq key from last session). Engineers take the Production Notebook, or run RAG on their laptop with Groq.</p>
+   <div class="card dl" style="margin-bottom:14px;border-color:var(--orange)"><span class="ic">.ipynb</span><div><h3>Workshop Notebook (everyone, no key)</h3>
+      <p class="sm muted" style="margin:5px 0 10px">Build a chatbot that reads documents: chunks, embeddings, vector database, hybrid search, reranking, then a chat with memory in LangChain. 7 checks say ✅ or ❌ with a hint. The last cell sends your score to your teacher.</p>
+      <div class="row"><a href="https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb" target="_blank" rel="noopener"><button class="sm">Open in Colab</button></a>
+        <a href="../notebooks/RAG_Workshop_Notebook.ipynb" download><button class="ghost sm">Download</button></a></div></div></div>
+   <div class="card dl" style="margin-bottom:14px"><span class="ic">.ipynb</span><div><h3>Python Practice (extra, at home, no key)</h3>
       <p class="sm muted" style="margin:5px 0 10px">Build a tiny search in plain Python, see which chunks come back (green = the evidence), write Hit@3 and Recall@3, tune the chunk size, and diagnose two wrong answers. 7 checks say ✅ or ❌ with a hint. The last cell sends your score to your teacher.</p>
       <div class="row"><a href="https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb" target="_blank" rel="noopener"><button class="sm">Open in Colab</button></a>
         <a href="../notebooks/RAG_Python_Practice.ipynb" download><button class="ghost sm">Download</button></a></div></div></div>
