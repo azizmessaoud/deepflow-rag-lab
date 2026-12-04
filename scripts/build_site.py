@@ -54,7 +54,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 iframe.nb{width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;background:#fff}
 """
 
-NAV = [("", "Home"), ("guide/", "Workshop guide"), ("lab/", "Practice Lab"), ("explain/", "Explained"), ("visual/", "RAG step by step"), ("simulator/", "Simulator"),
+NAV = [("", "Home"), ("video/", "Video"), ("slides/", "Slides"), ("guide/", "Workshop guide"), ("lab/", "Practice Lab"), ("explain/", "Explained"), ("visual/", "RAG step by step"), ("simulator/", "Simulator"),
        ("notebooks/", "Notebooks"), ("faq/", "FAQ")]
 
 
@@ -134,13 +134,15 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
-    for name in ("visual", "simulator", "lab", "explain"):
+    for name in ("visual", "simulator", "lab", "explain", "slides", "video"):
         shutil.copytree(ROOT / "docs" / name, SITE / name)
     shutil.copytree(ROOT / "assets", SITE / "assets")
 
     readme = site_links((ROOT / "README.md").read_text(encoding="utf-8"))
     readme = re.sub(r"^<p align=\"center\"><img src=\"assets/deepflow-logo.png\"[^\n]*\n", "", readme)
     cards = f"""<div class="cards">
+<a class="card" href="video/"><b>Video: RAG from zero</b><span>3 minutes with voice and captions. Watch it first</span></a>
+<a class="card" href="slides/"><b>Slides</b><span>The 25 session slides, plus a PDF</span></a>
 <a class="card" href="lab/"><b>Practice Lab</b><span>During the session: join with the class code, plan, 5 Stations, simulator and visual</span></a>
 <a class="card" href="notebooks/"><b>Workshop Notebook</b><span>No key: build a chatbot that reads documents, 7 checks with hints</span></a>
 <a class="card" href="guide/"><b>Workshop guide</b><span>What RAG is, when to use it, design trade-offs and troubleshooting</span></a>

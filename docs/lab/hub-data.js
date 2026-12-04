@@ -96,11 +96,17 @@ quest: {
 },
 
 videos: [
+  ["RAG from zero", "DeepFlow, 3 min, start here", "../video/", "The whole pipeline in 3 minutes: chunks, embeddings, hybrid search, reranking, chat, and how to find what broke."],
   ["What is Retrieval-Augmented Generation (RAG)?", "IBM, about 6 min", "https://www.ibm.com/think/videos/rag", "Two problems with an LLM alone (old facts, no source), and how RAG fixes both."],
   ["Vector Databases Simply Explained", "AssemblyAI, about 5 min", "https://www.youtube.com/watch?v=dN0lsF2cvm4", "Text becomes numbers, and similar meanings land close together."],
 ],
 
 resources: [
+  ["Video: RAG from zero (3 minutes)", "../video/", "Watch before the session: the whole pipeline, conversational RAG, and how to find what broke."],
+  ["Session slides", "../slides/", "The 25 slides from the session, with a PDF download."],
+  ["Lewis et al. (2020): the paper that introduced RAG", "https://www.arxivisual.org/abs/2005.11401", "Visual summary. Model memory plus a searchable document index."],
+  ["Gao et al. (2023): RAG survey", "https://www.arxivisual.org/abs/2312.10997", "Visual summary. Naive, Advanced and Modular RAG."],
+  ["DeepLearning.AI RAG lecture notes", "https://community.deeplearning.ai/t/rag-lecture-notes/852809", "Slides of the 5-module RAG course."],
   ["AI Architecture Design, Eng Sameh (video playlist)", "https://www.youtube.com/playlist?list=PLfBN40jBVI-U", "5 sessions from MLOps MENA. Session 4 covers RAG: ingestion, chunking, vector DB and guardrails. Session 5 covers deploying it."],
   ["Ragas metrics documentation", "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/", "Exact definitions of faithfulness, response relevancy, context precision and recall."],
   ["LangChain: RAG From Scratch", "https://github.com/langchain-ai/rag-from-scratch", "Notebooks that build RAG step by step."],

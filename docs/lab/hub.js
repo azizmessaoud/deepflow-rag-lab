@@ -94,7 +94,7 @@ function renderStart() {
       esc(l).replace(/(https?:\/\/[^\s<]+)/g, m => `<a href="${m}" target="_blank" rel="noopener">${m}</a>`));
     rows.push(["Team rooms", lines.join("<br>")]);
   }
-  rows.push(["Bring", "A laptop, a Google account, your team's Gemini key"]);
+  rows.push(["Bring", "A laptop, a Google account and your phone. No API key, no cost."]);
   if (I.note) rows.push(["Note", esc(I.note)]);
   $("infoKv").innerHTML = rows.map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join("");
 
@@ -201,7 +201,7 @@ function renderWall() {
   $("findCount").textContent = `${finds.length} posted`;
   $("findBox").innerHTML = finds.length ? finds.map(x => `<div class="qcard"><div class="meta">${esc(x.team)} · ${esc(x.name)}</div>
       <div class="sm"><b>Failure:</b> ${esc(x.find.fail)}</div><div class="sm"><b>Fix:</b> ${esc(x.find.fix)}</div><div class="sm" style="color:var(--orange)"><b>Number:</b> ${esc(x.find.num)}</div></div>`).join("")
-    : `<p class="muted sm">No team has posted yet. Reporters post at 1:10.</p>`;
+    : `<p class="muted sm">No team has posted yet. Reporters post in the session chat.</p>`;
 
   const qs = [];
   all.forEach(x => (x.qs || []).forEach((q, i) => qs.push({ key: `${x.id}__${i}`, who: x.name, team: x.team, ...q })));

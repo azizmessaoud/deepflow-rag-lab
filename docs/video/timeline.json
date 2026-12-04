@@ -1,0 +1,90 @@
+[
+ {
+  "id": "title",
+  "start": 0,
+  "voice": 0.4,
+  "vdur": 9.168,
+  "dur": 10.268,
+  "text": "RAG from zero. In about three minutes: how an AI can answer from your own documents, and how to tell what went wrong when it doesn't."
+ },
+ {
+  "id": "problem",
+  "start": 10.268,
+  "voice": 10.668,
+  "vdur": 22.315,
+  "dur": 23.415,
+  "text": "A language model writes by predicting the next word, using what it learned during training. Ask it about your faculty's rules, and it has never read them. It still answers, and it can sound sure while being wrong. That is called a hallucination. Its knowledge can also be out of date, and it can't show where an answer came from."
+ },
+ {
+  "id": "openbook",
+  "start": 33.683,
+  "voice": 34.083,
+  "vdur": 22.6,
+  "dur": 23.7,
+  "text": "Retrieval-Augmented Generation, or RAG, fixes this like an open-book exam. Before answering, the system finds the right pages in your documents, adds them to the question, and the model answers from those pages. Lewis and colleagues introduced RAG in 2020: the model's own memory, plus a searchable index of documents."
+ },
+ {
+  "id": "chunk",
+  "start": 57.384,
+  "voice": 57.784,
+  "vdur": 14.087,
+  "dur": 15.187,
+  "text": "First, we prepare the documents, once. We cut them into small pieces called chunks. Neighbouring chunks share a few words, called the overlap, so a sentence on the border is not lost."
+ },
+ {
+  "id": "embed",
+  "start": 72.571,
+  "voice": 72.971,
+  "vdur": 16.176,
+  "dur": 17.276,
+  "text": "Next, an embedding model turns each chunk into a list of numbers that captures its meaning. Texts with a similar meaning get similar numbers, so they land close together. A vector database stores these numbers and finds the closest ones fast."
+ },
+ {
+  "id": "search",
+  "start": 89.847,
+  "voice": 90.247,
+  "vdur": 20.906,
+  "dur": 22.006,
+  "text": "Now a student asks a question. We search in two ways. Keyword search finds exact words, like an error code. Semantic search finds the same meaning in different words. Hybrid search merges both lists. Then a reranker reads the best candidates carefully, and keeps the top three."
+ },
+ {
+  "id": "generate",
+  "start": 111.853,
+  "voice": 112.253,
+  "vdur": 9.318,
+  "dur": 10.418,
+  "text": "We give those three chunks to the model with a clear rule: answer only from these sources, cite them, and say I don't know if the answer isn't there."
+ },
+ {
+  "id": "chat",
+  "start": 122.271,
+  "voice": 122.671,
+  "vdur": 15.552,
+  "dur": 16.652,
+  "text": "In a chat, people say it. Can I do it abroad? Search can't know what it means. So first, we rewrite the follow-up into a full question, using the chat history. That is conversational RAG."
+ },
+ {
+  "id": "failures",
+  "start": 138.923,
+  "voice": 139.323,
+  "vdur": 15.662,
+  "dur": 16.762,
+  "text": "When an answer is wrong, ask one question: was the needed fact in the retrieved chunks? If not, it's a retrieval failure: fix the search. If yes, it's a generation failure: fix the prompt or the model."
+ },
+ {
+  "id": "kinds",
+  "start": 155.686,
+  "voice": 156.086,
+  "vdur": 20.416,
+  "dur": 21.516,
+  "text": "A survey by Gao and colleagues describes three stages. Naive RAG: chunk, embed, retrieve, answer. Advanced RAG adds query rewriting, hybrid search and reranking. That is what you build in our notebook. Modular RAG turns each part into a module you can swap."
+ },
+ {
+  "id": "close",
+  "start": 177.202,
+  "voice": 177.602,
+  "vdur": 7.508,
+  "dur": 8.608,
+  "text": "Now try it yourself. The slides, the lab and the notebook are all on the DeepFlow RAG lab website."
+ }
+]

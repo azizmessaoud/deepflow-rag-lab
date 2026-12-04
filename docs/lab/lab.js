@@ -64,7 +64,7 @@ function renderBanners() {
       : "connected to the class results";
     html += `<div class="banner ${s.startsWith("error:") ? "err" : "warn"}"><b>Class session.</b> Your first name, team and answers go to the teacher's results sheet. <span class="mono">${txt}</span></div>`;
   }
-  else if (window.__PRACTICE) html += `<div class="banner warn"><b>Practice Lab: self-guided.</b> Exercises are not graded here. Your answers and tuning history stay in this browser.</div>`;
+  else if (window.__PRACTICE) html += `<div class="banner warn"><b>Practice Lab.</b> Your answers stay in this browser. If you joined with the class code, your teacher also receives them.</div>`;
   else if (!db) html += `<div class="banner err"><b>No shared database in this view.</b> Use the local practice exercises and record your reasoning.</div>`;
   else if (writeBlocked) html += `<div class="banner warn"><b>Your account can read this lab but not write to it.</b> Work through the exercises and keep your notes locally.</div>`;
   b.innerHTML = html;

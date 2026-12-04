@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video · RAG from zero · DeepFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B183B;--card:#12275A;--line:#24407F;--ink:#F4F7FD;--muted:#9DB0D6;--orange:#FF9F40;--blue:#7FA6FF}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:24px}
+a{color:var(--blue)}h1,h2{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15}h1{font-size:34px;margin:10px 0 4px}
+video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--orange)}.muted{color:var(--muted)}
+ol{padding-left:20px}li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+</style></head><body><div class="wrap">
+<p><a href="../">← DeepFlow RAG lab</a></p>
+<h1>RAG from zero, in 3 minutes</h1>
+<p class="muted">Watch this before the session, or after it to review. Voice and captions in English.</p>
+<video id="v" controls preload="metadata" playsinline poster="poster.jpg">
+ <source src="rag_from_zero.webm" type="video/webm">
+ <track kind="captions" src="captions.vtt" srclang="en" label="English">
+</video>
+<audio id="a" src="narration.wav" preload="auto"></audio>
+<div class="bar"><label><input type="checkbox" id="voice" checked> Voice on</label>
+<span class="muted">Captions are drawn on the video. The voice is a separate file, played in step with the video.</span></div>
+<div class="card"><h2>Jump to a part</h2><ol><li><button data-t="0">0:00</button> RAG from zero.</li><li><button data-t="10.268">0:10</button> A language model writes by predicting the next word, using what it learned during training.</li><li><button data-t="33.683">0:33</button> Retrieval-Augmented Generation, or RAG, fixes this like an open-book exam.</li><li><button data-t="57.384">0:57</button> First, we prepare the documents, once.</li><li><button data-t="72.571">1:12</button> Next, an embedding model turns each chunk into a list of numbers that captures its meaning.</li><li><button data-t="89.847">1:29</button> Now a student asks a question.</li><li><button data-t="111.853">1:51</button> We give those three chunks to the model with a clear rule: answer only from these sources, cite them, and say I don&#x27;t know if the answer isn&#x27;t there.</li><li><button data-t="122.271">2:02</button> In a chat, people say it.</li><li><button data-t="138.923">2:18</button> When an answer is wrong, ask one question: was the needed fact in the retrieved chunks? If not, it&#x27;s a retrieval failure: fix the search.</li><li><button data-t="155.686">2:35</button> A survey by Gao and colleagues describes three stages.</li><li><button data-t="177.202">2:57</button> Now try it yourself.</li></ol></div>
+<div class="card"><h2>Sources</h2><ul>
+<li>Lewis et al. (2020). <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. The paper that introduced RAG. <a href="https://www.arxivisual.org/abs/2005.11401">Visual summary</a></li>
+<li>Gao et al. (2023). <a href="https://arxiv.org/abs/2312.10997">Retrieval-Augmented Generation for Large Language Models: A Survey</a>. Naive, Advanced and Modular RAG. <a href="https://www.arxivisual.org/abs/2312.10997">Visual summary</a></li>
+<li>DeepLearning.AI, <a href="https://community.deeplearning.ai/t/rag-lecture-notes/852809">RAG course lecture notes</a> (5 modules: retrieval, vector databases, LLMs, production).</li>
+</ul></div>
+<div class="card"><h2>Script</h2><p><b>0:00</b> RAG from zero. In about three minutes: how an AI can answer from your own documents, and how to tell what went wrong when it doesn&#x27;t.</p><p><b>0:10</b> A language model writes by predicting the next word, using what it learned during training. Ask it about your faculty&#x27;s rules, and it has never read them. It still answers, and it can sound sure while being wrong. That is called a hallucination. Its knowledge can also be out of date, and it can&#x27;t show where an answer came from.</p><p><b>0:33</b> Retrieval-Augmented Generation, or RAG, fixes this like an open-book exam. Before answering, the system finds the right pages in your documents, adds them to the question, and the model answers from those pages. Lewis and colleagues introduced RAG in 2020: the model&#x27;s own memory, plus a searchable index of documents.</p><p><b>0:57</b> First, we prepare the documents, once. We cut them into small pieces called chunks. Neighbouring chunks share a few words, called the overlap, so a sentence on the border is not lost.</p><p><b>1:12</b> Next, an embedding model turns each chunk into a list of numbers that captures its meaning. Texts with a similar meaning get similar numbers, so they land close together. A vector database stores these numbers and finds the closest ones fast.</p><p><b>1:29</b> Now a student asks a question. We search in two ways. Keyword search finds exact words, like an error code. Semantic search finds the same meaning in different words. Hybrid search merges both lists. Then a reranker reads the best candidates carefully, and keeps the top three.</p><p><b>1:51</b> We give those three chunks to the model with a clear rule: answer only from these sources, cite them, and say I don&#x27;t know if the answer isn&#x27;t there.</p><p><b>2:02</b> In a chat, people say it. Can I do it abroad? Search can&#x27;t know what it means. So first, we rewrite the follow-up into a full question, using the chat history. That is conversational RAG.</p><p><b>2:18</b> When an answer is wrong, ask one question: was the needed fact in the retrieved chunks? If not, it&#x27;s a retrieval failure: fix the search. If yes, it&#x27;s a generation failure: fix the prompt or the model.</p><p><b>2:35</b> A survey by Gao and colleagues describes three stages. Naive RAG: chunk, embed, retrieve, answer. Advanced RAG adds query rewriting, hybrid search and reranking. That is what you build in our notebook. Modular RAG turns each part into a module you can swap.</p><p><b>2:57</b> Now try it yourself. The slides, the lab and the notebook are all on the DeepFlow RAG lab website.</p></div>
+<p class="muted">Made for the DeepFlow technical session on RAG, 5 December 2026. Voice: Windows text-to-speech.</p>
+</div>
+<script>
+const v=document.getElementById('v'),a=document.getElementById('a'),on=document.getElementById('voice');
+const sync=()=>{if(Math.abs(a.currentTime-v.currentTime)>0.25)a.currentTime=v.currentTime};
+v.addEventListener('play',()=>{sync();if(on.checked)a.play().catch(()=>{})});
+v.addEventListener('pause',()=>a.pause());v.addEventListener('seeked',sync);
+v.addEventListener('ratechange',()=>a.playbackRate=v.playbackRate);
+v.addEventListener('timeupdate',()=>{if(!v.paused&&on.checked&&Math.abs(a.currentTime-v.currentTime)>0.4)a.currentTime=v.currentTime});
+v.addEventListener('ended',()=>a.pause());v.addEventListener('volumechange',()=>{a.volume=v.volume;a.muted=v.muted});
+on.addEventListener('change',()=>{if(!on.checked)a.pause();else if(!v.paused){sync();a.play()}});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t;v.play()});
+</script></body></html>

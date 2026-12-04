@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:01.380
+RAG from zero.
+
+00:00:01.380 --> 00:00:02.989
+In about three minutes:
+
+00:00:02.989 --> 00:00:09.568
+how an AI can answer from your own documents, and how to tell what went wrong when it doesn't.
+
+00:00:10.668 --> 00:00:16.916
+A language model writes by predicting the next word, using what it learned during training.
+
+00:00:16.916 --> 00:00:21.173
+Ask it about your faculty's rules, and it has never read them.
+
+00:00:21.173 --> 00:00:25.156
+It still answers, and it can sound sure while being wrong.
+
+00:00:25.156 --> 00:00:27.284
+That is called a hallucination.
+
+00:00:27.284 --> 00:00:32.983
+Its knowledge can also be out of date, and it can't show where an answer came from.
+
+00:00:34.083 --> 00:00:39.392
+Retrieval-Augmented Generation, or RAG, fixes this like an open-book exam.
+
+00:00:39.392 --> 00:00:49.150
+Before answering, the system finds the right pages in your documents, adds them to the question, and the model answers from those pages.
+
+00:00:49.150 --> 00:00:52.306
+Lewis and colleagues introduced RAG in 2020:
+
+00:00:52.306 --> 00:00:56.683
+the model's own memory, plus a searchable index of documents.
+
+00:00:57.784 --> 00:01:00.741
+First, we prepare the documents, once.
+
+00:01:00.741 --> 00:01:04.166
+We cut them into small pieces called chunks.
+
+00:01:04.166 --> 00:01:11.871
+Neighbouring chunks share a few words, called the overlap, so a sentence on the border is not lost.
+
+00:01:12.971 --> 00:01:19.104
+Next, an embedding model turns each chunk into a list of numbers that captures its meaning.
+
+00:01:19.104 --> 00:01:24.362
+Texts with a similar meaning get similar numbers, so they land close together.
+
+00:01:24.362 --> 00:01:29.147
+A vector database stores these numbers and finds the closest ones fast.
+
+00:01:30.247 --> 00:01:32.553
+Now a student asks a question.
+
+00:01:32.553 --> 00:01:34.244
+We search in two ways.
+
+00:01:34.244 --> 00:01:38.317
+Keyword search finds exact words, like an error code.
+
+00:01:38.317 --> 00:01:42.775
+Semantic search finds the same meaning in different words.
+
+00:01:42.775 --> 00:01:45.235
+Hybrid search merges both lists.
+
+00:01:45.235 --> 00:01:51.153
+Then a reranker reads the best candidates carefully, and keeps the top three.
+
+00:01:52.253 --> 00:01:55.905
+We give those three chunks to the model with a clear rule:
+
+00:01:55.905 --> 00:02:01.571
+answer only from these sources, cite them, and say I don't know if the answer isn't there.
+
+00:02:02.671 --> 00:02:04.796
+In a chat, people say it.
+
+00:02:04.796 --> 00:02:06.410
+Can I do it abroad?
+
+00:02:06.410 --> 00:02:09.130
+Search can't know what it means.
+
+00:02:09.130 --> 00:02:15.928
+So first, we rewrite the follow-up into a full question, using the chat history.
+
+00:02:15.928 --> 00:02:18.223
+That is conversational RAG.
+
+00:02:19.323 --> 00:02:22.679
+When an answer is wrong, ask one question:
+
+00:02:22.679 --> 00:02:26.195
+was the needed fact in the retrieved chunks?
+
+00:02:26.195 --> 00:02:28.832
+If not, it's a retrieval failure:
+
+00:02:28.832 --> 00:02:30.031
+fix the search.
+
+00:02:30.031 --> 00:02:32.748
+If yes, it's a generation failure:
+
+00:02:32.748 --> 00:02:34.985
+fix the prompt or the model.
+
+00:02:36.086 --> 00:02:40.461
+A survey by Gao and colleagues describes three stages.
+
+00:02:40.461 --> 00:02:41.271
+Naive RAG:
+
+00:02:41.271 --> 00:02:43.783
+chunk, embed, retrieve, answer.
+
+00:02:43.783 --> 00:02:48.887
+Advanced RAG adds query rewriting, hybrid search and reranking.
+
+00:02:48.887 --> 00:02:52.046
+That is what you build in our notebook.
+
+00:02:52.046 --> 00:02:56.502
+Modular RAG turns each part into a module you can swap.
+
+00:02:57.602 --> 00:02:59.150
+Now try it yourself.
+
+00:02:59.150 --> 00:03:05.110
+The slides, the lab and the notebook are all on the DeepFlow RAG lab website.
+
