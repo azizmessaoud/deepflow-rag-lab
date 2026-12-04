@@ -27,17 +27,17 @@ For the person leading the session. Students follow the same timeline on the [Pr
 | 14:30–14:40 | 10 | Visual pipeline and simulator | Ask learners to guess what retrieval will return, then reveal it |
 | 14:40–14:55 | 15 | Lab Stations 1 and 2 | Diagnose a failure first (Station 1), then the retrieval metrics (Station 2): score retrieval before the answer |
 | 14:55–15:00 | 5 | Break and notebook setup | Teams run the first cells. If setup stalls, they stay in the Lab |
-| 15:00–15:40 | 40 | Workshop Notebook | Build and inspect the RAG flow together. Teams without a working key do the retrieval exercises. Teams that finish early take a trap from the bank below |
+| 15:00–15:40 | 40 | Workshop Notebook | Build and inspect the RAG flow together; it needs no key. Teams that finish early take a trap from the bank below or move on to the Team Notebook |
 | 15:40–15:50 | 10 | Kahoot | Check understanding against the 70% target |
 | 15:50–16:00 | 10 | Reflection and close | One thing learned and one question that remains. Take-home: the AI judge |
 
 **If you run late**, cut in this order: Station 2, the notebook's Hit@3 measurement, the notebook's YOUR TURN 5. Never cut Station 1 or the Kahoot.
 
-**Mixed levels:** beginners stay on the Lab, the simulator and the notebook's rescue cells; coders who work ahead get the break-it traps. Nobody needs a key to diagnose.
+**Mixed levels:** beginners stay on the Lab, the simulator and the notebook's rescue cells; coders who work ahead get the break-it traps. The Workshop Notebook, the Lab and the simulator need no key.
 
 ## Why it works for this room
 
-- **A corpus they can judge.** All 14 documents are rules of an invented faculty, written like the ones students live with. They can tell a wrong answer without looking it up, which is what makes diagnosis possible.
+- **A corpus they can judge.** The 14 documents are an invented faculty's rules, guides, services, calendar and AI course notes, written like the material students live with. They can tell a wrong answer without looking it up, which is what makes diagnosis possible.
 - **Evaluation as diagnosis.** Stations 1 and 2 separate the two halves: first, did the right chunk come back (Hit@3, Recall@3)? Only then, is the answer faithful to it? The 15 questions in `groq_rag/questions.json` are the gold set: each has the passage that should come back. Rerun them after every change to chunking, embeddings, prompt or model.
 - **Metrics are clues.** An average Hit@3 of 87% hides which 2 questions broke. Always open the per-question table, then read the chunks of the failing ones.
 - **Say every result the same way:** *we changed Z, the score went from X to Y, because…*
