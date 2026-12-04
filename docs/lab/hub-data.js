@@ -1,55 +1,49 @@
 /* Student-facing session flow, warm-up, and learning resources. */
 window.HUB = {
 
-/* 2 hours, online, for beginners. Momentum rule: nobody listens for more than 20 minutes
-   in a row, and every block ends with a visible result (a bet, a number, a broken answer).
-   Order: see the whole loop working first (live 5-step demo), then the slides explain each
-   part, then diagnose (Stations 1 and 2), build (notebook), break it on purpose, Kahoot.
+/* 2 hours, online, for beginners. Order: slides, the visual diagram, the lab step by
+   step, Python practice, Kahoot, finishing block. Each block names the slides on
+   screen, the lab page people should be on, and the stations that should be open.
    The must-leave skill is diagnosis: retrieval failure or generation failure, with
    evidence. Success: the class averages at least 70% on the closing Kahoot.
+   Saturday 5 December 2026, 14:00 to 16:00.
+   One question runs through the whole session: "What are the exact retake dates, and is
+   the grade capped?" (Station 1, card D1).
    If late, cut in this order: Station 2, the notebook's Hit@3 measurement,
-   the notebook's YOUR TURN 5, the break-it round down to one question.
-   Station 1, the demo's "I don't know" question and the Kahoot are never cut. */
+   the notebook's YOUR TURN 5. Station 1 and the Kahoot are never cut.
+   Teams without a working Colab or key stay in the Lab and the simulator. */
 run: [
-  { id: "welcome", t: "0:00", m: 5, page: "start", open: [], slides: [1, 2, 3],
+  { id: "welcome", t: "14:00", m: 5, page: "start", open: [], slides: [1, 2, 3],
     title: "Welcome: join with the class code, pick a team",
     you: "Type the class code your teacher says, your first name and a team name, then Enter the lab. Meet your roles: Driver, Skeptic, Reporter.",
   },
-  { id: "demo", t: "0:05", m: 10, page: "kit", open: [], slides: [],
-    title: "Live demo: the smallest RAG that works",
-    you: "Watch Aziz run “RAG from scratch in 5 steps” on the faculty rules you will use all session: chunk, embed, store, retrieve, answer. Bet in chat before each step. The last question is one the documents can't answer: will it say I don't know, or invent?",
-  },
-  { id: "slides", t: "0:15", m: 20, page: "learn", open: [], slides: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
-    title: "Slides: why each part of the demo exists",
+  { id: "slides", t: "14:05", m: 25, page: "learn", open: [], slides: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+    title: "Slides: RAG from zero",
     you: "Listen and answer the quick questions in chat: why a model makes things up, chunks, embeddings, vector databases, hybrid search, reranking, and chat with memory.",
   },
-  { id: "visual", t: "0:35", m: 5, page: "learn", open: [], slides: [18],
+  { id: "visual", t: "14:30", m: 10, page: "learn", open: [], slides: [18],
     title: "The visual diagram: RAG, step by step",
-    you: "Open “RAG, step by step” on the Learn page. Guess each step in chat, then click and check. One question in the simulator: hit or miss?",
+    you: "Open “RAG, step by step” on the Learn page. Before each step, guess in chat what happens; then click and check. We end with one question in the simulator: hit or miss?",
   },
-  { id: "lab1", t: "0:40", m: 15, page: "lab", open: [1, 2], slides: [19],
-    title: "Diagnose: Stations 1 and 2",
-    you: "Station 1: for each card, was the needed fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Station 2: compute Hit@3 and Recall@3 by hand. Score retrieval first, then the answer.",
+  { id: "lab1", t: "14:40", m: 15, page: "lab", open: [1, 2], slides: [19],
+    title: "Lab, step by step: Stations 1 and 2",
+    you: "Station 1: for each card, was the needed fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Station 2: compute Hit@3 and Recall@3 by hand. Stations 3 to 5 open after this, to finish at home.",
   },
-  { id: "break", t: "0:55", m: 5, page: "kit", open: [1, 2, 3, 4, 5], slides: [20],
+  { id: "break", t: "14:55", m: 5, page: "kit", open: [1, 2, 3, 4, 5], slides: [20],
     title: "Break, and start the notebook",
     you: "Open the Workshop Notebook from the Kit page, save a copy in Drive, and run its first two code cells. They need a minute or two to install.",
   },
-  { id: "python", t: "1:00", m: 30, page: "kit", open: [1, 2, 3, 4, 5], slides: [21],
+  { id: "python", t: "15:00", m: 40, page: "kit", open: [1, 2, 3, 4, 5], slides: [21],
     title: "Python: build your chatbot in Colab",
-    you: "Part A (18 min): chunks, embeddings, vector database, hybrid search, reranking. Part B (12 min): answers, a chat with memory in LangChain, and finding what broke. 7 YOUR TURN checks with hints. Last cell: send your results with the class code.",
+    you: "Part A (25 min): chunks, embeddings, vector database, hybrid search, reranking. Part B (15 min): answers, a chat with memory in LangChain, and finding what broke. 7 YOUR TURN checks with hints. Last cell: send your results with the class code. Finished early? Break it on purpose: try a two-part question, an outdated rule, a look-alike document or a question the documents can't answer, and post retrieval or generation failure with the evidence. Colab stuck? Stay in the Lab and the simulator.",
   },
-  { id: "breakit", t: "1:30", m: 10, page: "learn", open: [1, 2, 3, 4, 5], slides: [],
-    title: "Break it on purpose",
-    you: "Each team gets one trap: a two-part question (HackFDS length and team size), an outdated source (the 2024-2025 archive rules), a look-alike document (the master's or staff guide), or a question the documents can't answer. Run it in the notebook or the simulator. Reporter posts: the question, retrieval or generation failure, and the evidence.",
-  },
-  { id: "kahoot", t: "1:40", m: 10, page: "start", open: [1, 2, 3, 4, 5], slides: [22],
+  { id: "kahoot", t: "15:40", m: 10, page: "start", open: [1, 2, 3, 4, 5], slides: [22],
     title: "Kahoot: 8 questions, podium",
     you: "Join the Kahoot on your phone with the PIN on screen. Answer fast but read the question twice.",
   },
-  { id: "close", t: "1:50", m: 10, page: "start", open: [1, 2, 3, 4, 5], slides: [23, 24, 25],
+  { id: "close", t: "15:50", m: 10, page: "start", open: [1, 2, 3, 4, 5], slides: [23, 24, 25],
     title: "Finishing block",
-    you: "One sentence in chat: one thing you learned and one thing you are still unsure about. Take-home: label 5 answers yourself, run the AI judge on them, count where it disagrees with you. Next: the Secure RAG Capstone.",
+    you: "One sentence in chat: one thing you learned and one thing you are still unsure about. Next: the Secure RAG Capstone, where you build an assistant that cites its sources and refuses to guess.",
   },
 ],
 
@@ -120,7 +114,7 @@ resources: [
   ["AI Architecture Design, Eng Sameh (video playlist)", "https://www.youtube.com/playlist?list=PLfBN40jBVI-U", "5 sessions from MLOps MENA. Session 4 covers RAG: ingestion, chunking, vector DB and guardrails. Session 5 covers deploying it."],
   ["Learn RAG From Scratch (freeCodeCamp, 2.5 h)", "https://www.youtube.com/watch?v=sVcwVQRHIc8", "Lance Martin, LangChain. After today: multi-query, RAG Fusion, HyDE, routing, RAPTOR, ColBERT, CRAG, adaptive RAG."],
   ["Workshop Notebook in Colab", "https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb", "The notebook from the session. File, then Save a copy in Drive, to keep your changes."],
-  ["RAG from scratch in 5 steps (Colab)", "https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb", "The live demo, no key: chunk, embed, store, retrieve, answer."],
+  ["RAG from scratch in 5 steps (Colab)", "https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb", "The whole loop in one screen, no key: chunk, embed, store, retrieve, answer."],
   ["RAG Playground", "https://ragplay.vercel.app/", "Watch splitting, embedding, semantic search and generation step by step, with your own text."],
   ["Renumics RAG (GitHub)", "https://github.com/Renumics/renumics-rag", "Open source. Plots questions and chunks on one embedding map, so you can see why a retrieval missed."],
   ["RAG Visualized (Zack Proser)", "https://zackproser.com/demos/rag-visualized", "Press Play and watch one question travel through the pipeline. Switch semantic, keyword and hybrid search."],

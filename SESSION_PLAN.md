@@ -2,43 +2,49 @@
 
 For the person leading the session. Students follow the same timeline on the [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) start page.
 
-**Goal:** everyone leaves able to look at a wrong answer and say *retrieval failure* or *generation failure*, with the evidence.
+**Saturday 5 December 2026, 14:00 to 16:00, online.** This is the only schedule: ignore older notes written for a 90-minute session.
 
-**Momentum rules**
+**Who:** university students with mixed coding experience, in small teams (Driver, Skeptic, Reporter).
 
-1. Nobody listens for more than 20 minutes in a row.
-2. Every block ends with something visible: a bet in chat, a number, or a broken answer.
-3. Show the whole loop working before explaining any part of it.
-4. Each failure on screen is a lesson. Stop, ask the room "retrieval or generation?", then check the chunks.
-5. Say every result the same way: *we changed Z, the score went from X to Y, because…*
+**Goal:** by the end, each learner can classify a RAG failure as *retrieval* or *generation* and point to the evidence. The closing Kahoot checks it: target class average 70%.
 
-## Timeline
+**One question all session:** *"What are the exact retake dates, and is the grade capped?"* (Station 1, card D1). Come back to it in the slides, the visual, the Stations and the notebook.
 
-| Time | Min | Block | What you do | What they do |
-|---|---|---|---|---|
-| 0:00 | 5 | Welcome | Class code on screen, roles: Driver, Skeptic, Reporter | Join the lab, pick a team |
-| 0:05 | 10 | Live demo: the smallest RAG that works | Run [RAG from scratch in 5 steps](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) on the faculty rules. No framework, no key. Ask for a bet before each step | Bet in chat: will the last question be refused or invented? |
-| 0:15 | 20 | Slides 4 to 17 | Explain each part they just saw run: chunks, embeddings, vector DB, hybrid search, reranking, chat memory | Quick questions in chat |
-| 0:35 | 5 | RAG, step by step (slide 18) | Click through the visual, one simulator question | Guess each step, hit or miss? |
-| 0:40 | 15 | Diagnose: Stations 1 and 2 | "Score retrieval first, then the answer" | Label 4 cards, compute Hit@3 and Recall@3 by hand |
-| 0:55 | 5 | Break | Workshop Notebook link on screen | Save a copy, run the first two cells |
-| 1:00 | 30 | Build: Workshop Notebook | Part A 18 min, Part B 12 min. Walk the rooms | 7 YOUR TURN checks |
-| 1:30 | 10 | Break it on purpose | Give each team one trap from the bank below | Reporter posts: question, failure type, evidence |
-| 1:40 | 10 | Kahoot | 8 questions | Phones |
-| 1:50 | 10 | Close | Take-home: AI judge vs your own labels | One thing learned, one thing unclear |
+**The diagnostic, every time:**
 
-**If you run late**, cut in this order: Station 2, the notebook's Hit@3 measurement, YOUR TURN 5, then the break-it round down to one question for the whole room. Never cut Station 1, the demo's "I don't know" question or the Kahoot.
+- The needed fact is **missing from the retrieved passages**: look at the corpus, the parsing or the retrieval.
+- The fact **is there, but the answer changes or drops it**: look at the generation.
+- Either way, ask the team to show the passage that supports their diagnosis.
 
-## Why this order
+**Teaching move in every block:** predict, try, inspect the evidence, explain.
 
-- **Demo first.** The 5-step notebook is the whole idea in one screen. After that, every slide answers "why is that step there?" instead of asking students to imagine a system they haven't seen.
+## Run of show
+
+| Time | Min | Activity | Teaching move |
+|---|---|---|---|
+| 14:00–14:05 | 5 | Welcome, join the Lab, form teams | Get everyone into the shared activity before the lesson starts |
+| 14:05–14:30 | 25 | Slides: RAG from zero | Explain the core ideas; pause for quick predictions and questions in chat. Optional: run the [5-step notebook](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) for 3 minutes so they see the whole loop work, and ask them to bet on its "I don't know" question |
+| 14:30–14:40 | 10 | Visual pipeline and simulator | Ask learners to guess what retrieval will return, then reveal it |
+| 14:40–14:55 | 15 | Lab Stations 1 and 2 | Diagnose a failure first (Station 1), then the retrieval metrics (Station 2): score retrieval before the answer |
+| 14:55–15:00 | 5 | Break and notebook setup | Teams run the first cells. If setup stalls, they stay in the Lab |
+| 15:00–15:40 | 40 | Workshop Notebook | Build and inspect the RAG flow together. Teams without a working key do the retrieval exercises. Teams that finish early take a trap from the bank below |
+| 15:40–15:50 | 10 | Kahoot | Check understanding against the 70% target |
+| 15:50–16:00 | 10 | Reflection and close | One thing learned and one question that remains. Take-home: the AI judge |
+
+**If you run late**, cut in this order: Station 2, the notebook's Hit@3 measurement, the notebook's YOUR TURN 5. Never cut Station 1 or the Kahoot.
+
+**Mixed levels:** beginners stay on the Lab, the simulator and the notebook's rescue cells; coders who work ahead get the break-it traps. Nobody needs a key to diagnose.
+
+## Why it works for this room
+
 - **A corpus they can judge.** All 14 documents are rules of an invented faculty, written like the ones students live with. They can tell a wrong answer without looking it up, which is what makes diagnosis possible.
 - **Evaluation as diagnosis.** Stations 1 and 2 separate the two halves: first, did the right chunk come back (Hit@3, Recall@3)? Only then, is the answer faithful to it? The 15 questions in `groq_rag/questions.json` are the gold set: each has the passage that should come back. Rerun them after every change to chunking, embeddings, prompt or model.
 - **Metrics are clues.** An average Hit@3 of 87% hides which 2 questions broke. Always open the per-question table, then read the chunks of the failing ones.
+- **Say every result the same way:** *we changed Z, the score went from X to Y, because…*
 
 ## Break it on purpose: trap bank
 
-The corpus was built with these traps in it. Hand one per team. Expected outcome first, so you can steer.
+For teams that finish the notebook early, or as a whole-room question if time allows. The corpus was built with these traps in it. Expected outcome first, so you can steer.
 
 | Trap | Question to ask | What should happen | What usually breaks |
 |---|---|---|---|

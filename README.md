@@ -24,14 +24,12 @@ You need a laptop, a Google account and your phone. Nothing to install, no API k
 | Step | What you do | Open |
 |---|---|---|
 | 1 | Join with your name and team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) |
-| 2 | Watch the smallest RAG that works, live, and bet on each step | [RAG from scratch in 5 steps](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) |
-| 3 | Follow the slides and try the sliders | [Explained: chunks, embeddings, cosine similarity](https://azizmessaoud.github.io/deepflow-rag-lab/explain/) |
-| 4 | Guess each step of RAG, then check | [RAG, step by step](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) |
-| 5 | Diagnose: Stations 1 and 2 with your team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#lab) |
-| 6 | Build your chatbot in Python | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb) |
-| 7 | Break it on purpose: a two-part question, an outdated rule, a look-alike document, a question with no answer | Notebook or [Simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) |
-| 8 | Play the Kahoot | PIN shown live |
-| 9 | Say one thing you learned and one thing still unclear | session chat |
+| 2 | Watch the slides and try the sliders | [Explained: chunks, embeddings, cosine similarity](https://azizmessaoud.github.io/deepflow-rag-lab/explain/) |
+| 3 | Guess each step of RAG, then check | [RAG, step by step](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) |
+| 4 | Do Stations 1 and 2 with your team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#lab) |
+| 5 | Build your chatbot in Python. Finished early? Break it on purpose: a two-part question, an outdated rule, a look-alike document, a question with no answer | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb) |
+| 6 | Play the Kahoot | PIN shown live |
+| 7 | Say one thing you learned and one thing still unclear | session chat |
 
 **Lost?** Ask in the session chat, or read the [FAQ](FAQ.md).
 
@@ -45,7 +43,7 @@ You need a laptop, a Google account and your phone. Nothing to install, no API k
 | [DeepLearning.AI RAG course lecture notes](https://community.deeplearning.ai/t/rag-lecture-notes/852809) | 5 modules, from search to production |
 | [AI Architecture Design, Eng Sameh (MLOps MENA)](https://www.youtube.com/playlist?list=PLfBN40jBVI-U) | Video playlist, 5 sessions. Session 4 covers RAG: ingestion, chunking, vector DB and guardrails. Session 5 covers deploying it. |
 | [Workshop guide](RAG_WORKSHOP_GUIDE.md) | The full explanation in text |
-| [Session plan](SESSION_PLAN.md) | The 2-hour timeline, why it runs in this order, and the break-it-on-purpose trap bank |
+| [Session plan](SESSION_PLAN.md) | The 14:00–16:00 run of show, the late-running plan, and the break-it-on-purpose trap bank |
 | [Simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) | Change one setting and watch the search change |
 | [RAG Playground](https://ragplay.vercel.app/) | Watch splitting, embedding, semantic search and generation step by step, with your own text |
 | [Renumics RAG](https://github.com/Renumics/renumics-rag) | Open-source RAG assistant that plots your questions and chunks on one embedding map, so you can see why a retrieval missed |
@@ -61,11 +59,11 @@ Today's session follows the same path as the DeepLearning.AI RAG course (Zain Ha
 
 | Course module | What it adds | Where we met it today |
 |---|---|---|
-| 1. Introduction to RAG | The architecture and real uses | The live 5-step demo and the opening slides |
+| 1. Introduction to RAG | The architecture and real uses | The slides and the 5-step notebook |
 | 2. Information retrieval | Keyword (BM25), semantic and hybrid search, and how to evaluate a retriever | Stations 1 and 2, the simulator |
 | 3. Retrieval in production | Vector databases, approximate nearest neighbours, chunking, query parsing, reranking | Notebook Part A |
-| 4. LLMs and text generation | Transformers, grounding the prompt, iterative workflows | Notebook Part B, the "I don't know" question |
-| 5. Monitoring and evaluation | Metrics and tracing for a system in use | Break it on purpose, the AI-judge take-home |
+| 4. LLMs and text generation | Transformers, grounding the prompt, iterative workflows | Notebook Part B |
+| 5. Monitoring and evaluation | Metrics and tracing for a system in use | Stations 1 and 2, the AI-judge take-home |
 
 ### The notebooks from the session, in Colab
 
@@ -74,7 +72,7 @@ Open one, then **File → Save a copy in Drive** so your changes stay yours.
 | Notebook | What it is | Open |
 |---|---|---|
 | Workshop Notebook | The one we built together: chatbot over the faculty rules, 7 checks | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb) |
-| RAG from scratch in 5 steps | The live demo: chunk, embed, store, retrieve, answer, no key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) |
+| RAG from scratch in 5 steps | The whole loop in one screen: chunk, embed, store, retrieve, answer, no key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) |
 | Python Practice | Build a tiny search and score it, no key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb) |
 
 Want to see the results before running anything? [Read every notebook with its outputs](https://azizmessaoud.github.io/deepflow-rag-lab/notebooks/).
