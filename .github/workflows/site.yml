@@ -26,8 +26,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install the site builder
-        run: pip install markdown nbconvert nbclient ipykernel
+      # Colab ships matplotlib, pandas, requests, ipywidgets and friends preinstalled, so the
+      # notebooks never pip-install them. Install them here too, or a notebook that works in
+      # Colab fails on its first cell in CI (RAG_Python_Practice did: no matplotlib).
+      - name: Install the site builder and Colab's preinstalled libraries
+        run: pip install markdown nbconvert nbclient ipykernel matplotlib numpy pandas requests ipywidgets
 
       # The notebooks run top to bottom on a CPU runner so the site shows real outputs.
       # Cells that need Gemini use the GEMINI_API_KEY repository secret; without it they
@@ -35,6 +38,7 @@ jobs:
       - name: Run the notebooks
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           mkdir -p _executed
           for nb in notebooks/*.ipynb; do
@@ -44,6 +48,25 @@ jobs:
               || echo "::warning::$nb did not finish; the site shows it without outputs"
             echo "::endgroup::"
           done
+
+      # The notebooks run with --allow-errors so one broken cell never blocks the site.
+      # This step lists every cell that ended in an error, on the run's summary page,
+      # so a cell that breaks in Colab (a retired model, a removed API) shows up here first.
+      # Errors from the student TODO cells are expected: their rescue cell follows.
+      - name: List the cells that ended in an error
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          print("### Notebook cells that ended in an error\n")
+          for nb in sorted(pathlib.Path("_executed").glob("*.ipynb")):
+              cells = json.loads(nb.read_text(encoding="utf-8"))["cells"]
+              bad = [(i, o.get("ename", "?"), o.get("evalue", "")[:120]) for i, c in enumerate(cells) if c["cell_type"] == "code"
+                     for o in c.get("outputs", []) if o.get("output_type") == "error"]
+              print(f"**{nb.name}**: {len(bad)} error cell(s)\n")
+              for i, name, value in bad:
+                  print(f"- cell {i}: `{name}` {value}")
+              print()
+          PY
 
       - name: Score groq_rag at three chunk sizes
         run: |

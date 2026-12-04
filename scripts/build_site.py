@@ -54,7 +54,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 iframe.nb{width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;background:#fff}
 """
 
-NAV = [("", "Home"), ("video/", "Video"), ("slides/", "Slides"), ("guide/", "Workshop guide"), ("lab/", "Practice Lab"), ("explain/", "Explained"), ("visual/", "RAG step by step"), ("simulator/", "Simulator"),
+NAV = [("", "Home"), ("video/", "Video"), ("slides/", "Slides"), ("guide/", "Workshop guide"), ("plan/", "Session plan"), ("lab/", "Practice Lab"), ("explain/", "Explained"), ("visual/", "RAG step by step"), ("deep/", "RAG in depth"), ("simulator/", "Simulator"),
        ("notebooks/", "Notebooks"), ("faq/", "FAQ")]
 
 
@@ -87,7 +87,7 @@ def site_links(text, depth=0):
     text = text.replace("](groq_rag/)", f"]({REPO}/tree/main/groq_rag)")
     text = text.replace("](.github/workflows/site.yml)", f"]({REPO}/blob/main/.github/workflows/site.yml)")
     return (text.replace("](FAQ.md)", f"]({up}faq/)").replace("](RAG_FAQ.md)", f"]({up}faq/#rag-faq-and-troubleshooting)")
-            .replace("](RAG_WORKSHOP_GUIDE.md)", f"]({up}guide/)"))
+            .replace("](RAG_WORKSHOP_GUIDE.md)", f"]({up}guide/)").replace("](SESSION_PLAN.md)", f"]({up}plan/)"))
 
 
 def build_notebooks():
@@ -134,7 +134,7 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
-    for name in ("visual", "simulator", "lab", "explain", "slides", "video"):
+    for name in ("visual", "simulator", "lab", "explain", "slides", "video", "deep"):
         shutil.copytree(ROOT / "docs" / name, SITE / name)
     shutil.copytree(ROOT / "assets", SITE / "assets")
 
@@ -147,6 +147,7 @@ def main():
 <a class="card" href="notebooks/"><b>Workshop Notebook</b><span>No key: build a chatbot that reads documents, 7 checks with hints</span></a>
 <a class="card" href="guide/"><b>Workshop guide</b><span>What RAG is, when to use it, design trade-offs and troubleshooting</span></a>
 <a class="card" href="explain/"><b>Chunking, embeddings, cosine</b><span>Explained with sliders, plus the 8 RAG architectures</span></a>
+<a class="card" href="deep/"><b>RAG in depth, on the chalkboard</b><span>One question all the way through, computed live, plus the 6 minutes of video worth showing</span></a>
 <a class="card" href="visual/"><b>RAG, step by step</b><span>The pipeline in 14 steps + a stack picked for your project</span></a>
 <a class="card" href="simulator/"><b>Simulator</b><span>Change chunk size and search method, watch retrieval</span></a>
 <a class="card" href="notebooks/"><b>Notebooks</b><span>Read the outputs, then open them in Colab</span></a>
@@ -163,6 +164,10 @@ def main():
         guide = guide.replace(source, target)
     (SITE / "guide").mkdir()
     (SITE / "guide" / "index.html").write_text(page("Workshop guide", md(guide), 1, "guide/"), encoding="utf-8")
+
+    plan = site_links((ROOT / "SESSION_PLAN.md").read_text(encoding="utf-8"), 1).replace("](README.md#", "](../#")
+    (SITE / "plan").mkdir()
+    (SITE / "plan" / "index.html").write_text(page("Session plan", md(plan), 1, "plan/"), encoding="utf-8")
 
     faq = (ROOT / "FAQ.md").read_text(encoding="utf-8") + "\n\n" + (ROOT / "RAG_FAQ.md").read_text(encoding="utf-8")
     (SITE / "faq").mkdir()
