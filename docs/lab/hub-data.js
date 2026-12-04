@@ -11,7 +11,7 @@ window.HUB = {
    the grade capped?" (Station 1, card D1).
    If late, cut in this order: Station 2, the notebook's Hit@3 measurement,
    the notebook's YOUR TURN 5. Station 1 and the Kahoot are never cut.
-   Teams without a working Colab or key stay in the Lab and the simulator. */
+   Teams whose Colab cannot run stay in the Lab and the simulator. */
 run: [
   { id: "welcome", t: "14:00", m: 5, page: "start", open: [], slides: [1, 2, 3],
     title: "Welcome: join with the class code, pick a team",

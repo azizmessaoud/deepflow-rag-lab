@@ -38,7 +38,7 @@ For the person leading the session. Students follow the same timeline on the [Pr
 ## Why it works for this room
 
 - **A corpus they can judge.** The 14 documents are an invented faculty's rules, guides, services, calendar and AI course notes, written like the material students live with. They can tell a wrong answer without looking it up, which is what makes diagnosis possible.
-- **Evaluation as diagnosis.** Stations 1 and 2 separate the two halves: first, did the right chunk come back (Hit@3, Recall@3)? Only then, is the answer faithful to it? The 15 questions in `groq_rag/questions.json` are the gold set: each has the passage that should come back. Rerun them after every change to chunking, embeddings, prompt or model.
+- **Evaluation as diagnosis.** Stations 1 and 2 separate the two halves: first, did the right chunk come back (Hit@3, Recall@3)? Only then, is the answer faithful to it? The 15 questions in `groq_rag/questions.json` are the gold set: each lists the evidence text that should come back, and `evaluate.py` scores retrieval against it. Rerun it after every change to chunking or embeddings; check answers separately after a prompt or model change.
 - **Metrics are clues.** An average Hit@3 of 87% hides which 2 questions broke. Always open the per-question table, then read the chunks of the failing ones.
 - **Say every result the same way:** *we changed Z, the score went from X to Y, because…*
 
