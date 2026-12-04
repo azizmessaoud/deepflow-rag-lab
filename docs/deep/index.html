@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG in depth, on the chalkboard · DeepFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d10;--board:#121519;--line:#2a3038;--ink:#ECEFF3;--muted:#98a2ae;--chalk:#E8E8E2;--green:#7BE38F;--pink:#FF6FA3;--orange:#FF9F40;--blue:#6FB4FF;--yellow:#FFE27A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 60px}
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:700 38px/1.1 Caveat,cursive;margin:6px 0 2px;color:var(--chalk)}
+.sub{color:var(--muted);margin:0 0 14px;max-width:880px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--board);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.controls label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+select,input[type=text],input[type=number]{background:#0d1014;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13.5px}
+input[type=text]{width:290px}
+input[type=number]{width:64px}
+button{font:inherit;font-size:14px;background:#1b2027;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--orange)}
+button.primary{background:var(--orange);color:#111;border-color:var(--orange);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:14px}
+@media(max-width:980px){.stage{grid-template-columns:1fr}}
+.board{background:radial-gradient(ellipse at 30% 20%,#171b20,#0e1013 70%);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+.hand{font-family:Caveat,cursive}
+.el{opacity:0;transition:opacity .6s ease}
+.el.on{opacity:1}
+.el.now{animation:pop .9s ease}
+@keyframes pop{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.1s ease}
+.el.on .draw{stroke-dashoffset:0}
+.nav{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:rgba(0,0,0,.25)}
+.dots{display:flex;gap:5px;margin-left:auto}
+.dots i{width:9px;height:9px;border-radius:50%;background:#333a44;display:block;cursor:pointer}
+.dots i.on{background:var(--orange)}
+.panel{background:var(--board);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:300px}
+.panel h2{font:700 28px/1.1 Caveat,cursive;margin:0 0 4px;color:var(--chalk)}
+.panel .kicker{font:600 11.5px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.panel p{margin:8px 0}
+.muted{color:var(--muted)}.xs{font-size:12.5px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
+.chunk{background:#0d1014;border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin:6px 0;font-size:13px}
+.chunk.rel{border-color:var(--green)}
+.chunk .h{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:3px}
+.ov{background:rgba(255,226,122,.22);border-radius:3px}
+mark{background:rgba(123,227,143,.25);color:inherit;border-radius:3px;padding:0 1px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line)}
+.ok{color:var(--green);border-color:rgba(123,227,143,.5)}.bad{color:var(--pink);border-color:rgba(255,111,163,.5)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.vec{display:flex;gap:2px;margin:6px 0}
+.vec span{flex:1;height:22px;border-radius:2px}
+pre.prompt{white-space:pre-wrap;background:#0d1014;border:1px dashed var(--line);border-radius:10px;padding:10px;max-height:330px;overflow:auto;font-size:12.5px}
+.verdict{font:700 26px/1.15 Caveat,cursive;margin:6px 0}
+.grid15{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:6px 0}
+.grid15 b{height:20px;border-radius:4px;display:block;font:600 10px/20px Inter;text-align:center;color:#111}
+section.more{margin-top:26px}
+section.more h2{font:700 30px/1.1 Caveat,cursive;color:var(--chalk);margin:0 0 6px}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.clip{background:var(--board);border:1px solid var(--line);border-radius:12px;padding:12px}
+.clip h3{margin:0 0 4px;font-size:16px}
+.clip iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;margin-top:8px}
+.clip .ask{border-left:3px solid var(--orange);padding:4px 10px;margin:8px 0 0;font-size:13.5px}
+</style></head>
+<body><div class="wrap">
+<p class="xs"><a href="../">← DeepFlow RAG lab</a></p>
+<div class="top"><h1>RAG in depth: one question, all the way through</h1></div>
+<p class="sub">The diagram builds itself one step at a time, like a whiteboard lesson. The panel on the right is not a picture: every chunk, vector, score and metric is computed live in your browser over the 14 faculty documents and the 15 practice questions.</p>
+
+<div class="controls">
+ <label>Question <select id="qsel"></select></label>
+ <label>or type one <input type="text" id="qtxt" placeholder="Type your own question, then press Enter"></label>
+ <label>Chunk <input type="number" id="size" value="80" min="15" max="300" step="5"> words</label>
+ <label>Overlap <input type="number" id="ovl" value="10" min="0" max="100" step="5"></label>
+ <label>Search <select id="meth"><option value="hybrid">Hybrid (BM25 + semantic, RRF)</option><option value="keyword">Keyword (BM25)</option><option value="semantic">Semantic (embeddings)</option></select></label>
+ <label>top-k <input type="number" id="k" value="3" min="1" max="10"></label>
+</div>
+
+<div class="stage">
+ <div class="board">
+  <svg id="svg" viewBox="0 0 1000 620" role="img" aria-label="RAG pipeline drawn step by step">
+   <defs>
+    <filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8E8E2"/></marker>
+    <marker id="arg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BE38F"/></marker>
+    <marker id="arp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF6FA3"/></marker>
+   </defs>
+   <g filter="url(#chalk)" fill="none" stroke="#E8E8E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hand">
+    <!-- 1 documents -->
+    <g class="el" data-s="1">
+     <path d="M70 70 h70 l16 16 v84 h-86 z M140 70 v16 h16"/><path d="M84 104 h50 M84 118 h56 M84 132 h44 M84 146 h52"/>
+     <path d="M56 84 v94 h86" opacity=".6"/><path d="M42 98 v94 h86" opacity=".35"/>
+     <text x="168" y="104" fill="#E8E8E2" stroke="none" font-size="24">14 faculty documents</text>
+     <text x="168" y="130" fill="#98a2ae" stroke="none" font-size="20" id="t-words">rules, guides, calendar…</text>
+    </g>
+    <!-- 2 chunking -->
+    <g class="el" data-s="2">
+     <path class="draw" style="--len:80" d="M98 196 v46" marker-end="url(#ar)"/>
+     <g id="chunkrow"></g>
+     <text x="40" y="330" fill="#98a2ae" stroke="none" font-size="20" id="t-chunks">chunks</text>
+     <text x="112" y="222" fill="#FF6FA3" stroke="none" font-size="21">chunking strategy?</text>
+    </g>
+    <!-- 3 embedding + vector db -->
+    <g class="el" data-s="3">
+     <path class="draw" style="--len:120" d="M200 300 C 240 340, 250 380, 262 410" marker-end="url(#ar)"/>
+     <text x="236" y="374" fill="#E8E8E2" stroke="none" font-size="22">embedding</text>
+     <text x="96" y="392" fill="#6FB4FF" stroke="none" font-size="19" class="mono" id="t-vec">[0.12, −0.40, …]</text>
+     <ellipse cx="290" cy="430" rx="52" ry="13"/><path d="M238 430 v62 a52 13 0 0 0 104 0 v-62"/>
+     <text x="250" y="532" fill="#E8E8E2" stroke="none" font-size="22">vector database</text>
+     <g id="minimap" transform="translate(40,440)"></g>
+     <text x="96" y="420" fill="#FF6FA3" stroke="none" font-size="20">embedding model?</text>
+    </g>
+    <!-- 4 question + search -->
+    <g class="el" data-s="4">
+     <rect x="560" y="470" width="400" height="78" rx="14"/>
+     <text x="576" y="500" fill="#E8E8E2" stroke="none" font-size="22" id="t-q1">“When is the retake session?”</text>
+     <text x="576" y="530" fill="#98a2ae" stroke="none" font-size="20" id="t-q2"></text>
+     <path class="draw" style="--len:260" d="M560 520 C 470 540, 420 520, 350 482" stroke="#7BE38F" marker-end="url(#arg)"/>
+     <text x="410" y="560" fill="#7BE38F" stroke="none" font-size="22" id="t-search">search: top-3</text>
+     <g id="hits"></g>
+     <text x="40" y="610" fill="#FF6FA3" stroke="none" font-size="20" id="t-strategy">retrieval strategy?</text>
+    </g>
+    <!-- 5 augmentation -->
+    <g class="el" data-s="5">
+     <path class="draw" style="--len:330" d="M342 452 C 450 400, 520 330, 590 300" stroke="#FF6FA3" marker-end="url(#arp)"/>
+     <rect x="596" y="232" width="200" height="128" rx="10" stroke="#FF6FA3"/>
+     <text x="612" y="262" fill="#E8E8E2" stroke="none" font-size="21">rules + sources</text>
+     <text x="612" y="290" fill="#E8E8E2" stroke="none" font-size="21" id="t-src">[1] [2] [3]</text>
+     <text x="612" y="318" fill="#E8E8E2" stroke="none" font-size="21">+ the question</text>
+     <text x="612" y="346" fill="#98a2ae" stroke="none" font-size="19" id="t-tok">≈ 300 tokens</text>
+     <text x="600" y="222" fill="#FF6FA3" stroke="none" font-size="26" transform="rotate(-6 600 222)">AUGMENTED</text>
+     <path class="draw" style="--len:60" d="M760 470 v-104" marker-end="url(#ar)"/>
+    </g>
+    <!-- 6 generation -->
+    <g class="el" data-s="6">
+     <circle cx="700" cy="70" r="7"/><circle cx="740" cy="50" r="7"/><circle cx="740" cy="92" r="7"/><circle cx="780" cy="70" r="7"/><circle cx="700" cy="112" r="7"/><circle cx="780" cy="112" r="7"/>
+     <path d="M707 70 L733 50 M707 70 L733 92 M747 50 L773 70 M747 92 L773 70 M707 112 L733 92 M747 92 L773 112"/>
+     <text x="722" y="146" fill="#E8E8E2" stroke="none" font-size="24">LLM</text>
+     <path class="draw" style="--len:90" d="M700 232 C 690 200, 700 170, 715 156" marker-end="url(#ar)"/>
+     <rect x="830" y="40" width="150" height="180" rx="8" fill="#1d2228"/>
+     <text x="868" y="64" fill="#E8E8E2" stroke="none" font-size="20">ChatBot</text>
+     <rect x="846" y="78" width="118" height="44" rx="8" fill="#2c333b" stroke="none"/>
+     <rect x="846" y="132" width="118" height="56" rx="8" fill="#2c333b" stroke="none"/>
+     <text x="852" y="104" fill="#E8E8E2" stroke="none" font-size="15" id="t-ans1">answer…</text>
+     <text x="852" y="156" fill="#7BE38F" stroke="none" font-size="15" id="t-ans2">source [1]</text>
+     <path class="draw" style="--len:80" d="M792 82 C 806 82, 816 90, 828 100" stroke="#7BE38F" marker-end="url(#arg)"/>
+     <text x="790" y="34" fill="#7BE38F" stroke="none" font-size="22">Generation</text>
+    </g>
+    <!-- 7 evaluation -->
+    <g class="el" data-s="7">
+     <circle cx="452" cy="512" r="18" stroke="#FFE27A"/><text x="445" y="519" fill="#FFE27A" stroke="none" font-size="22">1</text>
+     <circle cx="812" cy="146" r="18" stroke="#FFE27A"/><text x="805" y="153" fill="#FFE27A" stroke="none" font-size="22">2</text>
+     <text x="420" y="466" fill="#FFE27A" stroke="none" font-size="21" id="t-ev1">① evidence in top-k?</text>
+     <text x="808" y="250" fill="#FFE27A" stroke="none" font-size="21" id="t-ev2">② backed?</text>
+    </g>
+    <!-- 8 calibration -->
+    <g class="el" data-s="8">
+     <path d="M30 250 C 18 330, 18 470, 34 590" stroke="#FF6FA3" opacity=".7"/>
+     <text x="392" y="252" fill="#FF6FA3" stroke="none" font-size="21">prompt strategy?</text>
+     <text x="392" y="276" fill="#98a2ae" stroke="none" font-size="19">cite, refuse if missing</text>
+     <text x="40" y="40" fill="#FFE27A" stroke="none" font-size="24">one change per run → rerun the 15 questions</text>
+    </g>
+   </g>
+  </svg>
+  <div class="nav">
+   <button id="prev">← Back</button><button class="primary" id="next">Next →</button><button id="play">▶ Play</button><button id="all">Show all</button>
+   <div class="dots" id="dots"></div>
+  </div>
+ </div>
+ <div class="panel" id="panel"></div>
+</div>
+
+<section class="more" id="watch">
+ <h2>Watch guide: the 6 minutes worth showing</h2>
+ <p class="sub">KodeKloud's <a href="https://www.youtube.com/watch?v=_HQ2H_0Ayy0" target="_blank" rel="noopener">RAG Explained For Beginners</a> (10 min) draws the same diagram by hand. For the workshop, play only these parts. Each player starts and stops at the right second, and each part ends with one question for the chat.</p>
+ <div class="clips">
+  <div class="clip"><h3>1 · Why search alone fails, and the 3 steps <span class="muted xs">0:24–3:54 · 3.5 min</span></h3>
+   <p class="xs muted">Keyword search vs summaries, embeddings, then retrieval, augmentation and generation drawn on one board.</p>
+   <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/_HQ2H_0Ayy0?start=24&amp;end=234&amp;rel=0" title="Clip 1" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+   <p class="ask"><b>Ask:</b> in our faculty documents, which step would break first for “Can I do my PFE alone?” Step 4 on the board above lets you check.</p></div>
+  <div class="clip"><h3>2 · Calibrating a RAG system <span class="muted xs">3:54–5:01 · 1 min</span></h3>
+   <p class="xs muted">Chunking, embedding and retrieval strategy depend on the kind of documents; the video annotates its board with each one.</p>
+   <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/_HQ2H_0Ayy0?start=234&amp;end=301&amp;rel=0" title="Clip 2" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+   <p class="ask"><b>Ask:</b> change one knob above (chunk size or search type). Did Hit@3 over the 15 questions go up or down, and why?</p></div>
+  <div class="clip"><h3>3 · Demo: chunk, embed, search <span class="muted xs">6:10–8:16 · 2 min, optional</span></h3>
+   <p class="xs muted">A vector database is created, documents are chunked and embedded, and a semantic search runs.</p>
+   <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/_HQ2H_0Ayy0?start=370&amp;end=496&amp;rel=0" title="Clip 3" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+   <p class="ask"><b>Ask:</b> the demo shows search working. What would you add to know when it doesn't? (Step 7: a gold set and Hit@k.)</p></div>
+ </div>
+ <p class="xs muted">Skip 0:00–0:24 (intro), 5:01–6:10 (lab setup) and 8:16–end (web interface and course offer). What the video does not cover, and this page does: measuring retrieval separately from the answer, and questions the documents cannot answer.</p>
+</section>
+</div>
+
+<script src="../lab/data.js"></script>
+<script src="../lab/engine.js"></script>
+<script>
+const D = window.DATA, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const EXTRA = [
+  { id: "X1", question: "What is the official colour of the faculty?", evidence: [], none: true },
+  { id: "X2", question: "When is the retake session, and is the grade capped?", evidence: ["retake session takes place in July", "capped at 12/20"] },
+];
+const QUESTIONS = [...EXTRA.slice(1), ...D.dev, EXTRA[0]];
+const STEPS = ["Documents", "Chunking", "Embedding", "Retrieval", "Augmentation", "Generation", "Evaluation", "Calibration"];
+let step = 1, world = null, worldKey = "", cur = null, timer = null;
+
+QUESTIONS.forEach((q, i) => $("qsel").insertAdjacentHTML("beforeend", `<option value="${i}">${q.id} · ${esc(q.question)}</option>`));
+STEPS.forEach((s, i) => $("dots").insertAdjacentHTML("beforeend", `<i title="${i + 1}. ${s}" data-i="${i + 1}"></i>`));
+
+function settings() {
+  const size = Math.max(15, Math.min(300, +$("size").value || 80));
+  const ovl = Math.max(0, Math.min(size - 5, +$("ovl").value || 0));
+  return { size, ovl, k: Math.max(1, Math.min(10, +$("k").value || 3)), method: $("meth").value };
+}
+function getWorld() {
+  const s = settings(), key = s.size + "/" + s.ovl;
+  if (key !== worldKey) { world = buildWorld(D.corpus, s.size, s.ovl); worldKey = key; }
+  return world;
+}
+function question() {
+  const typed = $("qtxt").value.trim();
+  if (typed) return { id: "you", question: typed, evidence: null };
+  return QUESTIONS[+$("qsel").value];
+}
+const wrapText = (s, n) => { const w = s.split(" "), out = [""]; for (const x of w) { if ((out[out.length - 1] + " " + x).length > n) out.push(x); else out[out.length - 1] += (out[out.length - 1] ? " " : "") + x; } return out; };
+const sentences = t => t.replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9])/).filter(s => s.length > 12);
+
+function compute() {
+  const W = getWorld(), s = settings(), q = question();
+  const res = search(W, q.question, s.method, s.k, 60);
+  const ev = q.evidence;
+  const m = ev && ev.length ? metrics(res.ranked, W.chunks, ev, s.k) : null;
+  let evRank = 0;
+  if (ev && ev.length) { const r = res.rankedPool.findIndex(i => isRelevant(W.chunks[i].text, ev)); evRank = r >= 0 ? r + 1 : 0; }
+  // extractive stand-in for generation: best-matching sentences of the top chunks
+  const qt = new Set(tokenize(q.question));
+  const cands = [];
+  res.ranked.forEach((id, r) => sentences(W.chunks[id].text).forEach(snt => {
+    const tk = tokenize(snt); const ov = tk.filter(t => qt.has(t)).length;
+    if (ov) cands.push({ snt, src: r + 1, score: ov / Math.sqrt(tk.length + 1) });
+  }));
+  cands.sort((a, b) => b.score - a.score);
+  const best = cands[0] && cands[0].score >= 0.5 ? cands.slice(0, 2) : [];
+  const answer = best.length ? best.map(c => `${c.snt} [${c.src}]`).join(" ") : "I don't have that information in the documents.";
+  const backed = ev && ev.length ? ev.some(e => flat(answer).includes(flat(e))) : null;
+  cur = { W, s, q, res, m, evRank, answer, best, backed };
+}
+
+/* ---------- the board ---------- */
+const DOC_COLORS = {}; Object.keys(D.corpus).sort().forEach((n, i) => DOC_COLORS[n] = `hsl(${(i * 360 / 14 + 20) % 360} 70% 66%)`);
+function drawBoard() {
+  const { W, s, q, res, m } = cur;
+  const words = Object.values(D.corpus).reduce((a, t) => a + t.split(/\s+/).length, 0);
+  $("t-words").textContent = `${words.toLocaleString()} words in total`;
+  // chunk row: 10 boxes, overlap shown as small yellow joins
+  let g = ""; for (let i = 0; i < 9; i++) { const x = 40 + i * 33; g += `<rect x="${x}" y="252" width="28" height="42" rx="4"/>`; if (s.ovl) g += `<rect x="${x + 24}" y="262" width="8" height="22" fill="#FFE27A" opacity=".45" stroke="none"/>`; }
+  g += `<text x="342" y="282" fill="#E8E8E2" stroke="none" font-size="22">…</text>`;
+  $("chunkrow").innerHTML = g;
+  $("t-chunks").textContent = `${W.chunks.length} chunks of ${s.size} words, ${s.ovl} shared`;
+  const v = W.emb[res.ranked[0] ?? 0];
+  $("t-vec").textContent = `[${[...v.slice(0, 3)].map(x => x.toFixed(2)).join(", ")}, … ${v.length} numbers]`;
+  // minimap: first two embedding dimensions
+  const pts = W.emb.map(e => [e[0], e[1]]);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const P = p => [8 + 150 * (p[0] - x0) / ((x1 - x0) || 1), 8 + 100 * (p[1] - y0) / ((y1 - y0) || 1)];
+  let mm = `<rect x="0" y="0" width="166" height="116" rx="8" stroke="#2a3038"/>`;
+  const top = new Set(res.ranked);
+  W.chunks.forEach((c, i) => { const [x, y] = P(pts[i]); mm += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${top.has(i) ? 4 : 2}" fill="${top.has(i) ? "#7BE38F" : DOC_COLORS[c.source]}" stroke="none" opacity="${top.has(i) ? 1 : .55}"/>`; });
+  const [qx, qy] = P([res.qv[0], res.qv[1]]);
+  mm += `<path d="M${qx - 6} ${qy} h12 M${qx} ${qy - 6} v12" stroke="#FF6FA3" stroke-width="2.5"/>`;
+  $("minimap").innerHTML = mm + `<text x="0" y="134" fill="#98a2ae" stroke="none" font-size="16">map of meaning: + is the question</text>`;
+  const ql = wrapText(`“${q.question}”`, 36);
+  $("t-q1").textContent = ql[0]; $("t-q2").textContent = ql.slice(1).join(" ").slice(0, 44);
+  $("t-search").textContent = `${s.method} search: top-${s.k}`;
+  let h = ""; res.ranked.slice(0, 4).forEach((id, r) => { const x = 240 + r * 40; const rel = m && m.rel[r]; h += `<circle cx="${x}" cy="586" r="14" stroke="${m ? (rel ? "#7BE38F" : "#FF6FA3") : "#E8E8E2"}"/><text x="${x - 5}" y="592" fill="#E8E8E2" stroke="none" font-size="17">${r + 1}</text>`; });
+  $("hits").innerHTML = h;
+  $("t-strategy").textContent = `retrieval strategy? (${s.method}, k=${s.k})`;
+  $("t-src").textContent = res.ranked.map((_, i) => `[${i + 1}]`).join(" ");
+  const ctxWords = res.ranked.reduce((a, i) => a + W.chunks[i].text.split(/\s+/).length, 0) + q.question.split(/\s+/).length + 40;
+  $("t-tok").textContent = `≈ ${Math.round(ctxWords * 1.35)} tokens`;
+  const a = wrapText(cur.answer.replace(/\s*\[\d\]/g, ""), 18);
+  $("t-ans1").textContent = (a[0] || "").slice(0, 20) + (a.length > 1 ? "…" : "");
+  $("t-ans2").textContent = cur.best.length ? `sources ${[...new Set(cur.best.map(b => b.src))].map(x => "[" + x + "]").join(" ")}` : "I don't know";
+  $("t-ev1").textContent = m ? `① evidence in top-${s.k}? ${m.hit ? "yes" : "NO"}` : "① evidence in top-k?";
+  $("t-ev2").textContent = cur.backed === null ? "② backed?" : `② backed? ${cur.backed ? "yes" : "check"}`;
+  document.querySelectorAll(".el").forEach(e => { const n = +e.dataset.s; e.classList.toggle("on", n <= step); e.classList.toggle("now", n === step); });
+  document.querySelectorAll("#dots i").forEach(d => d.classList.toggle("on", +d.dataset.i <= step));
+}
+
+/* ---------- the panel ---------- */
+const heat = v => `<div class="vec">${[...v].map(x => { const a = Math.min(1, Math.abs(x) * 2.2); return `<span title="${x.toFixed(3)}" style="background:${x >= 0 ? `rgba(111,180,255,${a})` : `rgba(255,111,163,${a})`}"></span>`; }).join("")}</div>`;
+function hl(text, q) { const qt = new Set(tokenize(q)); return esc(text).replace(/[A-Za-z0-9-]+/g, w => qt.has(w.toLowerCase()) ? `<mark>${w}</mark>` : w); }
+function chunkCard(c, r, score, rel) {
+  return `<div class="chunk ${rel ? "rel" : ""}"><div class="h"><span>[${r}] ${esc(c.source)} · chunk ${c.n}</span><span>${score !== undefined ? "score " + score.toFixed(3) : ""} ${rel === undefined || rel === null ? "" : rel ? '<span class="pill ok">has the evidence</span>' : '<span class="pill bad">no evidence</span>'}</span></div>${hl(c.text, cur.q.question)}</div>`;
+}
+const PANELS = {
+  1() {
+    const rows = Object.keys(D.corpus).sort().map(n => `<tr><td><span style="color:${DOC_COLORS[n]}">●</span> ${esc(n)}</td><td>${D.corpus[n].split(/\s+/).length}</td></tr>`).join("");
+    return `<div class="kicker">Step 1 · Prepare once</div><h2>The documents you trust</h2>
+    <p>An LLM has never read your faculty's rules. RAG gives it the right pages at question time. We start from 14 short documents: current rules, an <b>archive</b> of last year's rules, a master's guide and a staff guide that look like the student ones. Those look-alikes are on purpose: they are how retrieval goes wrong in real life.</p>
+    <table><tr><th>Document</th><th>Words</th></tr>${rows}</table>`;
+  },
+  2() {
+    const { W, s, q } = cur;
+    const src = (cur.res.ranked.length ? W.chunks[cur.res.ranked[0]].source : Object.keys(D.corpus)[0]);
+    const cs = W.chunks.filter(c => c.source === src).slice(0, 3);
+    const show = cs.map((c, j) => { const w = c.text.split(" "); const o = j > 0 ? s.ovl : 0; return `<div class="chunk"><div class="h"><span>${esc(src)} · chunk ${c.n} · words ${c.start}–${c.end}</span></div>${o ? `<span class="ov">${esc(w.slice(0, o).join(" "))}</span> ` : ""}${esc(w.slice(o).join(" "))}</div>`; }).join("");
+    return `<div class="kicker">Step 2 · Prepare once</div><h2>Cut the documents into chunks</h2>
+    <p>${W.chunks.length} chunks of ${s.size} words. Neighbouring chunks share <b>${s.ovl}</b> words (<span class="ov">highlighted</span>), so a sentence on a border is not lost.</p>
+    <p class="muted xs">Too small: one fact is cut in two and the two-part questions break. Too big: each chunk mixes topics, the score gets blurred, and you pay for words the model does not need. Change the chunk size above and watch Step 8.</p>${show}`;
+  },
+  3() {
+    const { W, res } = cur; const id = res.ranked[0] ?? 0, c = W.chunks[id];
+    const sims = W.emb.map((e, i) => [i, cosine(W.emb[id], e)]).filter(x => x[0] !== id).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    return `<div class="kicker">Step 3 · Prepare once</div><h2>Turn each chunk into numbers</h2>
+    <p>An embedding is a list of numbers that places a text on a map of meaning. Texts that mean similar things land close together. Here are the ${W.emb[id].length} numbers of one chunk (<span style="color:var(--blue)">blue</span> positive, <span style="color:var(--pink)">pink</span> negative):</p>
+    ${heat(W.emb[id])}<p class="xs muted">${esc(c.source)} · chunk ${c.n}</p>
+    <p>Its nearest neighbours on the map, by cosine similarity:</p>
+    <table>${sims.map(([i, v]) => `<tr><td>${v.toFixed(3)}</td><td>${esc(W.chunks[i].source)} · ${esc(W.chunks[i].text.slice(0, 80))}…</td></tr>`).join("")}</table>
+    <p class="xs muted">On this page the embedding is LSA (TF-IDF reduced to ${W.emb[id].length} dimensions with SVD) so it runs in your browser. The notebook uses a real neural embedding model; the idea is the same. The small map on the board plots the first two of these numbers for every chunk.</p>`;
+  },
+  4() {
+    const { W, s, res, m, q } = cur;
+    const one = (name, list, sc) => `<td style="width:33%">${list.slice(0, s.k).map((i, r) => `<div class="chunk ${q.evidence && q.evidence.length && isRelevant(W.chunks[i].text, q.evidence) ? "rel" : ""}" style="font-size:12px"><div class="h"><span>${r + 1}. ${esc(W.chunks[i].source.replace(".txt", ""))}</span></div>${esc(W.chunks[i].text.slice(0, 70))}…</div>`).join("")}</td>`;
+    return `<div class="kicker">Step 4 · Every question</div><h2>Find the closest chunks</h2>
+    <p>The question is embedded with the same model, then we search two ways. <b>Keyword (BM25)</b> finds exact words like NET-503. <b>Semantic</b> finds the same meaning in other words. <b>Hybrid</b> merges both lists with reciprocal rank fusion.</p>
+    <table><tr><th>Keyword</th><th>Semantic</th><th>Hybrid</th></tr><tr>${one("kw", res.kwAll)}${one("se", res.seAll)}${one("hy", search(W, q.question, "hybrid", s.k).ranked)}</tr></table>
+    <p>What goes to the model with <b>${s.method}</b> search, top-${s.k}:</p>
+    ${res.rows.map(r => chunkCard(r.chunk, r.rank, r.score, m ? m.rel[r.rank - 1] : undefined)).join("")}`;
+  },
+  5() {
+    const { W, res, q } = cur;
+    const prompt = `Answer the student's question using ONLY the sources below.\nCite the source number after each fact, like [1].\nIf the sources do not contain the answer, say: "I don't have that information."\n\n` +
+      res.ranked.map((id, r) => `[${r + 1}] (${W.chunks[id].source})\n${W.chunks[id].text}`).join("\n\n") + `\n\nQuestion: ${q.question}`;
+    return `<div class="kicker">Step 5 · Every question</div><h2>Augment: build the prompt</h2>
+    <p>This is the whole trick. The model does not search anything: we paste the chunks into its prompt, number them, and give it three rules. Here is the exact text it would receive:</p><pre class="prompt">${esc(prompt)}</pre>
+    <p class="xs muted">The “say I don't know” rule is what makes questions with no answer safe. Without it, a model fills the gap with something plausible.</p>`;
+  },
+  6() {
+    const { backed, q } = cur;
+    return `<div class="kicker">Step 6 · Every question</div><h2>Generate: answer from the sources</h2>
+    <div class="chunk" style="font-size:14.5px">${esc(cur.answer)}</div>
+    <p class="xs muted">Stand-in: this page has no LLM, so it picks the sentences from the retrieved chunks that best match the question and cites them. A real model rewrites them in its own words, which is exactly where it can drop a detail or change a number.</p>
+    ${q.none ? `<p>This question has no answer in the documents. The right output is <b>“I don't have that information.”</b> Anything else is a hallucination.</p>` : ""}
+    <p><b>Two ways generation fails even with the right chunk:</b> it ignores it (answers from memory), or it changes it (“24 hours” becomes “72 hours”, which is in the master's guide).</p>`;
+  },
+  7() {
+    const { m, s, q, evRank, backed, W } = cur;
+    if (!q.evidence) return `<div class="kicker">Step 7 · Measure</div><h2>Evaluate: you need a gold answer</h2><p>You typed your own question, so the page does not know which passage should come back. That is the point of a gold set: for each question, write down the evidence first. Then pick one of the 15 practice questions above to see the diagnosis.</p>`;
+    if (q.none) {
+      const top = cur.res.rows[0];
+      return `<div class="kicker">Step 7 · Measure</div><h2>Evaluate: a question with no answer</h2>
+      <div class="verdict" style="color:var(--yellow)">Nothing to find: the test is the refusal</div>
+      <p>No chunk mentions a colour, so Hit@k can't be scored. Retrieval still returns its ${s.k} “closest” chunks (the best is ${esc(top.chunk.source)}, score ${top.score.toFixed(3)}): nearest is not the same as relevant. The answer passes only if it says <b>I don't know</b>: ${cur.best.length ? '<span class="pill bad">it answered anyway</span>' : '<span class="pill ok">it refused</span>'}.</p>
+      <p class="xs muted">Before calling an answer a hallucination, check it is truly missing: search for the exact words with keyword search.</p>`;
+    }
+    const retr = m.hit === 1;
+    const verdict = !retr ? `<div class="verdict" style="color:var(--pink)">Retrieval failure</div><p>The evidence is not in the top ${s.k}. ${evRank ? `The first chunk with it is at rank <b>${evRank}</b>.` : "No chunk in the first 60 has it."} The model never saw it, so no prompt can fix this: change the search (chunk size, hybrid, k, a reranker).</p>`
+      : backed ? `<div class="verdict" style="color:var(--green)">Both halves pass</div><p>The evidence came back (rank ${m.firstRank}) and the answer quotes it.</p>`
+      : `<div class="verdict" style="color:var(--yellow)">Retrieval passed: now check the answer</div><p>The evidence is at rank ${m.firstRank}. If the final answer is wrong, it is a <b>generation failure</b>: fix the prompt or the model, not the search.</p>`;
+    return `<div class="kicker">Step 7 · Measure</div><h2>Evaluate: which half broke?</h2>
+    <p class="xs">Gold evidence for ${q.id}: ${q.evidence.map(e => `<span class="pill">${esc(e)}</span>`).join(" ")}</p>${verdict}
+    <table><tr><th>Hit@${s.k}</th><th>Recall@${s.k}</th><th>Reciprocal rank</th><th>Precision@${s.k}</th></tr>
+    <tr><td>${m.hit}</td><td>${m.recall.toFixed(2)} <span class="muted xs">(${m.nRel} of ${m.totalRel})</span></td><td>${m.rr.toFixed(2)}</td><td>${m.precision.toFixed(2)}</td></tr></table>
+    <p class="xs muted">Hit@k: did any chunk with the evidence come back? Recall@k: what share of all chunks with it came back? Reciprocal rank: 1 at rank 1, 0.5 at rank 2. ② on the board is checked on the answer, separately.</p>`;
+  },
+  8() {
+    const { W, s } = cur;
+    const runs = [["keyword", s.k], ["semantic", s.k], ["hybrid", s.k]].map(([meth, k]) => [meth, evaluateAll(W, D.dev, meth, k)]);
+    const mine = runs.find(r => r[0] === s.method)[1];
+    const dots = mine.per.map(p => `<b title="${esc(p.q.id + " " + p.q.question)}" style="background:${p.m.hit ? "var(--green)" : "var(--pink)"}">${p.q.id.slice(1)}</b>`).join("");
+    const misses = mine.per.filter(p => !p.m.hit);
+    return `<div class="kicker">Step 8 · Improve</div><h2>Calibrate: one change, rerun all 15</h2>
+    <p>Chunk ${s.size} words, overlap ${s.ovl}, top-${s.k}, over the 15 gold questions:</p>
+    <table><tr><th>Search</th><th>Hit@${s.k}</th><th>Recall@${s.k}</th><th>MRR</th><th>Words sent</th></tr>
+    ${runs.map(([n, r]) => `<tr${n === s.method ? ' style="color:var(--orange)"' : ""}><td>${n}</td><td>${(100 * r.hit).toFixed(0)}%</td><td>${r.recall.toFixed(2)}</td><td>${r.mrr.toFixed(2)}</td><td>${r.words.toFixed(0)}</td></tr>`).join("")}</table>
+    <p>Each square is one question with ${s.method} search (green: evidence found):</p><div class="grid15">${dots}</div>
+    ${misses.length ? `<p class="xs">Missed: ${misses.map(p => `<b>${p.q.id}</b> ${esc(p.q.question)}`).join(" · ")}</p>` : `<p class="xs">No miss at this setting. Try a smaller chunk to see what breaks.</p>`}
+    <p class="muted xs">Metrics are clues, not a grade: an average hides which question broke. Open the misses, read their chunks, then say the result the workshop way: <i>we changed Z, Hit@k went from X to Y, because…</i></p>`;
+  },
+};
+
+function render() { compute(); drawBoard(); $("panel").innerHTML = PANELS[step](); }
+function go(n) { step = Math.max(1, Math.min(8, n)); history.replaceState(null, "", "#step=" + step); render(); }
+$("next").onclick = () => go(step + 1);
+$("prev").onclick = () => go(step - 1);
+$("all").onclick = () => go(8);
+$("dots").onclick = e => { if (e.target.dataset.i) go(+e.target.dataset.i); };
+$("play").onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶ Play"; return; }
+  if (step === 8) go(1);
+  $("play").textContent = "❚❚ Pause";
+  timer = setInterval(() => { if (step >= 8) { clearInterval(timer); timer = null; $("play").textContent = "▶ Play"; } else go(step + 1); }, 6000);
+};
+["qsel", "size", "ovl", "meth", "k"].forEach(id => $(id).addEventListener("change", () => { if (id === "qsel") $("qtxt").value = ""; render(); }));
+$("qtxt").addEventListener("keydown", e => { if (e.key === "Enter") render(); });
+document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return; if (e.key === "ArrowRight") go(step + 1); if (e.key === "ArrowLeft") go(step - 1); });
+{ const m = location.hash.match(/step=(\d)/); if (m) step = Math.max(1, Math.min(8, +m[1])); }
+render();
+</script>
+</body></html>

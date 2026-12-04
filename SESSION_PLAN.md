@@ -31,6 +31,8 @@ For the person leading the session. Students follow the same timeline on the [Pr
 | 15:40–15:50 | 10 | Kahoot | Check understanding against the 70% target |
 | 15:50–16:00 | 10 | Reflection and close | One thing learned and one question that remains. Take-home: the AI judge |
 
+**Video and visual options.** The [RAG in depth](https://azizmessaoud.github.io/deepflow-rag-lab/deep/) page has a watch guide with three trimmed clips of KodeKloud's *RAG Explained For Beginners*, each with a question for the chat. Clip 1 (3.5 min, the three steps on a whiteboard) can replace three slides in the 14:05 block. In the 14:30 block, step through the chalkboard on the same page with the retake question: it shows the real chunks, scores and the Hit@3 verdict.
+
 **If you run late**, cut in this order: Station 2, the notebook's Hit@3 measurement, the notebook's YOUR TURN 5. Never cut Station 1 or the Kahoot.
 
 **Mixed levels:** beginners stay on the Lab, the simulator and the notebook's rescue cells; coders who work ahead get the break-it traps. The Workshop Notebook, the Lab and the simulator need no key.

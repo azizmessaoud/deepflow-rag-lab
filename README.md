@@ -44,6 +44,7 @@ You need a laptop, a Google account and your phone. Nothing to install, no API k
 | [AI Architecture Design, Eng Sameh (MLOps MENA)](https://www.youtube.com/playlist?list=PLfBN40jBVI-U) | Video playlist, 5 sessions. Session 4 covers RAG: ingestion, chunking, vector DB and guardrails. Session 5 covers deploying it. |
 | [Workshop guide](RAG_WORKSHOP_GUIDE.md) | The full explanation in text |
 | [Session plan](SESSION_PLAN.md) | The 14:00–16:00 run of show, the late-running plan, and the break-it-on-purpose trap bank |
+| [RAG in depth, on the chalkboard](https://azizmessaoud.github.io/deepflow-rag-lab/deep/) | One question followed through all 8 steps, every number computed live, with a watch guide for the best 6 minutes of KodeKloud's *RAG Explained For Beginners* |
 | [Simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) | Change one setting and watch the search change |
 | [RAG Playground](https://ragplay.vercel.app/) | Watch splitting, embedding, semantic search and generation step by step, with your own text |
 | [Renumics RAG](https://github.com/Renumics/renumics-rag) | Open-source RAG assistant that plots your questions and chunks on one embedding map, so you can see why a retrieval missed |
@@ -169,6 +170,7 @@ docs/lab/             Practice Lab (Stations, simulator, visual)
 docs/explain/         Chunking, embeddings and cosine similarity, explained
 docs/visual/          RAG, step by step (static page)
 docs/simulator/       RAG under the microscope (static page)
+docs/deep/            RAG in depth: chalkboard build-up over the real corpus, video watch guide
 docs/video/           RAG from zero: the 3-minute video (MP4 and WebM, voice inside)
 SESSION_PLAN.md       timeline, momentum rules, break-it trap bank
 scripts/build_site.py builds _site/ from the files above
