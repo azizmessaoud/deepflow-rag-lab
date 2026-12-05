@@ -19,7 +19,7 @@ run: [
   },
   { id: "slides", t: "14:05", m: 25, page: "learn", open: [], slides: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
     title: "1 · Slides with pictures: RAG from zero",
-    you: "Follow the slides on the Learn page (number 1). Answer the quick questions in chat: why a model makes things up, chunks, embeddings, vector databases, hybrid search, reranking, chat with memory, and what broke.",
+    you: "Follow the slides on the Learn page (number 1), then click through the visual diagrams just below them (1b). Answer the quick questions in chat: why a model makes things up, chunks, embeddings, vector databases, hybrid search, reranking, chat with memory, and what broke.",
   },
   { id: "visual", t: "14:30", m: 10, page: "learn", open: [], slides: [20],
     title: "2 · Video, then the simulator",

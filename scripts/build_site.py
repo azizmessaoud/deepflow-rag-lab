@@ -161,7 +161,7 @@ def main():
 <p style="font-size:18px">RAG lets a chatbot read your documents before it answers, like an open-book exam.
 Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
 <div class="cards">
-<a class="card" href="slides/"><i>14:05</i><b>1. Learn</b><span>The slides, with a picture for each idea</span></a>
+<a class="card" href="lab/#learn"><i>14:05</i><b>1. Learn</b><span>The slides, then the visual diagrams</span></a>
 <a class="card" href="video/"><i>14:30</i><b>2. Watch</b><span>RAG explained in 5 minutes, then the <u>simulator</u></span></a>
 <a class="card" href="lab/"><i>14:40</i><b>3. Practice</b><span>Lab Stations 1 and 2, in teams</span></a>
 <a class="card" href="{COLAB}RAG_Workshop_Notebook.ipynb"><i>15:00</i><b>4. Build</b><span>Your own RAG chatbot in Colab. No key, no cost</span></a>
@@ -179,6 +179,7 @@ Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
 <div class="cards">
 <a class="card" href="../plan/"><b>Session plan</b><span>Minute by minute, and what to cut if you run late</span></a>
 <a class="card" href="../slides/"><b>1 · Slides with speaker notes</b><span>Press N to show what to say on each slide</span></a>
+<a class="card" href="../lab/visual/index.html"><b>1b · Visual diagrams</b><span>Click through the pipeline step by step, right after the slides</span></a>
 <a class="card" href="../video/"><b>2 · Video</b><span>5 minutes, at 14:30 before the simulator</span></a>
 <a class="card" href="../teach/"><b>3 · Teach the notebook</b><span>Cell by cell: what it does, what to say, the answer key</span></a>
 <a class="card" href="../notebooks/RAG_Workshop_Notebook.html"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
@@ -191,7 +192,6 @@ Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
 </div>
 <details class="more"><summary>Older material, not needed for the session</summary>
 <div class="cards">
-<a class="card" href="../visual/"><b>RAG, step by step</b><span>The pipeline in 14 steps</span></a>
 <a class="card" href="../explain/"><b>Chunking, embeddings, cosine</b><span>Explained with sliders</span></a>
 <a class="card" href="../guide/"><b>Workshop guide</b><span>When to use RAG, design trade-offs</span></a>
 <a class="card" href="../notebooks/#extras"><b>Other notebooks</b><span>5-step demo, Python practice, Team and Production notebooks</span></a>
