@@ -162,8 +162,8 @@ details.card[open] summary{margin-bottom:10px}
  <div class="wrap hrow">
   <div>
     <div class="kick">DEEPFLOW · GENAI SESSION 4 · PIE &amp; AI</div>
-    <h1>RAG &amp; Evaluation Lab</h1>
-    <div class="who">Led by <b>Aziz Messaoud</b> · Data Science Engineering student · everything for this session on one page</div>
+    <h1>RAG Practice Lab</h1>
+    <div class="who">Led by <b>Aziz Messaoud</b> · Data Science Engineering student · practice for after the session: five stations, a warm-up quest and a cheat sheet</div>
   </div>
   <div class="me" id="meBox"></div>
  </div>
@@ -171,12 +171,13 @@ details.card[open] summary{margin-bottom:10px}
 
 <nav class="tabs" aria-label="Lab sections">
  <div class="wrap">
-  <a href="#start" data-go="start">Start</a>
-  <a href="#learn" data-go="learn">Learn</a>
-  <a href="#lab" data-go="lab">Lab</a>
+  <a href="../">← Site</a>
+  <a href="#start" data-go="start">Join</a>
+  <a href="#learn" data-go="learn">Warm-up</a>
+  <a href="#lab" data-go="lab">Stations</a>
   <a href="#board" data-go="board">Progress</a>
   <a href="#wall" data-go="wall" hidden>Wall</a>
-  <a href="#kit" data-go="kit">Kit</a>
+  <a href="#kit" data-go="kit">Cheat sheet</a>
  </div>
 </nav>
 <div class="nowbar" id="nowBar" hidden><div class="wrap" id="nowBox"></div></div>
@@ -196,7 +197,7 @@ details.card[open] summary{margin-bottom:10px}
    </div>
    <div id="joinSec"><div class="card">
     <h2>Join the lab</h2>
-    <p class="sub" style="margin-bottom:16px">Live, we do Stations 1 and 2; Stations 3 to 5 are for home. Your answers are saved in this browser. In a class session, type the class code your teacher gives you, and your first name, team and answers also go to the teacher's results sheet.</p>
+    <p class="sub" style="margin-bottom:16px">Five stations to practise what the session taught, at your own pace. Your answers are saved in this browser. In a class session, type the class code your teacher gives you, and your first name, team and answers also go to the teacher's results sheet.</p>
     <div id="jCodeBox" hidden style="margin-bottom:12px;max-width:260px"><label class="fl" for="jCode">Class code</label><input id="jCode" maxlength="20" placeholder="said live by your teacher" autocomplete="off"></div>
     <div class="two" style="gap:12px">
       <div><label class="fl" for="jName">Your name</label><input id="jName" maxlength="40" placeholder="Amira"></div>
@@ -210,16 +211,8 @@ details.card[open] summary{margin-bottom:10px}
  </section>
  <section>
   <div class="wrap">
-   <div class="sec-head"><span class="num">PLAN</span><h2>2 hours, step by step</h2></div>
-   <p class="sub">The highlighted row is where we are now. The last column tells you which page of this lab to open.</p>
-   <div class="card" style="padding:4px 0;overflow-x:auto"><table class="plan" id="planTable"></table></div>
-   <p class="xs muted" style="margin-top:7px">Move through the stations at your own pace; your progress stays in this browser.</p>
-  </div>
- </section>
- <section>
-  <div class="wrap">
    <div class="sec-head"><span class="num">TEAMS OF 3</span><h2>Roles and how we talk</h2></div>
-   <p class="sub">Change roles when we start the notebook (15:00) and again at Part B (15:25). Everyone on their own machine; one Driver shares screen.</p>
+   <p class="sub">Practising in a team? Take turns in each role. Everyone on their own machine; one Driver shares screen.</p>
    <div class="grid3" id="rolesBox"></div>
    <div class="two" style="margin-top:14px">
     <div class="card"><h3 style="margin-bottom:9px">Sentence starters</h3><div id="startersBox"></div></div>
@@ -228,61 +221,21 @@ details.card[open] summary{margin-bottom:10px}
    </div>
   </div>
  </section>
- <section>
-  <div class="wrap">
-   <div class="sec-head"><span class="num">BEFORE YOU COME</span><h2>30 minutes of pre-work</h2></div>
-   <div class="two" style="align-items:start">
-    <div class="card"><h3 style="margin-bottom:10px">Watch three short videos</h3><div class="stack" id="videoBox"></div></div>
-    <div class="card"><h3 style="margin-bottom:10px">Get set up</h3>
-     <ol class="sm" style="margin:0;padding-left:20px;line-height:1.75">
-      <li>Play the warm-up quest on the <a href="#learn">Learn page</a>.</li>
-      <li>Open the simulator on the <a href="#learn">Learn page</a> and run one question.</li>
-      <li>Sign in to <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> once with your Google account, and open the Workshop Notebook from the <a href="#kit">Kit page</a>. Run its first two code cells; the second should print “Ready: 14 documents”. No key needed.</li>
-      <li>Have your phone ready for the Kahoot at the end.</li>
-      <li><b>Optional, only if your team will run the Team Notebook:</b> create a free Gemini API key in <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> (one key per team, each from its own project, kept private), or reuse your Groq key from Session 3. Open the Team Notebook from the <a href="#kit">Kit page</a>, add the key as a Colab secret named <span class="mono">GEMINI_API_KEY</span> or <span class="mono">GROQ_API_KEY</span>, and run only the first cell: it should print “model in use”.</li>
-     </ol></div>
-   </div>
-  </div>
- </section>
 </div>
 
-<!-- ═════════ LEARN ═════════ -->
+<!-- ═════════ LEARN (warm-up) ═════════ -->
 <div class="page" data-page="learn" hidden>
  <section>
   <div class="wrap">
-   <div class="sec-head"><span class="num">LEARN · IN THIS ORDER</span><h2>Slides and diagrams, video, notebook, Kahoot</h2></div>
-   <p class="sub">Everything you need today, in the order we use it. Follow the numbers.</p>
-   <div class="card" style="border-color:var(--orange)"><h3>1 · Slides with pictures · 14:05</h3>
-    <p class="sm muted" style="margin:6px 0 10px">RAG from zero, one idea per slide, following one question: “When is the retake session?” Click the slide or use the arrow keys.</p>
-    <div class="iframe-wrap"><iframe src="../slides/index.html" title="Slides: RAG from zero" style="height:62vh"></iframe></div>
-    <p class="xs muted" style="margin-top:8px"><a href="../slides/" target="_blank" rel="noopener">Open the slides in their own tab</a> · <a href="../slides/RAG_from_zero_slides.pdf" download>Download the PDF</a></p>
-    <p class="sm" style="margin-top:10px"><b>See embeddings for real:</b> open the <a href="https://projector.tensorflow.org/" target="_blank" rel="noopener">Embedding Projector</a>, type a word like “exam” in the search box on the right, and look at its nearest neighbours. Words that mean similar things sit close together.</p></div>
-   <div class="card" style="margin-top:16px;border-color:var(--orange)"><h3>1b · Visual diagrams · right after the slides</h3>
-    <p class="sm muted" style="margin:6px 0 10px">The whole pipeline as a diagram you click through, one step at a time. Before each step, guess what happens. Use the arrow keys or the buttons.</p>
-    <div class="iframe-wrap"><iframe src="../visual/index.html" title="RAG step by step: visual diagram" style="height:80vh"></iframe></div>
-    <p class="xs muted" style="margin-top:8px"><a href="../visual/index.html" target="_blank" rel="noopener">Open the diagram in its own tab</a></p>
-    <div class="two" style="margin-top:12px">
-     <a class="card" href="../deep/" target="_blank" rel="noopener" style="text-decoration:none"><h3>RAG in depth, on the chalkboard</h3><p class="sm muted">The retake question through all 8 steps, with real chunks and scores.</p></a>
-     <a class="card" href="../explain/index.html" target="_blank" rel="noopener" style="text-decoration:none"><h3>Chunking, embeddings, cosine</h3><p class="sm muted">Move the sliders and watch the chunks and vectors change.</p></a>
+   <div class="card"><h3>The live session is on the main site</h3>
+    <p class="sm muted" style="margin:6px 0 10px">Slides, diagrams, video, notebook and Kahoot each have one page, in the order we use them. This lab is for practice afterwards.</p>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+     <a href="../slides/"><button class="ghost sm">1 Slides</button></a>
+     <a href="../visual/"><button class="ghost sm">2 Diagrams</button></a>
+     <a href="../video/"><button class="ghost sm">3 Video</button></a>
+     <a href="../notebooks/"><button class="ghost sm">4 Colab</button></a>
+     <a href="../kahoot/"><button class="ghost sm">5 Kahoot</button></a>
     </div></div>
-   <div class="card" style="margin-top:16px"><h3>2 · Video: RAG explained in 5 minutes · 14:30</h3>
-    <p class="sm muted" style="margin:6px 0 10px">The same ideas again, drawn on a whiteboard. Watch it after the slides, or again at home.</p>
-    <video controls preload="metadata" playsinline poster="../video/poster_5min.jpg" style="width:100%;border-radius:12px;background:#000">
-     <source src="../video/rag_explained_5min.webm" type="video/webm"><source src="../video/rag_explained_5min.mp4" type="video/mp4"></video>
-    <p class="xs muted" style="margin-top:8px"><a href="../video/" target="_blank" rel="noopener">Open the video page</a> (chapters and notes)</p></div>
-   <div class="card" style="margin-top:16px"><h3>3 · Build it in Colab · 15:00</h3>
-    <p class="sm muted" style="margin:6px 0 10px">Your own RAG chatbot in Python. No key, no cost. First: File, then Save a copy in Drive. 8 checks with hints.</p>
-    <a href="https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb" target="_blank" rel="noopener"><button class="sm">Open the notebook in Colab</button></a></div>
-   <div class="card" style="margin-top:16px"><h3>4 · Kahoot · 15:40</h3>
-    <p class="sm muted" style="margin:6px 0 10px">12 questions on your phone. Join with the PIN on the screen. Read twice, answer once.</p></div>
-  </div>
- </section>
- <section>
-  <div class="wrap">
-   <div class="sec-head"><span class="num">SEE IT LIVE</span><h2>RAG under the microscope</h2></div>
-   <p class="sub">The real retrieval engine, running in your browser over 14 faculty documents. Change the chunk size, watch the map, see what comes back. Used live at 14:30, right after the video.</p>
-   <div class="iframe-wrap"><iframe src="sim/index.html" title="RAG simulator" loading="lazy"></iframe></div>
-   <p class="xs muted" style="margin-top:8px"><a href="sim/index.html" target="_blank" rel="noopener">Open the simulator in its own tab</a></p>
   </div>
  </section>
  <section>
@@ -441,41 +394,8 @@ details.card[open] summary{margin-bottom:10px}
 <div class="page" data-page="kit" hidden>
  <section>
   <div class="wrap">
-   <div class="sec-head"><span class="num">NOTEBOOKS</span><h2>Build it in code</h2></div>
-   <p class="sub">Everyone does the Workshop Notebook at 15:00: no key, no cost, about 40 minutes. Want to practise more at home? Do the Python Practice. Fast finishers continue in the Team Notebook (needs a free Gemini key or your Groq key from last session). Engineers take the Production Notebook, or run RAG on their laptop with Groq.</p>
-   <div class="card dl" style="margin-bottom:14px;border-color:var(--orange)"><span class="ic">.ipynb</span><div><h3>Workshop Notebook (everyone, no key)</h3>
-      <p class="sm muted" style="margin:5px 0 10px">Build a chatbot that reads documents: chunks, embeddings, vector database, hybrid search, reranking, then a chat with memory in LangChain. 8 checks say ✅ or ❌ with a hint. The last cell sends your score to your teacher.</p>
-      <div class="row"><a href="https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb" target="_blank" rel="noopener"><button class="sm">Open in Colab</button></a>
-        <a href="../notebooks/RAG_Workshop_Notebook.ipynb" download><button class="ghost sm">Download</button></a></div></div></div>
-   <div class="card dl" style="margin-bottom:14px"><span class="ic">.ipynb</span><div><h3>Python Practice (extra, at home, no key)</h3>
-      <p class="sm muted" style="margin:5px 0 10px">Build a tiny search in plain Python, see which chunks come back (green = the evidence), write Hit@3 and Recall@3, tune the chunk size, and diagnose two wrong answers. 7 checks say ✅ or ❌ with a hint. The last cell sends your score to your teacher.</p>
-      <div class="row"><a href="https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb" target="_blank" rel="noopener"><button class="sm">Open in Colab</button></a>
-        <a href="../notebooks/RAG_Python_Practice.ipynb" download><button class="ghost sm">Download</button></a></div></div></div>
-   <div class="two">
-    <div class="card dl"><span class="ic">.ipynb</span><div><h3>Team Notebook</h3>
-      <p class="sm muted" style="margin:5px 0 10px">Beginner friendly. 2 TODOs with rescue cells, the three-question experiment, Hit@3, the challenge, the AI-judge take-home.</p>
-      <div class="row"><button class="sm" data-dl="files/RAG_Team_Notebook.zip.b64.txt" data-name="RAG_Team_Notebook.zip" data-href="../notebooks/RAG_Team_Notebook.ipynb">Download</button><span id="colabBtn"></span></div></div></div>
-    <div class="card dl"><span class="ic">.ipynb</span><div><h3>Production Notebook</h3>
-      <p class="sm muted" style="margin:5px 0 10px">For engineers. LangChain splitters, Qdrant with HNSW, BM25 + RRF, cross-encoder reranking, Ragas-style metrics.</p>
-      <button class="ghost sm" data-dl="files/RAG_Production_Lab.zip.b64.txt" data-name="RAG_Production_Lab.zip" data-href="../notebooks/RAG_Production_Lab.ipynb">Download</button></div></div>
-   </div>
-   <div class="two" style="margin-top:14px;align-items:start">
-    <div class="card"><h3 style="margin-bottom:8px">Open it in Colab</h3>
-     <ol class="sm" style="margin:0;padding-left:20px;line-height:1.75">
-      <li>Unzip the download: inside is the <span class="mono">.ipynb</span> notebook.</li>
-      <li>Go to <a href="https://colab.research.google.com/" target="_blank" rel="noopener">colab.research.google.com</a> → File → Upload notebook → pick that file.</li>
-      <li>Keep the default CPU runtime. This workshop needs no GPU.</li>
-      <li>Key icon on the left → Add new secret → name it exactly <span class="mono">GEMINI_API_KEY</span>, or <span class="mono">GROQ_API_KEY</span> with your key from last session → paste the key → turn on Notebook access.</li>
-      <li>Run the setup cells. The model cell prints “model in use”.</li>
-     </ol></div>
-    <div class="card"><h3 style="margin-bottom:8px">So nothing breaks live</h3>
-     <ul class="sm" style="margin:0;padding-left:20px;line-height:1.75">
-      <li><b>One key per team, from its own project.</b> Gemini limits are per project, not per key. Twenty people on one key hit the limit in minutes.</li>
-      <li><b>The notebook tries three models in order</b> and keeps the first that answers, so a retired model name does not stop you.</li>
-      <li><b>Only generation needs the API.</b> Chunking, retrieval, Hit@3, Recall@3 and every station in this lab run without it.</li>
-      <li>Colab deletes uploaded files when the session ends. The corpus is inside the notebook, so you lose nothing.</li>
-     </ul></div>
-   </div>
+   <div class="card"><h3>Notebooks</h3><p class="sm muted" style="margin:6px 0 10px">The Workshop Notebook and the optional extra notebooks are on the site's Colab page.</p>
+    <a href="../notebooks/"><button class="sm">Open the Colab page</button></a></div>
   </div>
  </section>
  <section>

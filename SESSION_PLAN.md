@@ -1,6 +1,6 @@
 # Session plan: how to run the 2 hours
 
-For the person leading the session. Students follow the same timeline on the [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) start page.
+For the person leading the session. Students follow the same five steps from the site's [Start page](https://azizmessaoud.github.io/deepflow-rag-lab/): 1 slides, 2 visual diagrams, 3 video, 4 Colab, 5 Kahoot.
 
 **Saturday 5 December 2026, 14:00 to 16:00, online.** This is the only schedule: ignore older notes written for a 90-minute session.
 
@@ -8,7 +8,7 @@ For the person leading the session. Students follow the same timeline on the [Pr
 
 **Goal:** by the end, each learner can classify a RAG failure as *retrieval* or *generation* and point to the evidence. The closing Kahoot checks it: target class average 70%.
 
-**One question all session:** *"What are the exact retake dates, and is the grade capped?"* (Station 1, card D1). Come back to it in the slides, the visual, the Stations and the notebook.
+**One question all session:** *"What are the exact retake dates, and is the grade capped?"* (Station 1, card D1). Come back to it in the slides, the diagrams and the notebook.
 
 **The diagnostic, every time:**
 
@@ -22,25 +22,25 @@ For the person leading the session. Students follow the same timeline on the [Pr
 
 | Time | Min | Activity | Teaching move |
 |---|---|---|---|
-| 14:00–14:05 | 5 | Welcome, join the Lab, form teams | Get everyone into the shared activity before the lesson starts |
-| 14:05–14:30 | 25 | Slides: RAG from zero, then the visual diagrams | Explain the core ideas, then click through the [visual diagrams](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) (also card 1b on the Lab's Learn page) for about 3 minutes; pause for quick predictions and questions in chat. Optional: run the [5-step notebook](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) for 3 minutes so they see the whole loop work, and ask them to bet on its "I don't know" question |
-| 14:30–14:40 | 10 | Video (5 min), then the simulator | Play [RAG explained in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/), then ask learners to guess what retrieval will return and reveal it |
-| 14:40–14:55 | 15 | Lab Stations 1 and 2 | Diagnose a failure first (Station 1), then the retrieval metrics (Station 2): score retrieval before the answer |
-| 14:55–15:00 | 5 | Break and notebook setup | Teams run the first cells. If setup stalls, they stay in the Lab |
-| 15:00–15:40 | 40 | Workshop Notebook ([teach it cell by cell](https://azizmessaoud.github.io/deepflow-rag-lab/teach/)) | Build and inspect the RAG flow together; it needs no key. Teams that finish early take a trap from the bank below or move on to the Team Notebook |
-| 15:40–15:50 | 10 | [Kahoot](https://azizmessaoud.github.io/deepflow-rag-lab/kahoot/) (12 questions, import the spreadsheet) | Check understanding against the 70% target |
-| 15:50–16:00 | 10 | Reflection and close | One thing learned and one question that remains. Take-home: the AI judge |
+| 14:00–14:05 | 5 | Welcome, form teams | Share the [Start page](https://azizmessaoud.github.io/deepflow-rag-lab/) link in chat: the five steps are there, in order |
+| 14:05–14:30 | 25 | 1 · [Slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/): RAG from zero | Tell the story of the retake question, one idea per slide; pause for quick predictions and questions in chat. Optional: run the [5-step notebook](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) for 3 minutes so they see the whole loop work, and ask them to bet on its "I don't know" question |
+| 14:30–14:50 | 20 | 2 · [Visual diagrams](https://azizmessaoud.github.io/deepflow-rag-lab/visual/), then the [simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) | Students try the diagrams with you: before each step, they guess in chat what happens. End with two simulator questions: guess what retrieval returns, then reveal it |
+| 14:50–14:55 | 5 | 3 · [Video: RAG explained in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/) | The same ideas again, drawn on a whiteboard. Ask which step it explained differently |
+| 14:55–15:00 | 5 | Break and notebook setup | Teams open the notebook from the [Colab page](https://azizmessaoud.github.io/deepflow-rag-lab/notebooks/) and run the first cells. If setup stalls, they follow your screen |
+| 15:00–15:40 | 40 | 4 · Workshop Notebook in Colab ([teach it cell by cell](https://azizmessaoud.github.io/deepflow-rag-lab/teach/)) | Build and inspect the RAG flow together; it needs no key. Teams that finish early take a trap from the bank below or move on to the Team Notebook |
+| 15:40–15:50 | 10 | 5 · [Kahoot](https://azizmessaoud.github.io/deepflow-rag-lab/kahoot/) (12 questions, import the spreadsheet) | Check understanding against the 70% target |
+| 15:50–16:00 | 10 | Reflection and close | One thing learned and one question that remains. Take-home: the [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) stations and the AI judge |
 
-**Video and visual options.** The [RAG in depth](https://azizmessaoud.github.io/deepflow-rag-lab/deep/) page has a watch guide with three trimmed clips of KodeKloud's *RAG Explained For Beginners*, each with a question for the chat. Clip 1 (3.5 min, the three steps on a whiteboard) can replace three slides in the 14:05 block. If students want more after the visual diagrams, step through the chalkboard on the same page with the retake question: it shows the real chunks, scores and the Hit@3 verdict.
+**Video and visual options.** The [RAG in depth](https://azizmessaoud.github.io/deepflow-rag-lab/deep/) page has a watch guide with three trimmed clips of KodeKloud's *RAG Explained For Beginners*, each with a question for the chat. Clip 1 (3.5 min, the three steps on a whiteboard) can replace three slides in the 14:05 block. If students want more after the diagrams, step through the chalkboard on the same page with the retake question: it shows the real chunks, scores and the Hit@3 verdict.
 
-**If you run late**, cut in this order: Station 2, the notebook's Hit@3 measurement, the notebook's YOUR TURN 5. Never cut Station 1 or the Kahoot.
+**If you run late**, cut in this order: the simulator at the end of step 2, the notebook's Hit@3 measurement, the notebook's YOUR TURN 5. Never cut the diagrams or the Kahoot.
 
-**Mixed levels:** beginners stay on the Lab, the simulator and the notebook's rescue cells; coders who work ahead get the break-it traps. The Workshop Notebook, the Lab and the simulator need no key.
+**Mixed levels:** beginners use the notebook's rescue cells; coders who work ahead get the break-it traps. The Workshop Notebook and the simulator need no key. The [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) (five stations) is for after the session.
 
 ## Why it works for this room
 
 - **A corpus they can judge.** The 14 documents are an invented faculty's rules, guides, services, calendar and AI course notes, written like the material students live with. They can tell a wrong answer without looking it up, which is what makes diagnosis possible.
-- **Evaluation as diagnosis.** Stations 1 and 2 separate the two halves: first, did the right chunk come back (Hit@3, Recall@3)? Only then, is the answer faithful to it? The 15 questions in `groq_rag/questions.json` are the gold set: each lists the evidence text that should come back, and `evaluate.py` scores retrieval against it. Rerun it after every change to chunking or embeddings; check answers separately after a prompt or model change.
+- **Evaluation as diagnosis.** The notebook's last steps (and, after the session, Practice Lab Stations 1 and 2) separate the two halves: first, did the right chunk come back (Hit@3, Recall@3)? Only then, is the answer faithful to it? The 15 questions in `groq_rag/questions.json` are the gold set: each lists the evidence text that should come back, and `evaluate.py` scores retrieval against it. Rerun it after every change to chunking or embeddings; check answers separately after a prompt or model change.
 - **Metrics are clues.** An average Hit@3 of 87% hides which 2 questions broke. Always open the per-question table, then read the chunks of the failing ones.
 - **Say every result the same way:** *we changed Z, the score went from X to Y, because…*
 
