@@ -58,12 +58,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 iframe.nb{width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;background:#fff}
 """
 
-NAV = [("", "Home"), ("plan/", "Session plan"), ("video/", "Video"), ("slides/", "Slides"), ("lab/", "Practice Lab"),
-       ("notebooks/", "Notebook"), ("teach/", "Teach it"), ("kahoot/", "Kahoot"), ("faq/", "FAQ")]
+NAV = [("", "Start"), ("video/", "1 Watch"), ("slides/", "2 Learn"), ("lab/", "3 Practice"), ("notebooks/", "4 Build"),
+       ("kahoot/", "5 Quiz"), ("facilitator/", "Facilitator")]
 
 
 def page(title, body, depth, active):
     up = "../" * depth
+    if active and active not in {href for href, _ in NAV}:
+        active = "facilitator/"  # plan, teach, guide and FAQ live under the facilitator page
     nav = "".join(f'<a href="{up}{href}" class="{"on" if href == active else ""}">{label}</a>' for href, label in NAV)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} · DeepFlow RAG</title>
@@ -129,12 +131,13 @@ def build_notebooks():
     items = "".join(
         f'<div class="card"><b>{html.escape(title)}</b><span>{"With outputs from the latest automatic run" if ran else "Without outputs (not executed in this build)"}</span>'
         f'<p>{buttons(nb, ran)}</p></div>' for nb, title, ran in rows if nb.stem != MAIN)
-    body = f"""<h1>Notebook</h1>
+    body = f"""<h1>4. Build: the notebook</h1>
 {lead}
-<h2>Extras: other notebooks, optional</h2>
+<details class="more" id="extras"><summary>Other notebooks (optional, not used in the session)</summary>
 <p>Each notebook runs top to bottom on a CPU machine every time the repository changes, so you can read real outputs here before opening it yourself.
 Cells that call Gemini need the repository's <code>GEMINI_API_KEY</code> secret; without it they show an error and every retrieval and metric cell still runs.</p>
 <div class="cards">{items}</div>
+</details>
 <p>In Colab: File → Save a copy in Drive before you start.</p>"""
     groq = EXECUTED / "groq_eval.txt"
     if groq.exists():
@@ -152,39 +155,49 @@ def main():
         shutil.copytree(ROOT / "docs" / name, SITE / name)
     shutil.copytree(ROOT / "assets", SITE / "assets")
 
-    readme = site_links((ROOT / "README.md").read_text(encoding="utf-8"))
+    readme = site_links((ROOT / "README.md").read_text(encoding="utf-8"), 1)
     readme = re.sub(r"^<p align=\"center\"><img src=\"assets/deepflow-logo.png\"[^\n]*\n", "", readme)
-    cards = f"""<h1>RAG &amp; Evaluation · Saturday 5 December, 14:00–16:00</h1>
-<p>Everything used in the session, in the order it is used. The rest is under <a href="#extras">Extras</a>.</p>
-<h2>Today, in order</h2>
+    cards = f"""<h1>RAG from zero</h1>
+<p style="font-size:18px">RAG lets a chatbot read your documents before it answers, like an open-book exam.
+Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
 <div class="cards">
-<a class="card" href="video/"><i>Before</i><b>1. Video: RAG explained</b><span>5 minutes. Students watch it before 14:00</span></a>
-<a class="card" href="lab/"><i>14:00</i><b>2. Practice Lab: join</b><span>Class code, name, team</span></a>
-<a class="card" href="slides/"><i>14:05</i><b>3. Slides: RAG from zero</b><span>25 slides, with a PDF</span></a>
-<a class="card" href="simulator/"><i>14:30</i><b>4. Simulator</b><span>Guess what retrieval returns, then reveal it</span></a>
-<a class="card" href="lab/"><i>14:40</i><b>5. Lab Stations 1 and 2</b><span>Diagnose a failure, then score retrieval</span></a>
-<a class="card" href="{COLAB}RAG_Workshop_Notebook.ipynb"><i>15:00</i><b>6. Workshop Notebook in Colab</b><span>The one notebook. No key. 8 checks with hints</span></a>
-<a class="card" href="kahoot/"><i>15:40</i><b>7. Kahoot</b><span>12 questions, target 70%</span></a>
+<a class="card" href="video/"><i>Before 14:00</i><b>1. Watch</b><span>RAG explained in 5 minutes</span></a>
+<a class="card" href="slides/"><i>14:05</i><b>2. Learn</b><span>The slides, then the <u>simulator</u> at 14:30</span></a>
+<a class="card" href="lab/"><i>14:40</i><b>3. Practice</b><span>Lab Stations 1 and 2, in teams</span></a>
+<a class="card" href="{COLAB}RAG_Workshop_Notebook.ipynb"><i>15:00</i><b>4. Build</b><span>Your own RAG chatbot in Colab. No key, no cost</span></a>
+<a class="card" href="kahoot/"><i>15:40</i><b>5. Quiz</b><span>Kahoot, 12 questions</span></a>
 </div>
-<h2>For the facilitator</h2>
+<p>The simulator for step 2: <a href="simulator/">guess what search finds, then reveal it</a>.</p>
+<p style="color:var(--muted)">Running the session? Everything for the facilitator is on the <a href="facilitator/">Facilitator</a> page.</p>"""
+    (SITE / "index.html").write_text(page("Start", cards, 0, ""), encoding="utf-8")
+
+    fac = f"""<h1>Facilitator</h1>
+<p>What you need to run the session, in the order you need it. Students do not need this page.</p>
+<h2>Run the session</h2>
 <div class="cards">
-<a class="card" href="plan/"><b>Session plan</b><span>Run of show minute by minute, and what to cut if late</span></a>
-<a class="card" href="teach/"><b>Teach the notebook</b><span>Cell by cell: what it does, what to say, answer key, fixes</span></a>
-<a class="card" href="notebooks/"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
+<a class="card" href="../plan/"><b>Session plan</b><span>Minute by minute, and what to cut if you run late</span></a>
+<a class="card" href="../slides/"><b>Slides with speaker notes</b><span>Press N to show what to say on each slide</span></a>
+<a class="card" href="../teach/"><b>Teach the notebook</b><span>Cell by cell: what it does, what to say, the answer key</span></a>
+<a class="card" href="../notebooks/RAG_Workshop_Notebook.html"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
+<a class="card" href="../kahoot/"><b>Kahoot file and answers</b><span>Import the spreadsheet into Kahoot</span></a>
+<a class="card" href="../faq/"><b>FAQ</b><span>Questions students ask, and fixes</span></a>
 </div>
-<details class="more" id="extras"><summary>Extras: optional, or for after the session</summary>
+<h2>Go deeper (optional)</h2>
 <div class="cards">
-<a class="card" href="deep/"><b>RAG in depth, on the chalkboard</b><span>One question through all 8 steps, computed live</span></a>
-<a class="card" href="visual/"><b>RAG, step by step</b><span>The pipeline in 14 steps</span></a>
-<a class="card" href="explain/"><b>Chunking, embeddings, cosine</b><span>Explained with sliders</span></a>
-<a class="card" href="guide/"><b>Workshop guide</b><span>When to use RAG, design trade-offs</span></a>
-<a class="card" href="notebooks/"><b>Other notebooks</b><span>5-step demo, Python practice, Team and Production notebooks</span></a>
-<a class="card" href="faq/"><b>FAQ</b><span>Short and deep answers, troubleshooting</span></a>
+<a class="card" href="../deep/"><b>RAG in depth</b><span>One question through every step, computed live. Use it if students want more.</span></a>
+</div>
+<details class="more"><summary>Older material, not needed for the session</summary>
+<div class="cards">
+<a class="card" href="../visual/"><b>RAG, step by step</b><span>The pipeline in 14 steps</span></a>
+<a class="card" href="../explain/"><b>Chunking, embeddings, cosine</b><span>Explained with sliders</span></a>
+<a class="card" href="../guide/"><b>Workshop guide</b><span>When to use RAG, design trade-offs</span></a>
+<a class="card" href="../notebooks/#extras"><b>Other notebooks</b><span>5-step demo, Python practice, Team and Production notebooks</span></a>
 </div>
 <h2>Resources, communities and sources</h2>
-{md(readme)}
+{re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)', r'\1="../', md(readme))}
 </details>"""
-    (SITE / "index.html").write_text(page("Home", cards, 0, ""), encoding="utf-8")
+    (SITE / "facilitator").mkdir()
+    (SITE / "facilitator" / "index.html").write_text(page("Facilitator", fac, 1, "facilitator/"), encoding="utf-8")
 
     for name, src, title in (("teach", "TEACHING_GUIDE.md", "Teach the notebook"), ("kahoot", "kahoot/README.md", "Kahoot")):
         (SITE / name).mkdir(exist_ok=True)
