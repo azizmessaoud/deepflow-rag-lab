@@ -29,9 +29,9 @@ This is the **one notebook** for the session (15:00–15:40). It needs no API ke
 
 ## Cell by cell
 
-Times are a guide for the 40-minute block. The cell numbers match the order in the notebook.
+Times are a guide for the 40-minute block: setup runs in the 14:55 break, then 22 + 15 minutes, with 3 to spare. The cell numbers match the order in the notebook.
 
-### Setup (cells 1–2, 3 minutes)
+### Setup (cells 1–2, done during the 14:55 break)
 
 | Cell | What it does | What to say |
 |---|---|---|
@@ -39,7 +39,7 @@ Times are a guide for the 40-minute block. The cell numbers match the order in t
 | ▶ Run me FIRST | Installs the libraries: Qdrant (vector database), rank_bm25 (keyword search), LangChain, sentence-transformers. | "Yellow or red text about versions is normal. Ignore it." |
 | ▶ Loads 14 pages | Downloads 14 invented faculty documents and 15 practice questions from the repo. It also loads the embedding model (all-MiniLM-L6-v2) and defines `check()` and `show()`. | "Our 'company files' are 14 pages of university rules. Some are traps: last year's archive, a master's guide, a staff guide." |
 
-### Part A. Search (25 minutes)
+### Part A. Search (22 minutes)
 
 **Step 1 · Chunking (cells 3–6)**
 
@@ -76,7 +76,7 @@ Times are a guide for the 40-minute block. The cell numbers match the order in t
 - **Expect:** with these clean pages most methods find most answers. Say so honestly: on messy real documents, hybrid search and reranking matter more. Always measure on your own questions.
 - **YOUR TURN 5:** answer `"slow"`.
 
-### Part B. Answer and chat (15 minutes)
+### Part B. Answer and chat (15 minutes, score and close included)
 
 **Step 6 · Generate (cells 27–29)**
 
@@ -132,7 +132,7 @@ Times are a guide for the 40-minute block. The cell numbers match the order in t
 | `NameError` (something "is not defined") | A cell above was skipped. **Runtime → Run before**, then run the cell again. |
 | The install cell prints red text | Normal. Go on to the next cell. |
 | Step 6 takes more than 3 minutes | No GPU. **Runtime → Change runtime type → T4 GPU**, then **Runtime → Run all**. Meanwhile the team keeps working in the Lab. |
-| `HTTPError` on the "Loads 14 pages" cell | No internet in the runtime. **Runtime → Restart session** and run it again. |
+| `HTTPError` or `URLError` on the "Loads 14 pages" cell | `URLError`: the runtime has no connection, so **Runtime → Restart session** and run it again. `HTTPError`: the server refused the download or a file is missing, so wait a minute and run the cell again. If it keeps failing, the team continues in the Practice Lab. |
 | ❌ but the answer looks right | Check the quotes and capitals: `"B"`, `False`, `"slow"`. |
 | Colab won't open at all | Teams stay in the [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) and the [Simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/): same ideas, no install. |
 

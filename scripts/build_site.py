@@ -117,18 +117,18 @@ def build_notebooks():
         rows.append((nb, title, ran))
     link = (lambda nb: f"{nb.stem}.html") if exporter else (lambda nb: nb.name)
     MAIN = "RAG_Workshop_Notebook"
-    def buttons(nb):
+    def buttons(nb, ran):
         return (f'<a class="colab" href="{COLAB}{nb.name}">Open in Colab</a>'
-                f'<a class="colab ghost" href="{link(nb)}">Read it with outputs</a>'
+                f'<a class="colab ghost" href="{link(nb)}">{"Read it with outputs" if ran else "Read it"}</a>'
                 f'<a class="colab ghost" href="{nb.name}" download>Download .ipynb</a>')
     main = next((r for r in rows if r[0].stem == MAIN), None)
     lead = (f'<div class="card"><b>The one notebook for the session: {html.escape(main[1])}</b>'
             f'<span>15:00–15:40. No API key, no cost. Builds search, measures Hit@3 and Recall@3, tests a question with no answer, '
             f'and diagnoses retrieval vs generation failures. 8 checks with hints. '
-            f'<a href="../teach/">Teach it cell by cell</a>.</span><p>{buttons(main[0])}</p></div>') if main else ""
+            f'<a href="../teach/">Teach it cell by cell</a>.</span><p>{buttons(main[0], main[2])}</p></div>') if main else ""
     items = "".join(
         f'<div class="card"><b>{html.escape(title)}</b><span>{"With outputs from the latest automatic run" if ran else "Without outputs (not executed in this build)"}</span>'
-        f'<p>{buttons(nb)}</p></div>' for nb, title, ran in rows if nb.stem != MAIN)
+        f'<p>{buttons(nb, ran)}</p></div>' for nb, title, ran in rows if nb.stem != MAIN)
     body = f"""<h1>Notebook</h1>
 {lead}
 <h2>Extras: other notebooks, optional</h2>

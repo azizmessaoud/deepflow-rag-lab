@@ -51,7 +51,7 @@ Use the deck to set the question, the visual diagram to show the pipeline, the S
 | 0:40–0:55 | Lab, step by step: Stations 1 and 2 | 19 | Practice Lab | Was the fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Then Hit@3 and Recall@3 by hand. |
 | 0:55–1:00 | Break, and start the notebook | 20 | Workshop Notebook, first two code cells | Installing happens during the break. |
 | 1:00–1:40 | Python: build your chatbot | 21 | Workshop Notebook in Colab (no key) | Part A: search. Part B: answers, conversational RAG with LangChain, diagnosis. 7 checks with hints. |
-| 1:40–1:50 | Kahoot: 8 questions, podium | 22 | Kahoot (free plan) | The 70% check. |
+| 1:40–1:50 | Kahoot: 12 questions, podium | 22 | Kahoot (free plan) | The 70% check. |
 | 1:50–2:00 | Finishing block | 23–25 | Chat | One thing learned, one thing unsure. Teaser: the Secure RAG Capstone is next. |
 
 **If the session runs late,** cut in this order: (1) Station 2; (2) the notebook's Hit@3 measurement; (3) the notebook's YOUR TURN 5. Station 1 and the Kahoot are never cut. Stations 3 to 5 are homework.
