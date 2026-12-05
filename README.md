@@ -72,7 +72,7 @@ Open one, then **File → Save a copy in Drive** so your changes stay yours.
 
 | Notebook | What it is | Open |
 |---|---|---|
-| Workshop Notebook | The one we built together: chatbot over the faculty rules, 7 checks | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb) |
+| Workshop Notebook | The one we built together: chatbot over the faculty rules, 8 checks | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb) |
 | RAG from scratch in 5 steps | The whole loop in one screen: chunk, embed, store, retrieve, answer, no key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) |
 | Python Practice | Build a tiny search and score it, no key | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Python_Practice.ipynb) |
 
