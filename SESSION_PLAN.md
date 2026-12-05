@@ -23,7 +23,7 @@ For the person leading the session. Students follow the same timeline on the [Pr
 | Time | Min | Activity | Teaching move |
 |---|---|---|---|
 | 14:00–14:05 | 5 | Welcome, join the Lab, form teams | Get everyone into the shared activity before the lesson starts |
-| 14:05–14:30 | 25 | Slides: RAG from zero | Explain the core ideas; pause for quick predictions and questions in chat. Optional: run the [5-step notebook](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) for 3 minutes so they see the whole loop work, and ask them to bet on its "I don't know" question |
+| 14:05–14:30 | 25 | Slides: RAG from zero, then the visual diagrams | Explain the core ideas, then click through the [visual diagrams](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) (also card 1b on the Lab's Learn page) for about 3 minutes; pause for quick predictions and questions in chat. Optional: run the [5-step notebook](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) for 3 minutes so they see the whole loop work, and ask them to bet on its "I don't know" question |
 | 14:30–14:40 | 10 | Video (5 min), then the simulator | Play [RAG explained in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/), then ask learners to guess what retrieval will return and reveal it |
 | 14:40–14:55 | 15 | Lab Stations 1 and 2 | Diagnose a failure first (Station 1), then the retrieval metrics (Station 2): score retrieval before the answer |
 | 14:55–15:00 | 5 | Break and notebook setup | Teams run the first cells. If setup stalls, they stay in the Lab |
@@ -31,7 +31,7 @@ For the person leading the session. Students follow the same timeline on the [Pr
 | 15:40–15:50 | 10 | [Kahoot](https://azizmessaoud.github.io/deepflow-rag-lab/kahoot/) (12 questions, import the spreadsheet) | Check understanding against the 70% target |
 | 15:50–16:00 | 10 | Reflection and close | One thing learned and one question that remains. Take-home: the AI judge |
 
-**Video and visual options.** The [RAG in depth](https://azizmessaoud.github.io/deepflow-rag-lab/deep/) page has a watch guide with three trimmed clips of KodeKloud's *RAG Explained For Beginners*, each with a question for the chat. Clip 1 (3.5 min, the three steps on a whiteboard) can replace three slides in the 14:05 block. In the 14:30 block, step through the chalkboard on the same page with the retake question: it shows the real chunks, scores and the Hit@3 verdict.
+**Video and visual options.** The [RAG in depth](https://azizmessaoud.github.io/deepflow-rag-lab/deep/) page has a watch guide with three trimmed clips of KodeKloud's *RAG Explained For Beginners*, each with a question for the chat. Clip 1 (3.5 min, the three steps on a whiteboard) can replace three slides in the 14:05 block. If students want more after the visual diagrams, step through the chalkboard on the same page with the retake question: it shows the real chunks, scores and the Hit@3 verdict.
 
 **If you run late**, cut in this order: Station 2, the notebook's Hit@3 measurement, the notebook's YOUR TURN 5. Never cut Station 1 or the Kahoot.
 

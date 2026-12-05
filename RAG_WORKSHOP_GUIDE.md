@@ -37,7 +37,7 @@ The demo's 2D map is an illustration of a high-dimensional vector space. Similar
 
 ## Connect the guide to the 2-hour workshop
 
-Use the deck to set the question, the visual diagram to show the pipeline, the Stations to practise the judgement, and the Python notebook to build it in code. The guide gives students the explanation they can return to after the live session.
+Use the deck to set the question, the visual diagrams right after it to show the pipeline, the video to repeat it, the Stations to practise the judgement, and the Python notebook to build it in code. The guide gives students the explanation they can return to after the live session.
 
 **The one skill to leave with:** look at a bad answer and name it a **retrieval failure** (the needed fact never reached the model) or a **generation failure** (the fact was retrieved, but the model ignored or changed it), then point to the evidence. Every block below either builds toward that skill or can be cut.
 
@@ -45,14 +45,14 @@ Use the deck to set the question, the visual diagram to show the pipeline, the S
 
 | Time | Workshop step | Deck | Use | Learning point |
 |---|---|---:|---|---|
-| 0:00–0:05 | Welcome: join with the class code, pick a team | 1–3 | Practice Lab: Start | Everyone is in the lab before the first idea. |
-| 0:05–0:30 | Slides: RAG from zero | 4–17 | Deck, quick questions in chat | Why AI guesses, chunks, embeddings, vector databases, hybrid search, reranking, chat with memory. |
-| 0:30–0:40 | The visual diagram: RAG, step by step | 18 | Visual (Learn page), then one simulator run | Guess each step before the reveal. |
-| 0:40–0:55 | Lab, step by step: Stations 1 and 2 | 19 | Practice Lab | Was the fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Then Hit@3 and Recall@3 by hand. |
-| 0:55–1:00 | Break, and start the notebook | 20 | Workshop Notebook, first two code cells | Installing happens during the break. |
-| 1:00–1:40 | Python: build your chatbot | 21 | Workshop Notebook in Colab (no key) | Part A: search. Part B: answers, conversational RAG with LangChain, diagnosis, a question with no answer. 8 checks with hints. |
-| 1:40–1:50 | Kahoot: 12 questions, podium | 22 | Kahoot (free plan) | The 70% check. |
-| 1:50–2:00 | Finishing block | 23–25 | Chat | One thing learned, one thing unsure. Teaser: the Secure RAG Capstone is next. |
+| 0:00–0:05 | Welcome: join with the class code, pick a team | 1–2 | Practice Lab: Start | Everyone is in the lab before the first idea. |
+| 0:05–0:30 | 1 · Slides, then the visual diagrams | 3–18 | Deck, then the clickable diagram (Learn page, 1b) | Why AI guesses, chunks, embeddings, vector databases, hybrid search, reranking, chat with memory, what broke. |
+| 0:30–0:40 | 2 · Video (5 min), then the simulator | 19 | Video (Learn page, 2), then one simulator run | The same ideas again; guess before each reveal. |
+| 0:40–0:55 | Lab, step by step: Stations 1 and 2 | 20 | Practice Lab | Was the fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Then Hit@3 and Recall@3 by hand. |
+| 0:55–1:00 | Break, and start the notebook | 21 | Workshop Notebook, first two code cells | Installing happens during the break. |
+| 1:00–1:40 | 3 · Python: build your chatbot | 22 | Workshop Notebook in Colab (no key) | Part A: search. Part B: answers, conversational RAG with LangChain, diagnosis, a question with no answer. 8 checks with hints. |
+| 1:40–1:50 | 4 · Kahoot: 12 questions, podium | 23 | Kahoot (free plan) | The 70% check. |
+| 1:50–2:00 | Finishing block | 24 | Chat | One thing learned, one thing unsure. Teaser: the Secure RAG Capstone is next. |
 
 **If the session runs late,** cut in this order: (1) Station 2; (2) the notebook's Hit@3 measurement; (3) the notebook's YOUR TURN 5. Station 1 and the Kahoot are never cut. Stations 3 to 5 are homework.
 

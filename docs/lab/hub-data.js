@@ -1,7 +1,7 @@
 /* Student-facing session flow, warm-up, and learning resources. */
 window.HUB = {
 
-/* 2 hours, online, for beginners. Order: slides, the visual diagram, the lab step by
+/* 2 hours, online, for beginners. Order: slides and visual diagrams, the video, the lab step by
    step, Python practice, Kahoot, finishing block. Each block names the slides on
    screen, the lab page people should be on, and the stations that should be open.
    The must-leave skill is diagnosis: retrieval failure or generation failure, with
@@ -13,35 +13,35 @@ window.HUB = {
    the notebook's YOUR TURN 5. Station 1 and the Kahoot are never cut.
    Teams whose Colab cannot run stay in the Lab and the simulator. */
 run: [
-  { id: "welcome", t: "14:00", m: 5, page: "start", open: [], slides: [1, 2, 3],
+  { id: "welcome", t: "14:00", m: 5, page: "start", open: [], slides: [1, 2],
     title: "Welcome: join with the class code, pick a team",
     you: "Type the class code your teacher says, your first name and a team name, then Enter the lab. Meet your roles: Driver, Skeptic, Reporter.",
   },
-  { id: "slides", t: "14:05", m: 25, page: "learn", open: [], slides: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  { id: "slides", t: "14:05", m: 25, page: "learn", open: [], slides: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
     title: "1 · Slides with pictures: RAG from zero",
-    you: "Follow the slides on the Learn page (number 1). Answer the quick questions in chat: why a model makes things up, chunks, embeddings, vector databases, hybrid search, reranking, chat with memory, and what broke.",
+    you: "Follow the slides on the Learn page (number 1), then click through the visual diagrams just below them (1b). Answer the quick questions in chat: why a model makes things up, chunks, embeddings, vector databases, hybrid search, reranking, chat with memory, and what broke.",
   },
-  { id: "visual", t: "14:30", m: 10, page: "learn", open: [], slides: [20],
+  { id: "visual", t: "14:30", m: 10, page: "learn", open: [], slides: [19],
     title: "2 · Video, then the simulator",
     you: "Watch the 5-minute video on the Learn page (number 2). Then the simulator, further down the same page: before each reveal, guess in chat which page search finds first. Hit or miss?",
   },
-  { id: "lab1", t: "14:40", m: 15, page: "lab", open: [1, 2], slides: [21],
+  { id: "lab1", t: "14:40", m: 15, page: "lab", open: [1, 2], slides: [20],
     title: "Lab, step by step: Stations 1 and 2",
     you: "Station 1: for each card, was the needed fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Station 2: compute Hit@3 and Recall@3 by hand. Stations 3 to 5 open after this, to finish at home.",
   },
-  { id: "break", t: "14:55", m: 5, page: "kit", open: [1, 2, 3, 4, 5], slides: [22],
+  { id: "break", t: "14:55", m: 5, page: "kit", open: [1, 2, 3, 4, 5], slides: [21],
     title: "Break, and start the notebook",
     you: "Open the Workshop Notebook from the Learn page (number 3), save a copy in Drive, and run its first two code cells. They need a minute or two to install.",
   },
-  { id: "python", t: "15:00", m: 40, page: "kit", open: [1, 2, 3, 4, 5], slides: [23],
+  { id: "python", t: "15:00", m: 40, page: "kit", open: [1, 2, 3, 4, 5], slides: [22],
     title: "3 · Python: build your chatbot in Colab",
     you: "Part A (22 min): chunks, embeddings, vector database, hybrid search, reranking, Hit@3 and Recall@3. Part B (15 min): answers, a question with no answer, a chat with memory in LangChain, and finding what broke. 8 YOUR TURN checks with hints. Last cell: send your results with the class code. Finished early? Break it on purpose: try a two-part question, an outdated rule, a look-alike document or a question the documents can't answer, and post retrieval or generation failure with the evidence. Colab stuck? Stay in the Lab and the simulator.",
   },
-  { id: "kahoot", t: "15:40", m: 10, page: "start", open: [1, 2, 3, 4, 5], slides: [24],
+  { id: "kahoot", t: "15:40", m: 10, page: "start", open: [1, 2, 3, 4, 5], slides: [23],
     title: "4 · Kahoot: 12 questions, podium",
     you: "Join the Kahoot on your phone with the PIN on screen. Answer fast but read the question twice.",
   },
-  { id: "close", t: "15:50", m: 10, page: "start", open: [1, 2, 3, 4, 5], slides: [25],
+  { id: "close", t: "15:50", m: 10, page: "start", open: [1, 2, 3, 4, 5], slides: [24],
     title: "Finishing block",
     you: "One sentence in chat: one thing you learned and one thing you are still unsure about. Next: the Secure RAG Capstone, where you build an assistant that cites its sources and refuses to guess.",
   },
@@ -107,8 +107,8 @@ videos: [
 
 resources: [
   ["RAG in depth, on the chalkboard", "../deep/", "One question through all 8 steps, computed live. After the session, a guide to selected clips from the full KodeKloud video."],
-  ["Video: RAG explained (5 minutes)", "../video/", "The one video to watch before the session: KodeKloud's RAG Explained For Beginners, with chapters and notes. Our own 4-minute deep dive and the 3-minute short version are on the same page."],
-  ["Session slides", "../slides/", "The 25 slides from the session, with a PDF download."],
+  ["Video: RAG explained (5 minutes)", "../video/", "The video we watch at 14:30, after the slides and diagrams: KodeKloud's RAG Explained For Beginners, with chapters and notes. Our own 4-minute deep dive and the 3-minute short version are on the same page."],
+  ["Session slides", "../slides/", "The 24 slides from the session, with a PDF download."],
   ["Lewis et al. (2020): the paper that introduced RAG", "https://www.arxivisual.org/abs/2005.11401", "Visual summary. Model memory plus a searchable document index."],
   ["Gao et al. (2023): RAG survey", "https://www.arxivisual.org/abs/2312.10997", "Visual summary. Naive, Advanced and Modular RAG."],
   ["DeepLearning.AI RAG lecture notes", "https://community.deeplearning.ai/t/rag-lecture-notes/852809", "Slides of the 5-module RAG course."],

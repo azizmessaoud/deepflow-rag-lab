@@ -19,13 +19,13 @@
 
 You need a laptop, a Google account and your phone. Nothing to install, no API key, no cost.
 
-**Before the session:** watch [RAG explained, in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/) (video by KodeKloud). Our own 4-minute deep dive is on the same page. **During it:** follow the [slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) ([PDF](https://azizmessaoud.github.io/deepflow-rag-lab/slides/RAG_from_zero_slides.pdf)).
+**During the session, in this order:** 1 the [slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) ([PDF](https://azizmessaoud.github.io/deepflow-rag-lab/slides/RAG_from_zero_slides.pdf)) and the visual diagrams, 2 the video [RAG explained, in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/) (by KodeKloud), 3 the Workshop Notebook in Colab, 4 the Kahoot. All four are on the [Lab's Learn page](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#learn).
 
 | Step | What you do | Open |
 |---|---|---|
 | 1 | Join with your name and team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) |
-| 2 | Watch the slides and try the sliders | [Explained: chunks, embeddings, cosine similarity](https://azizmessaoud.github.io/deepflow-rag-lab/explain/) |
-| 3 | Guess each step of RAG, then check | [RAG, step by step](https://azizmessaoud.github.io/deepflow-rag-lab/visual/) |
+| 2 | Follow the slides, then click through the visual diagrams | [Learn page](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#learn), cards 1 and 1b |
+| 3 | Watch the 5-minute video, then guess in the simulator | [Learn page](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#learn), card 2 |
 | 4 | Do Stations 1 and 2 with your team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#lab) |
 | 5 | Build your chatbot in Python. Finished early? Break it on purpose: a two-part question, an outdated rule, a look-alike document, a question with no answer | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb) |
 | 6 | Play the Kahoot | PIN shown live |
