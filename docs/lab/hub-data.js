@@ -31,7 +31,7 @@ run: [
     title: "4 · Build your chatbot in Colab",
     you: "Part A (22 min): chunks, embeddings, vector database, hybrid search, reranking, Hit@3 and Recall@3. Part B (15 min): answers, a question with no answer, a chat with memory, and finding what broke. 8 YOUR TURN checks with hints.",
   },
-  { id: "kahoot", t: "15:40", m: 10, page: "start", href: "../kahoot/", label: "5 Kahoot", open: [], slides: [23],
+  { id: "kahoot", t: "15:40", m: 10, page: "start", href: "../", label: "Start", open: [], slides: [23],
     title: "5 · Kahoot: 12 questions",
     you: "Join on your phone with the PIN on screen. Read the question twice.",
   },

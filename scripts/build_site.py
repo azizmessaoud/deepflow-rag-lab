@@ -61,7 +61,7 @@ iframe.nb{width:100%;height:85vh;border:1px solid var(--line);border-radius:12px
 
 # The live session, in order, then everything else under Resources.
 NAV = [("", "Start"), ("slides/", "1 Slides"), ("visual/", "2 Diagrams"), ("video/", "3 Video"), ("notebooks/", "4 Colab"),
-       ("kahoot/", "5 Kahoot"), ("resources/", "Resources")]
+       ("resources/", "Resources")]  # step 5, the Kahoot, is joined with the PIN shown live: no page
 
 
 def page(title, body, depth, active):
@@ -203,7 +203,7 @@ Saturday 5 December, 14:00–16:00. Five steps, in this order.</p>
 <a class="card" href="visual/"><i>14:30</i><b>2. Diagrams</b><span>Click through the pipeline together, then the <u>simulator</u></span></a>
 <a class="card" href="video/"><i>14:50</i><b>3. Video</b><span>RAG explained in 5 minutes</span></a>
 <a class="card" href="notebooks/"><i>15:00</i><b>4. Colab</b><span>Build your own RAG chatbot. No key, no cost</span></a>
-<a class="card" href="kahoot/"><i>15:40</i><b>5. Kahoot</b><span>12 questions on your phone</span></a>
+<div class="card"><i>15:40</i><b>5. Kahoot</b><span>12 questions on your phone. Join with the game PIN shown on screen</span></div>
 </div>
 <p>Step 2 ends in the <a href="simulator/">simulator</a>: guess what search finds, then reveal it.</p>
 <p style="color:var(--muted)">After the session: the <a href="lab/">Practice Lab</a>, the FAQ and more on the <a href="resources/">Resources</a> page.</p>"""
@@ -233,7 +233,6 @@ Saturday 5 December, 14:00–16:00. Five steps, in this order.</p>
 <a class="card" href="../slides/"><b>Slides with speaker notes</b><span>Press N to show what to say on each slide</span></a>
 <a class="card" href="../teach/"><b>Teach the notebook</b><span>Cell by cell: what it does, what to say, the answer key</span></a>
 <a class="card" href="../notebooks/RAG_Workshop_Notebook.html"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
-<a class="card" href="../kahoot/"><b>Kahoot file and answers</b><span>Import the spreadsheet into Kahoot</span></a>
 <a class="card" href="../guide/"><b>Workshop guide</b><span>When to use RAG, design trade-offs</span></a>
 </div>
 <details class="more"><summary>Communities, links and sources (the repository README)</summary>
@@ -243,15 +242,12 @@ Saturday 5 December, 14:00–16:00. Five steps, in this order.</p>
     (SITE / "resources" / "index.html").write_text(page("Resources", res, 1, "resources/"), encoding="utf-8")
     redirect(SITE / "facilitator", "../resources/")  # old links keep working
 
-    for name, src, title in (("teach", "TEACHING_GUIDE.md", "Teach the notebook"), ("kahoot", "kahoot/README.md", "Kahoot")):
-        (SITE / name).mkdir(exist_ok=True)
-        text = site_links((ROOT / src).read_text(encoding="utf-8"), 1)
-        if name == "kahoot":
-            shutil.copy(ROOT / "kahoot" / "rag_session4_kahoot.xlsx", SITE / "kahoot" / "rag_session4_kahoot.xlsx")
-            text = text.replace("Import `rag_session4_kahoot.xlsx`", "Download [rag_session4_kahoot.xlsx](rag_session4_kahoot.xlsx), then import it")
-        else:
-            text = text.replace("Import `kahoot/rag_session4_kahoot.xlsx` from the repository", "Download the [Kahoot spreadsheet](../kahoot/rag_session4_kahoot.xlsx) and import it")
-        (SITE / name / "index.html").write_text(page(title, md(text), 1, name + "/"), encoding="utf-8")
+    (SITE / "teach").mkdir(exist_ok=True)
+    text = site_links((ROOT / "TEACHING_GUIDE.md").read_text(encoding="utf-8"), 1)
+    text = text.replace("Import `kahoot/rag_session4_kahoot.xlsx` from the repository",
+                        f"Download the [Kahoot spreadsheet]({REPO}/blob/main/kahoot/rag_session4_kahoot.xlsx) and import it")
+    (SITE / "teach" / "index.html").write_text(page("Teach the notebook", md(text), 1, "teach/"), encoding="utf-8")
+    redirect(SITE / "kahoot", "../")  # no Kahoot page: students join with the PIN shown live
 
     guide = (ROOT / "RAG_WORKSHOP_GUIDE.md").read_text(encoding="utf-8")
     guide = site_links(guide, 1)
