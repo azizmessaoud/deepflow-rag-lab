@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:02.880
+This is RAG from zero, in depth.
+
+00:00:03.830 --> 00:00:08.107
+In about four minutes: how an AI answers from your own documents,
+
+00:00:08.557 --> 00:00:12.321
+and how to prove which part broke when the answer is wrong.
+
+00:00:13.221 --> 00:00:18.558
+A language model writes by predicting the next word, from what it saw in training.
+
+00:00:19.008 --> 00:00:24.323
+It has never read your faculty's rules, but it answers anyway, and it sounds sure.
+
+00:00:24.773 --> 00:00:31.290
+RAG fixes that like an open-book exam: find the right pages first, then answer from them.
+
+00:00:32.190 --> 00:00:38.711
+Everything starts with documents you trust: here, fourteen pages from an invented faculty.
+
+00:00:39.161 --> 00:00:45.972
+Some are traps on purpose: last year's archived rules, and guides for master's students and staff.
+
+00:00:46.422 --> 00:00:51.650
+They look like the right page. That is exactly how retrieval goes wrong in real life.
+
+00:00:52.550 --> 00:00:58.401
+First, once, we cut every document into chunks: here, eighty words each.
+
+00:00:58.852 --> 00:01:03.676
+Neighbouring chunks share ten words, so a sentence on the border is not lost.
+
+00:01:04.126 --> 00:01:10.492
+Too small, and one fact is cut in two. Too big, and every chunk mixes topics.
+
+00:01:11.392 --> 00:01:15.788
+Next, an embedding model turns each chunk into a list of numbers.
+
+00:01:16.238 --> 00:01:21.621
+Similar meanings get similar numbers, so they land close together on a map of meaning.
+
+00:01:22.071 --> 00:01:27.005
+A vector database stores these numbers and finds the closest ones fast.
+
+00:01:27.905 --> 00:01:32.892
+Now a student asks: when is the retake session, and is the grade capped?
+
+00:01:33.342 --> 00:01:39.504
+Keyword search matches exact words, like an error code. Semantic search matches meaning.
+
+00:01:39.954 --> 00:01:44.847
+Hybrid search merges both lists, and we keep the top three chunks.
+
+00:01:45.297 --> 00:01:52.213
+Look at rank three: the 2024 archive. An outdated rule is competing with the current one.
+
+00:01:53.113 --> 00:01:58.917
+Then we augment: the three chunks go into the prompt, numbered, with the question.
+
+00:01:59.367 --> 00:02:06.550
+Plus three rules: answer only from these sources, cite them, and say “I don't know” if the answer is missing.
+
+00:02:07.450 --> 00:02:12.276
+Finally, the model generates the answer from those sources, with citations.
+
+00:02:12.726 --> 00:02:18.862
+Even with the right chunk, generation can fail: it can ignore the source, or change a number.
+
+00:02:19.762 --> 00:02:26.018
+So when an answer is wrong, ask one question first: was the evidence in the retrieved chunks?
+
+00:02:26.468 --> 00:02:32.742
+Here it was, at rank one. Retrieval passed, so now we check the answer against the source.
+
+00:02:33.642 --> 00:02:39.839
+A harder one, with smaller chunks: “What happens if I skip too many practical sessions?”
+
+00:02:40.289 --> 00:02:46.646
+The rules say lab sessions, not practical sessions. The evidence never reaches the top three.
+
+00:02:47.096 --> 00:02:52.773
+That is a retrieval failure. No prompt can fix it: fix the search instead.
+
+00:02:53.673 --> 00:02:59.227
+And a question the documents cannot answer: “What is the official colour of the faculty?”
+
+00:02:59.677 --> 00:03:05.554
+Search still returns its closest chunks. Closest is not the same as relevant.
+
+00:03:06.004 --> 00:03:12.228
+The only correct answer is “I don't have that information.” Anything else is a hallucination.
+
+00:03:13.128 --> 00:03:19.162
+To improve, keep a gold set: real questions, each with the passage that should come back.
+
+00:03:19.612 --> 00:03:26.060
+Change one setting, rerun all fifteen, and read the result per question, not just the average.
+
+00:03:26.510 --> 00:03:32.984
+Here, forty-word chunks miss two questions. With eighty-word chunks, all fifteen are found.
+
+00:03:33.884 --> 00:03:40.986
+Score the two halves separately: retrieval first, with Hit@3 and Recall@3, then the answer.
+
+00:03:41.436 --> 00:03:49.143
+Break it on purpose: two-part questions, outdated rules, look-alike documents, questions with no answer.
+
+00:03:49.593 --> 00:03:54.879
+And if an AI judge grades the answers, compare it with your own labels before you trust it.
+
+00:03:55.779 --> 00:04:02.389
+Now try it yourself: the lab, the notebook and this whole pipeline are on the DeepFlow RAG lab site.
+
+00:04:02.839 --> 00:04:05.427
+Measure retrieval before you blame the model.
+
