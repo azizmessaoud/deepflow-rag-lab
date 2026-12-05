@@ -170,7 +170,7 @@ def main():
 <div class="cards">
 <a class="card" href="plan/"><b>Session plan</b><span>Run of show minute by minute, and what to cut if late</span></a>
 <a class="card" href="teach/"><b>Teach the notebook</b><span>Cell by cell: what it does, what to say, answer key, fixes</span></a>
-<a class="card" href="notebooks/RAG_Workshop_Notebook.html"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
+<a class="card" href="notebooks/"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
 </div>
 <details class="more" id="extras"><summary>Extras: optional, or for after the session</summary>
 <div class="cards">
