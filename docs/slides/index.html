@@ -39,130 +39,128 @@ table{font-size:30px;color:#F4F7FD}
 .light table{color:#0B183B}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 .row,.flow,.say,table,.mono{animation:up .5s ease-out both}
-</style></head><body><div id="stage"><section id="cover" data-transition="fade">
+#notes{position:fixed;left:0;right:0;bottom:52px;max-height:34vh;overflow:auto;background:#FFFDFA;color:#0B183B;font:18px/1.5 Inter,system-ui,sans-serif;padding:14px 22px;border-top:3px solid #FF9F40;display:none}
+#notes.on{display:block}#notes b{color:#05378E}
+.plain{font-size:30px;color:#9DB0D6}.light .plain{color:#33466F}
+</style></head><body><div id="stage"><section id="cover" data-transition="fade" data-note="Welcome. No AI background needed today. By the end, everyone can explain what RAG is and build a small one in Colab. Press N any time to hide these notes.">
 <div style="flex:1"></div>
 <p class="tag">DeepFlow · AI for all · Technical session with ESPRIT</p>
 <h1>RAG from zero</h1>
-<p style="font-size:40px">Build a chatbot that reads your documents before it answers.</p>
+<p style="font-size:40px">Make a chatbot read your documents before it answers.</p>
 <div style="flex:1"></div>
 <p>Aziz Messaoud · Saturday 5 December 2026 · 14:00–16:00 · Online</p>
 </section>
-<section id="plan" class="light" data-transition="fade">
+<section id="plan" class="light" data-transition="fade" data-note="Walk through the afternoon quickly. Stress: nothing to install, nothing to pay. Everything is on the site.">
 <p class="tag">14:00</p>
-<h2>The plan for two hours</h2><table><tr><th style="width:18%">Time</th><th style="width:40%">What we do</th><th style="width:42%">What you need</th></tr><tr><td>14:05</td><td>Slides: RAG from zero</td><td>Your questions in chat</td></tr><tr><td>14:30</td><td>The visual diagram</td><td>Your guess before each step</td></tr><tr><td>14:40</td><td>Lab: Stations 1 and 2</td><td>Your team</td></tr><tr><td>14:55</td><td>Break and notebook setup</td><td>Google account</td></tr><tr><td>15:00</td><td>Python notebook in Colab</td><td>No API key, no cost</td></tr><tr><td>15:40</td><td>Kahoot</td><td>Your phone</td></tr><tr><td>15:50</td><td>What you learned</td><td>One sentence</td></tr></table>
+<h2>Today, in order</h2><table><tr><th style="width:18%">Time</th><th style="width:44%">What we do</th><th style="width:38%">What you need</th></tr><tr><td>14:05</td><td>These slides</td><td>Questions in the chat</td></tr><tr><td>14:30</td><td>Simulator: guess, then reveal</td><td>Your guesses</td></tr><tr><td>14:40</td><td>Practice Lab, Stations 1 and 2</td><td>Your team</td></tr><tr><td>14:55</td><td>Break, open the notebook</td><td>A Google account</td></tr><tr><td>15:00</td><td>Build a RAG chatbot in Colab</td><td>No key, no cost</td></tr><tr><td>15:40</td><td>Kahoot</td><td>Your phone</td></tr><tr><td>15:50</td><td>Share what you found</td><td>One sentence</td></tr></table>
 </section>
-<section id="goals" data-transition="fade">
-<p class="tag">By 16:00</p>
-<h2>Three things you will be able to explain</h2><div class="row"><div class="card "><p class="big">1</p><p>How AI finds the right page: chunks, embeddings and a vector database.</p></div><div class="card "><p class="big">2</p><p>How search gets better: hybrid search and reranking.</p></div><div class="card hot"><p class="big">3</p><p>How a chatbot remembers: conversational RAG with LangChain.</p></div></div><p class="say">And one skill: when an answer is wrong, find out which part broke.</p>
+<section id="goals" data-transition="fade" data-note="Three promises. Come back to this slide at the end and ask them to say each one in their own words.">
+<p class="tag">Goals</p>
+<h2>By 16:00 you can explain three things</h2><div class="row"><div class="card"><p class="big">1</p><p>How a chatbot <b>finds</b> the right page in a pile of documents.</p></div><div class="card"><p class="big">2</p><p>How to make that search <b>better</b>.</p></div><div class="card hot"><p class="big">3</p><p>How to tell <b>what broke</b> when an answer is wrong.</p></div></div>
 </section>
-<section id="guess" class="light" data-transition="fade">
-<p class="tag">Try it now</p>
-<h2>Ask any chatbot this question</h2><p class="mono">What does error AUTH-401 mean at the Faculty of Digital Sciences?</p><div class="row"><div class="card "><h3>What it does</h3><p>It gives a general answer. It may sound sure.</p></div><div class="card hot"><h3>What it cannot do</h3><p>It has never read our faculty’s pages. Ours is an invented faculty, made for this class.</p></div></div><p class="say">In chat: why can’t it know the answer?</p>
+<section id="problem" class="light" data-transition="fade" data-note="Let them answer in the chat. Good answers: it was trained before, it never saw these pages, the pages are private. That gap is the problem RAG solves.">
+<p class="tag">The problem</p>
+<h2>Ask a chatbot about our faculty</h2><p class="mono">What does error AUTH-401 mean at the Faculty of Digital Sciences?</p><div class="row"><div class="card"><h3>What it does</h3><p>It gives a general answer, and it sounds sure.</p></div><div class="card hot"><h3>What it cannot do</h3><p>It has never read our faculty’s pages. (The faculty is invented for this class.)</p></div></div><p class="say">In chat: why can’t it know the answer?</p>
 </section>
-<section id="openbook" data-transition="fade">
+<section id="openbook" data-transition="fade" data-note="This is the one sentence to remember. If they forget everything else, they keep: first find the pages, then answer from them.">
 <p class="tag">The big idea</p>
-<h2>RAG is an open-book exam</h2><div class="row"><div class="card "><h3>Closed book</h3><p>The AI answers from memory. Old facts, missing facts, guesses.</p></div><div class="card hot"><h3>Open book (RAG)</h3><p>The AI first gets the right pages. Then it answers from those pages and shows the source.</p></div></div><p><b>R</b>etrieval: find the pages. <b>A</b>ugmented: add them to the question. <b>G</b>eneration: write the answer.</p>
+<h2>RAG is an open-book exam</h2><div class="row"><div class="card"><h3>Closed book</h3><p>The chatbot answers from memory. Old facts, missing facts, guesses.</p></div><div class="card hot"><h3>Open book = RAG</h3><p>The chatbot first finds the right pages. Then it answers from them and says where it read it.</p></div></div>
 </section>
-<section id="pipeline" class="light" data-transition="fade">
+<section id="letters" class="light" data-transition="fade" data-note="Say each letter slowly. Retrieve = search. Augment = add. Generate = write. Ask someone to repeat it in the chat.">
+<p class="tag">The name</p>
+<h2>R, A, G: three plain words</h2><div class="row"><div class="card"><p class="big">Retrieve</p><p>Find the pages that match the question.</p></div><div class="card"><p class="big">Augment</p><p>Paste those pages into the question.</p></div><div class="card hot"><p class="big">Generate</p><p>The chatbot writes the answer from them.</p></div></div>
+</section>
+<section id="pipeline" data-transition="fade" data-note="The map of the whole talk. Steps 1 to 3 happen once, before anyone asks. Steps 4 to 6 happen for every question. The next slides take one step each.">
 <p class="tag">The whole picture</p>
-<h2>Six steps from documents to answer</h2><p class="tag">Prepare once</p><div class="flow"><div class="step"><p class="n">1 Chunk</p><p>cut the pages</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">2 Embed</p><p>turn into numbers</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">3 Store</p><p>vector database</p></div></div><p class="tag">For every question</p><div class="flow"><div class="step"><p class="n">4 Retrieve</p><p>find the best chunks</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">5 Augment</p><p>add them to the prompt</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">6 Generate</p><p>write the answer</p></div></div>
+<h2>Six steps, from documents to answer</h2><p class="tag">Prepare once</p><div class="flow"><div class="step"><p class="n">1 Chunk</p><p>cut the pages</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">2 Embed</p><p>turn them into numbers</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">3 Store</p><p>save in a database</p></div></div><p class="tag">For every question</p><div class="flow"><div class="step"><p class="n">4 Retrieve</p><p>find the best pieces</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">5 Augment</p><p>add them to the question</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">6 Generate</p><p>write the answer</p></div></div>
 </section>
-<section id="chunk" data-transition="fade">
+<section id="chunk" class="light" data-transition="fade" data-note="Think of cutting a textbook into index cards. One idea per card.">
 <p class="tag">Step 1</p>
-<h2>Chunking: cut pages into pieces</h2><div style="position:relative;height:210px;width:1664px">
-<div style="position:absolute;left:0;top:0;width:700px;height:60px;background:#7FA6FF;border-radius:12px"></div><p style="position:absolute;left:24px;top:10px;width:600px;font-size:26px;color:#0B183B">Chunk 1: words 1–100</p>
-<div style="position:absolute;left:560px;top:75px;width:700px;height:60px;background:#FF9F40;border-radius:12px"></div><p style="position:absolute;left:584px;top:85px;width:600px;font-size:26px;color:#0B183B">Chunk 2: words 81–180</p>
-<div style="position:absolute;left:1120px;top:150px;width:544px;height:60px;background:#7FA6FF;border-radius:12px"></div><p style="position:absolute;left:1144px;top:160px;width:500px;font-size:26px;color:#0B183B">Chunk 3: words 161–260</p>
-</div>
-<p>The window slides. Neighbours share 20 words (<b>overlap</b>), so a sentence on the border is kept.</p><div class="row"><div class="card "><h3>Too small</h3><p>The answer is cut in half.</p></div><div class="card "><h3>Too big</h3><p>The answer is buried in noise.</p></div><div class="card hot"><h3>Good</h3><p>One chunk, one idea.</p></div></div>
+<h2>Step 1 · Chunk: cut pages into small pieces</h2><div class="row"><div class="card"><h3>Why</h3><p>The chatbot can only read a little at a time. Small pieces are easier to find.</p></div><div class="card"><h3>How</h3><p>About 100 words each. Neighbours share a few words, so no sentence is cut in two.</p></div></div><div class="row"><div class="card"><h3>Too small</h3><p>The answer is split in half.</p></div><div class="card"><h3>Too big</h3><p>The answer is lost in noise.</p></div><div class="card hot"><h3>Good</h3><p>One piece, one idea.</p></div></div>
 </section>
-<section id="embed" class="light" data-transition="fade">
+<section id="embed" data-transition="fade" data-note="An embedding is a list of numbers, like map coordinates for meaning. &#x27;Borrow a book&#x27; and &#x27;take items home from the library&#x27; share no words but land close together.">
 <p class="tag">Step 2</p>
-<h2>Embeddings: meaning becomes numbers</h2><div style="position:relative;width:1664px;height:480px">
-<div style="position:absolute;left:0;top:0;width:1664px;height:480px;background:#FFFDFA;border:2px solid #C9D6F0;border-radius:20px;box-sizing:border-box"></div>
-<x-shape kind="ellipse" style="position:absolute;left:180px;top:120px;width:40px;height:40px;background:#05378E"></x-shape>
-<p style="position:absolute;left:240px;top:116px;width:620px;font-size:32px">borrow a book</p>
-<x-shape kind="ellipse" style="position:absolute;left:260px;top:210px;width:40px;height:40px;background:#05378E"></x-shape>
-<p style="position:absolute;left:320px;top:206px;width:620px;font-size:32px">take items home from the library</p>
-<x-shape kind="ellipse" style="position:absolute;left:1120px;top:330px;width:40px;height:40px;background:#FF9F40"></x-shape>
-<p style="position:absolute;left:1180px;top:326px;width:440px;font-size:32px">the bus timetable</p>
-</div>
-<p>Same meaning: close together. Different meaning: far apart. No shared words needed.</p>
+<h2>Step 2 · Embed: meaning becomes numbers</h2><div style="position:relative;width:1664px;height:420px">
+<div style="position:absolute;left:0;top:0;width:1664px;height:420px;background:#14295E;border-radius:20px"></div>
+<x-shape kind="ellipse" style="position:absolute;left:180px;top:110px;width:40px;height:40px;background:#7FA6FF"></x-shape>
+<p style="position:absolute;left:240px;top:106px;width:620px;font-size:32px">borrow a book</p>
+<x-shape kind="ellipse" style="position:absolute;left:260px;top:200px;width:40px;height:40px;background:#7FA6FF"></x-shape>
+<p style="position:absolute;left:320px;top:196px;width:700px;font-size:32px">take items home from the library</p>
+<x-shape kind="ellipse" style="position:absolute;left:1120px;top:300px;width:40px;height:40px;background:#FF9F40"></x-shape>
+<p style="position:absolute;left:1180px;top:296px;width:440px;font-size:32px">the bus timetable</p>
+</div><p>Each piece gets a position on a map. Same meaning: close. Different meaning: far. No shared words needed.</p>
 </section>
-<section id="cosine" data-transition="fade">
+<section id="cosine" class="light" data-transition="fade" data-note="The score is called cosine similarity. They only need: near 1 means similar. Answer to the guess: close to 1.">
 <p class="tag">Step 2, measured</p>
-<h2>Cosine similarity: how close?</h2><div class="row"><div class="card "><p class="big">near 1</p><p>Almost the same meaning. The arrows point the same way.</p></div><div class="card "><p class="big">near 0</p><p>Unrelated. The arrows make a right angle.</p></div></div><p class="say">Guess in chat: “borrow a book” and “library loan”. Closer to 1 or to 0?</p>
+<h2>How close? A score from 0 to 1</h2><div class="row"><div class="card"><p class="big">near 1</p><p>Almost the same meaning.</p></div><div class="card"><p class="big">near 0</p><p>Not related.</p></div></div><p class="say">Guess in chat: “borrow a book” and “library loan”. Closer to 1 or to 0?</p>
 </section>
-<section id="vdb" class="light" data-transition="fade">
+<section id="store" data-transition="fade" data-note="Like a library catalogue, but it sorts by meaning instead of by title. Names they may hear later: Qdrant, Chroma, FAISS.">
 <p class="tag">Step 3</p>
-<h2>Vector database: find close numbers fast</h2><div class="row"><div class="card "><h3>What it stores</h3><p>Each chunk, its numbers, and labels such as source, year and language.</p></div><div class="card "><h3>How it stays fast</h3><p>An index (HNSW) jumps through nearby points. It may miss one, but doesn’t read millions.</p></div><div class="card hot"><h3>Why labels matter</h3><p>“Only this year’s rules” removes the old archive before answering.</p></div></div><p>Names you will hear: Qdrant (our notebook), FAISS, Chroma, pgvector (for PostgreSQL).</p>
+<h2>Step 3 · Store: a database for numbers</h2><div class="row"><div class="card"><h3>What it keeps</h3><p>Each piece, its numbers, and labels such as source and year.</p></div><div class="card hot"><h3>What it does</h3><p>Given a question, it returns the closest pieces in milliseconds.</p></div></div><p class="plain">It is called a vector database. Ours is Qdrant.</p>
 </section>
-<section id="twosearch" data-transition="fade">
+<section id="twosearch" class="light" data-transition="fade" data-note="Answers: keyword search for NET-503 (an exact code), meaning search for the tablet question. Keyword search is called BM25. Meaning search uses the embeddings.">
 <p class="tag">Step 4</p>
-<h2>Two ways to search</h2><table><tr><th style="width:24%"></th><th style="width:38%">Keyword (BM25)</th><th style="width:38%">Semantic (embeddings)</th></tr><tr><td>Looks for</td><td>The same words</td><td>The same meaning</td></tr><tr><td>Good at</td><td>AUTH-401, names, dates</td><td>“skip class” = “absence”</td></tr><tr><td>Can miss</td><td>Synonyms</td><td>Exact codes</td></tr></table><p class="say">Which one for “NET-503”? Which one for “my tablet won’t connect”?</p>
+<h2>Step 4 · Retrieve: two ways to search</h2><table><tr><th style="width:24%"></th><th style="width:38%">Keyword search</th><th style="width:38%">Meaning search</th></tr><tr><td>Looks for</td><td>The same words</td><td>The same meaning</td></tr><tr><td>Good at</td><td>Codes, names: AUTH-401</td><td>“skip class” = “absence”</td></tr><tr><td>Misses</td><td>Other words for the same thing</td><td>Exact codes</td></tr></table><p class="say">Which one for “NET-503”? Which one for “my tablet won’t connect”?</p>
 </section>
-<section id="hybrid" class="light" data-transition="fade">
+<section id="hybrid" data-transition="fade" data-note="Like two friends recommending films: a film both of them rank high is a safe pick. The formula is only for the curious; the idea is the voting.">
 <p class="tag">Better search 1</p>
-<h2>Hybrid search uses both</h2><table><tr><th style="width:22%">Chunk</th><th style="width:26%">Keyword rank</th><th style="width:26%">Semantic rank</th><th style="width:26%">Points (RRF)</th></tr><tr><td>Wifi rules</td><td>1</td><td>2</td><td>1/61 + 1/62 = 0.033</td></tr><tr><td>Login help</td><td>3</td><td>1</td><td>1/63 + 1/61 = 0.032</td></tr><tr><td>Bus times</td><td>–</td><td>3</td><td>1/63 = 0.016</td></tr></table><p class="mono">points = 1 / (60 + rank), added over both lists</p><p class="say">A chunk that both searches like goes to the top.</p>
+<h2>Better: use both searches</h2><div class="flow"><div class="step"><p class="n">Keyword list</p><p>ranked pieces</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">Meaning list</p><p>ranked pieces</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">Add points</p><p>both lists vote</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">Top 3</p><p>best of both</p></div></div><p class="say">A piece that both searches like goes to the top.</p><p class="plain">This is called hybrid search. Points = 1 ÷ (60 + rank), added from each list.</p>
 </section>
-<section id="rerank" data-transition="fade">
+<section id="rerank" class="light" data-transition="fade" data-note="The fast search is rough. The reranker reads the question and each candidate together and scores how well they fit. Slower, so we only use it on ten.">
 <p class="tag">Better search 2</p>
-<h2>Reranking: a careful second look</h2><div class="flow"><div class="step"><p class="n">All chunks</p><p>14 documents</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">10 candidates</p><p>fast, rough search</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">Top 3</p><p>slow, careful reader</p></div></div><p>The reranker reads the question and one chunk <b>together</b>, then scores the pair.</p><p class="say">Like hiring: scan every CV quickly, then interview the best ten.</p>
+<h2>Better: a careful second look</h2><div class="flow"><div class="step"><p class="n">All pieces</p><p>the whole pile</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">10 candidates</p><p>fast search</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">Top 3</p><p>careful reader</p></div></div><p class="say">Like hiring: skim every CV quickly, then interview the best ten.</p><p class="plain">This is called reranking.</p>
 </section>
-<section id="generate" class="light" data-transition="fade">
+<section id="generate" data-transition="fade" data-note="This is the whole prompt the chatbot sees. The found pages go in, then the question. The rule at the top stops it from inventing answers. In the notebook we test this with a question that has no answer.">
 <p class="tag">Steps 5 and 6</p>
-<h2>Augment and generate</h2><p class="mono">Use ONLY these sources. Cite the number.<br>If the answer is not there, say: I don’t know.<br>[1] AUTH-401: your password has expired…<br>Question: What does AUTH-401 mean?</p><div class="row"><div class="card "><h3>Temperature</h3><p>0 = most likely words. Best for facts.</p></div><div class="card "><h3>Top-k</h3><p>How many chunks we send. We use 3.</p></div><div class="card "><h3>Tokens</h3><p>Pieces of words. More tokens, slower and more costly.</p></div></div>
+<h2>Steps 5 and 6 · Add the pages, write the answer</h2><p class="mono">Use ONLY these sources. Cite the number.<br>If the answer is not there, say: I don’t know.<br>[1] AUTH-401: your password has expired…<br>Question: What does AUTH-401 mean?</p><p class="say">The most important rule: if it is not in the pages, say “I don’t know”.</p>
 </section>
-<section id="conversation" data-transition="fade">
-<p class="tag">Conversational RAG</p>
-<h2>People say “it”. Search doesn’t know “it”.</h2><div class="row"><div class="card "><h3>1 Student</h3><p>“How long is the fourth-year internship?”</p></div><div class="card "><h3>2 Student</h3><p>“Can I do <b>it</b> abroad?”</p></div><div class="card hot"><h3>3 Rewritten for search</h3><p>“Can I do the fourth-year internship abroad?”</p></div></div><div class="flow"><div class="step"><p class="n">History</p><p>last few turns</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">Rewrite</p><p>full question</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">Retrieve</p><p>best chunks</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="n">Answer</p><p>and save it</p></div></div>
+<section id="conversation" class="light" data-transition="fade" data-note="Search does not know what &#x27;it&#x27; means. So first we rewrite the question using the chat history, then search. The notebook does this with LangChain.">
+<p class="tag">Chat with memory</p>
+<h2>In a chat, people say “it”</h2><div class="row"><div class="card"><h3>Student</h3><p>“How long is the fourth-year internship?”</p></div><div class="card"><h3>Student</h3><p>“Can I do <b>it</b> abroad?”</p></div><div class="card hot"><h3>Rewritten before searching</h3><p>“Can I do the fourth-year internship abroad?”</p></div></div>
 </section>
-<section id="failures" class="light" data-transition="fade">
+<section id="failures" data-transition="fade" data-note="This is the main skill of the day. Every wrong answer is one of these two. The Lab Station 1 and notebook step 8 practise it.">
 <p class="tag">The main skill</p>
-<h2>The answer is wrong. What broke?</h2><p>Ask one question: <b>was the needed fact in the retrieved chunks?</b></p><div class="row"><div class="card "><p class="big">No</p><p><b>Retrieval failure.</b> Fix the chunks, search, reranking or the rewrite.</p></div><div class="card hot"><p class="big">Yes</p><p><b>Generation failure.</b> Fix the prompt or the model.</p></div></div>
+<h2>The answer is wrong. What broke?</h2><p>Ask one question: <b>was the needed fact in the pieces we found?</b></p><div class="row"><div class="card"><p class="big">No</p><p><b>Search broke</b> (retrieval). Fix the chunks or the search.</p></div><div class="card hot"><p class="big">Yes</p><p><b>Writing broke</b> (generation). Fix the prompt or the model.</p></div></div>
 </section>
-<section id="scores" data-transition="fade">
+<section id="scores" class="light" data-transition="fade" data-note="Keep it to these two. Hit@3 asks: did we find something? Recall@3 asks: did we find everything? They compute both by hand in the Lab.">
 <p class="tag">Measure it</p>
-<h2>Five scores to know</h2><table><tr><th style="width:20%">Score</th><th style="width:48%">Question it answers</th><th style="width:32%">Example</th></tr><tr><td>Hit@3</td><td>Is at least one right chunk in the top 3?</td><td>right chunk at rank 2 → 1</td></tr><tr><td>Recall@3</td><td>Of ALL the right chunks, how many are in the top 3?</td><td>1 found of 4 → 0.25</td></tr><tr><td>Precision@3</td><td>Of the 3 chunks we sent, how many are right?</td><td>1 right of 3 → 0.33</td></tr><tr><td>MRR</td><td>How high is the first right chunk? 1 ÷ its rank</td><td>rank 1 → 1, rank 4 → 0.25</td></tr><tr><td>Faithfulness</td><td>Is every claim backed by the source?</td><td>source 24 h, answer 72 h → no</td></tr></table><p class="say">The first four check retrieval. Faithfulness checks generation.</p>
+<h2>Two scores for search</h2><div class="row"><div class="card"><h3>Hit@3</h3><p>Is at least one right piece in the top 3? Yes = 1, no = 0.</p></div><div class="card"><h3>Recall@3</h3><p>Of all the right pieces, what share is in the top 3? 1 of 4 found = 0.25.</p></div></div><p class="plain">For the answer itself: is every claim backed by the pages? That is called faithfulness.</p>
 </section>
-<section id="visual" class="accent" data-transition="fade">
-<div style="flex:1"></div><h1>The visual diagram</h1><p style="font-size:44px">Guess each step in chat. Then we click.</p><p style="font-size:36px"><a href="https://azizmessaoud.github.io/deepflow-rag-lab/visual/" style="color:#0B183B">azizmessaoud.github.io/deepflow-rag-lab/visual</a></p><div style="flex:1"></div>
+<section id="recap" data-transition="fade" data-note="Read it once, then ask a volunteer to explain one row in their own words.">
+<p class="tag">Recap</p>
+<h2>RAG in six sentences</h2><table><tr><td style="width:22%"><b>Chunk</b></td><td>Cut the pages into small pieces.</td></tr><tr><td><b>Embed</b></td><td>Turn each piece into numbers that hold its meaning.</td></tr><tr><td><b>Store</b></td><td>Keep them in a vector database.</td></tr><tr><td><b>Retrieve</b></td><td>Find the closest pieces, with both searches and a second look.</td></tr><tr><td><b>Augment</b></td><td>Paste them into the question.</td></tr><tr><td><b>Generate</b></td><td>Answer only from them, or say “I don’t know”.</td></tr></table>
 </section>
-<section id="lab" class="light" data-transition="fade">
+<section id="simulator" class="accent" data-transition="fade" data-note="Share your screen on the simulator. For each question, ask the chat to guess the top piece before you click.">
+<div style="flex:1"></div><h1>Simulator</h1><p style="font-size:44px">Guess what search will find. Then reveal it.</p><p style="font-size:36px"><a href="https://azizmessaoud.github.io/deepflow-rag-lab/simulator/" style="color:#0B183B">azizmessaoud.github.io/deepflow-rag-lab/simulator</a></p><div style="flex:1"></div>
+</section>
+<section id="lab" class="light" data-transition="fade" data-note="Teams of three. Give them the class code. Walk between rooms and ask the skeptic question.">
 <p class="tag">14:40 · 15 minutes</p>
-<h2>Lab: Stations 1 and 2</h2><div class="row"><div class="card hot"><h3>Station 1</h3><p>Which part failed: retrieval or generation? Point at the words that prove it.</p></div><div class="card "><h3>Station 2</h3><p>Work out Hit@3 and Recall@3 by hand.</p></div></div><p>Driver types. Skeptic asks “how do we know?” Reporter writes one finding in chat.</p><p><a href="https://azizmessaoud.github.io/deepflow-rag-lab/lab/" style="color:#05378E">azizmessaoud.github.io/deepflow-rag-lab/lab</a></p>
+<h2>Practice Lab: Stations 1 and 2</h2><div class="row"><div class="card hot"><h3>Station 1</h3><p>Which part broke: search or writing? Point at the words that prove it.</p></div><div class="card"><h3>Station 2</h3><p>Work out Hit@3 and Recall@3 by hand.</p></div></div><p>Driver types. Skeptic asks “how do we know?” Reporter writes one finding in chat.</p><p><a href="https://azizmessaoud.github.io/deepflow-rag-lab/lab/" style="color:#05378E">azizmessaoud.github.io/deepflow-rag-lab/lab</a></p>
 </section>
-<section id="break" data-transition="fade">
+<section id="break" data-transition="fade" data-note="Setup takes the whole break because of downloads. Post the Colab link in the chat now.">
 <p class="tag">14:55 · 5 minutes</p>
-<h2>Break. Start the notebook first.</h2><div class="row"><div class="card "><p class="big">1</p><p>Open the notebook link from the chat.</p></div><div class="card "><p class="big">2</p><p>File, then Save a copy in Drive.</p></div><div class="card "><p class="big">3</p><p>Runtime, Change runtime type, T4 GPU if offered.</p></div><div class="card hot"><p class="big">4</p><p>Run the first two code cells.</p></div></div><p class="say">No key. No payment. Yellow warnings are fine.</p>
+<h2>Break. Open the notebook first.</h2><div class="row"><div class="card"><p class="big">1</p><p>Open the notebook link from the chat.</p></div><div class="card"><p class="big">2</p><p>File, then Save a copy in Drive.</p></div><div class="card"><p class="big">3</p><p>Runtime, Change runtime type, T4 GPU if offered.</p></div><div class="card hot"><p class="big">4</p><p>Run the first two code cells.</p></div></div><p class="say">No key. No payment. Yellow warnings are fine.</p>
 </section>
-<section id="notebook" class="light" data-transition="fade">
+<section id="notebook" class="light" data-transition="fade" data-note="Read each step title aloud before they run it. When someone finishes, ask them to explain their score to the room.">
 <p class="tag">15:00 · 40 minutes</p>
-<h2>Build your chatbot in Colab</h2><div class="row"><div class="card "><h3>Part A · 25 min</h3><p>Chunks, embeddings, vector database, hybrid search, reranking. YOUR TURN 1 to 5.</p></div><div class="card hot"><h3>Part B · 15 min</h3><p>Answer, chat with memory in LangChain, find what broke. YOUR TURN 6 and 7.</p></div></div><p>Run from top to bottom. Guess before you run. ❌ gives you a hint.</p><p class="say">Stuck for 2 minutes? Write the step number in chat.</p>
+<h2>Build your RAG chatbot in Colab</h2><div class="row"><div class="card"><h3>Part A · 22 min</h3><p>Cut, embed, store and search. Make search better. Score it. YOUR TURN 1 to 5.</p></div><div class="card hot"><h3>Part B · 15 min</h3><p>Write answers, catch a made-up answer, chat with memory, find what broke. YOUR TURN 6 to 8.</p></div></div><p>Run from top to bottom. Guess before you run. A ❌ gives you a hint.</p><p class="say">At 15:35 one team presents its score and one thing it found.</p>
 </section>
-<section id="kahoot" class="accent" data-transition="fade">
-<div style="flex:1"></div><h1>Kahoot</h1><p style="font-size:44px">8 questions. Read twice, answer once.</p><p style="font-size:36px">PIN on the next screen</p><div style="flex:1"></div>
+<section id="kahoot" class="accent" data-transition="fade" data-note="Target: 70% correct. After each question, say the right answer in one sentence.">
+<div style="flex:1"></div><h1>Kahoot</h1><p style="font-size:44px">12 questions. Read twice, answer once.</p><p style="font-size:36px">PIN on the next screen</p><div style="flex:1"></div>
 </section>
-<section id="kinds" class="light" data-transition="fade">
-<p class="tag">What comes next</p>
-<h2>Other kinds of RAG</h2><table><tr><th style="width:26%">Name</th><th style="width:74%">In one line</th></tr><tr><td>Advanced RAG</td><td>Rewriting, hybrid search, reranking, checks. You built most of it today.</td></tr><tr><td>Corrective RAG</td><td>Checks the chunks. If they are bad, searches again.</td></tr><tr><td>Modular RAG</td><td>Swappable parts, and a router that picks the right one.</td></tr><tr><td>Multi-hop, Graph</td><td>Joins facts from several pages, or follows links between things.</td></tr><tr><td>Agentic RAG</td><td>The AI decides when and where to search.</td></tr><tr><td>Multimodal RAG</td><td>Searches images and tables too.</td></tr></table>
-</section>
-<section id="tools" data-transition="fade">
-<p class="tag">Keep for later</p>
-<h2>Tools by step</h2><table><tr><th style="width:26%">Step</th><th style="width:74%">Free tools to try</th></tr><tr><td>Read PDFs</td><td>pypdf (simple text), docling (tables and layout)</td></tr><tr><td>Chunk</td><td>LangChain text splitters, spaCy (sentences)</td></tr><tr><td>Store</td><td>Qdrant, Chroma, FAISS, pgvector</td></tr><tr><td>Run a model</td><td>Ollama (your laptop), Groq (online, free limits)</td></tr><tr><td>Chat</td><td>LangChain</td></tr><tr><td>Watch it run</td><td>Langfuse: each step, its tokens, cost and delay</td></tr></table>
-</section>
-<section id="close" data-transition="fade">
+<section id="close" data-transition="fade" data-note="Go back to the goals slide if there is time and ask for the three answers.">
 <p class="tag">15:55</p>
-<h2>Before you leave</h2><div class="row"><div class="card hot"><h3>In chat</h3><p>One thing you learned.<br>One thing that is still unclear.</p></div><div class="card "><h3>At home</h3><p>Finish Stations 3 to 5. Then swap in your own documents.</p></div></div><p>Everything from today: <a href="https://github.com/azizmessaoud/deepflow-rag-lab" style="color:#FF9F40">github.com/azizmessaoud/deepflow-rag-lab</a></p><p>Next: the Secure RAG Capstone, an assistant that cites its sources and refuses to guess.</p>
-</section>
-</div>
-<div id="bar"><a href="../">← Site</a><button id="prev" aria-label="Previous slide">◀</button><span id="num" aria-live="polite"></span><button id="next" aria-label="Next slide">▶</button><a href="RAG_from_zero_slides.pdf" download>Download PDF</a><button id="fs">Full screen</button></div>
+<h2>Before you leave</h2><div class="row"><div class="card hot"><h3>In chat</h3><p>One thing you learned.<br>One thing that is still unclear.</p></div><div class="card"><h3>At home</h3><p>Finish Lab Stations 3 to 5. Then try your own documents in the notebook.</p></div></div><p>Everything from today: <a href="https://azizmessaoud.github.io/deepflow-rag-lab/" style="color:#FF9F40">azizmessaoud.github.io/deepflow-rag-lab</a></p><p class="plain">Want more? The site has other kinds of RAG and the tools to build them.</p>
+</section></div>
+<div id="notes" aria-live="polite"></div>
+<div id="bar"><a href="../">← Site</a><button id="prev" aria-label="Previous slide">◀</button><span id="num" aria-live="polite"></span><button id="next" aria-label="Next slide">▶</button><button id="nt" title="Speaker notes (N)">Notes</button><a href="RAG_from_zero_slides.pdf" download>Download PDF</a><button id="fs">Full screen</button></div>
 <script>
-const S=[...document.querySelectorAll('#stage section')],stage=document.getElementById('stage');let i=0;
-function fit(){const k=Math.min(innerWidth/1920,(innerHeight-52)/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`;stage.style.left='50%';stage.style.top=`calc(50% - 26px)`;stage.style.transform=`translate(-50%,-50%) scale(${k})`;stage.style.transformOrigin='center'}
-function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j==i));document.getElementById('num').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
-addEventListener('resize',fit);addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
-prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);fs.onclick=()=>document.documentElement.requestFullscreen?.();
+const S=[...document.querySelectorAll('#stage section')],stage=document.getElementById('stage'),notes=document.getElementById('notes');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,(innerHeight-52)/1080);stage.style.left='50%';stage.style.top='calc(50% - 26px)';stage.style.transform=`translate(-50%,-50%) scale(${k})`;stage.style.transformOrigin='center'}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j==i));document.getElementById('num').textContent=(i+1)+' / '+S.length;notes.innerHTML='<b>Say:</b> '+(S[i].dataset.note||'');history.replaceState(null,'','#'+(i+1))}
+function tn(){notes.classList.toggle('on')}
+addEventListener('resize',fit);addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key=='n'||e.key=='N')tn()});
+prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);nt.onclick=tn;fs.onclick=()=>document.documentElement.requestFullscreen?.();
 stage.onclick=e=>{if(!e.target.closest('a'))go(e.clientX>innerWidth/2?i+1:i-1)};
 fit();go((parseInt(location.hash.slice(1))||1)-1);
 </script></body></html>
