@@ -2,7 +2,7 @@
 const H = window.HUB;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const PAGES = ["start", "learn", "lab", "board", "wall", "kit"];
-const PAGE_NAME = { start: "Start", learn: "Learn", lab: "Lab", board: "Progress", wall: "Wall", kit: "Kit" };
+const PAGE_NAME = { start: "Join", learn: "Warm-up", lab: "Stations", board: "Progress", wall: "Wall", kit: "Cheat sheet" };
 const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
 
 let wall = [], replies = {}, myWall = null, ckMode = "pre", ckDraft = { pre: [], post: [] };
@@ -24,7 +24,7 @@ function renderStatic() {
   $("rolesBox").innerHTML = H.roles.map(([r, d]) => `<div class="card"><h3>${esc(r)}</h3><p class="sm muted" style="margin:6px 0 0">${esc(d)}</p></div>`).join("");
   $("startersBox").innerHTML = H.starters.map(([k, v]) => `<div class="row sm" style="margin-bottom:6px"><span class="mono xs muted" style="width:110px">${esc(k)}</span><span>${esc(v)}</span></div>`).join("");
   $("rulesBox").innerHTML = H.rules.map(r => `<li class="sm" style="margin-bottom:5px">${esc(r)}</li>`).join("");
-  $("videoBox").innerHTML = H.videos.map(([t, by, u, n]) => `<div><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b></a> <span class="xs muted">${esc(by)}</span><div class="sm muted">${esc(n)}</div></div>`).join("");
+  if ($("videoBox")) $("videoBox").innerHTML = H.videos.map(([t, by, u, n]) => `<div><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b></a> <span class="xs muted">${esc(by)}</span><div class="sm muted">${esc(n)}</div></div>`).join("");
   $("resBox").innerHTML = H.resources.map(([t, u, n]) => `<div class="card"><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b></a><p class="sm muted" style="margin:6px 0 0">${esc(n)}</p></div>`).join("");
   // warm-up quest
   const Q = H.quest, letters = Object.keys(Q.defs);
@@ -102,13 +102,13 @@ function renderStart() {
   $("joinedCard").hidden = !joined;
   if (joined) {
     $("joinedCard").innerHTML = `<h2>You're in</h2><p class="sm muted" style="margin:6px 0 12px"><b class="jn"></b> · <span class="jt"></span> · ${progressCount(me)} activities saved</p>
-      <div class="row"><a href="#lab"><button class="sm">Go to the stations</button></a><a href="#learn"><button class="ghost sm">Open the simulator</button></a></div>
+      <div class="row"><a href="#lab"><button class="sm">Go to the stations</button></a><a href="#learn"><button class="ghost sm">Warm-up quest</button></a></div>
       <p class="xs muted" style="margin-top:12px">Wrong name or team? Tell Aziz in chat.</p>`;
     $("joinedCard").querySelector(".jn").textContent = me.name;
     $("joinedCard").querySelector(".jt").textContent = me.team;
   }
-  $("planTable").innerHTML = `<thead><tr><th>Time</th><th>What</th><th>You do</th><th>Page</th></tr></thead><tbody>` +
-    H.run.map(r => `<tr class="${settings.now === r.id ? "now" : ""}"><td class="t">${r.t}<div class="xs muted">${r.m} min</div></td><td><b class="sm">${esc(r.title)}</b></td><td class="sm muted">${esc(r.you)}</td><td><a class="pagechip" href="#${r.page}">${PAGE_NAME[r.page]}</a></td></tr>`).join("") + `</tbody>`;
+  if ($("planTable")) $("planTable").innerHTML = `<thead><tr><th>Time</th><th>What</th><th>You do</th><th>Page</th></tr></thead><tbody>` +
+    H.run.map(r => `<tr class="${settings.now === r.id ? "now" : ""}"><td class="t">${r.t}<div class="xs muted">${r.m} min</div></td><td><b class="sm">${esc(r.title)}</b></td><td class="sm muted">${esc(r.you)}</td><td><a class="pagechip" href="${r.href ? esc(r.href) : "#" + r.page}">${esc(r.label || PAGE_NAME[r.page])}</a></td></tr>`).join("") + `</tbody>`;
 }
 
 function renderNow() {
@@ -118,7 +118,7 @@ function renderNow() {
   if (!r && !t) return;
   $("nowBox").innerHTML = (r ? `<span class="mono xs" style="color:var(--orange)">NOW · ${r.t}</span><b>${esc(r.title)}</b><span class="muted sm">${esc(r.you)}</span>` : "") +
     `<span id="clock" class="clock" ${t ? "" : "hidden"}></span>` +
-    (r ? `<a href="#${r.page}"><button class="sm">Open ${PAGE_NAME[r.page]}</button></a>` : "");
+    (r ? `<a href="${r.href ? esc(r.href) : "#" + r.page}"><button class="sm">Open ${esc(r.label || PAGE_NAME[r.page])}</button></a>` : "");
   tickClock();
 }
 /* shared countdown: the host stores an end time, every screen counts down to it */
@@ -215,7 +215,7 @@ function renderWall() {
 /* ── host ──────────────────────────────────────────────────────── */
 function renderKit() {
   const c = safeUrl((settings.info || {}).colab);
-  $("colabBtn").innerHTML = c ? `<a href="${esc(c)}" target="_blank" rel="noopener"><button class="ghost sm">Open in Colab</button></a>` : "";
+  if ($("colabBtn")) $("colabBtn").innerHTML = c ? `<a href="${esc(c)}" target="_blank" rel="noopener"><button class="ghost sm">Open in Colab</button></a>` : "";
 }
 
 /* ── hooks called by lab.js ────────────────────────────────────── */

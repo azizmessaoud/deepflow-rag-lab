@@ -1,8 +1,9 @@
 """Build the static workshop site into _site/.
 
-Pages:
-  index.html               README, rendered, with cards to everything else
-  visual/, simulator/      copied from docs/
+Pages (live order: slides, visual diagrams, video, Colab, Kahoot; the rest under resources/):
+  index.html               Start: the five steps, in order
+  resources/index.html     after-the-session material and the facilitator's pages (facilitator/ redirects here)
+  visual/, simulator/      copied from docs/, with the site's step bar added
   faq/index.html           FAQ.md + RAG_FAQ.md
   notebooks/<name>.html    each notebook, with outputs if the CI run executed it
   notebooks/<name>.ipynb   the notebook itself, for download
@@ -58,14 +59,15 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 iframe.nb{width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;background:#fff}
 """
 
-NAV = [("", "Start"), ("slides/", "1 Learn"), ("video/", "2 Watch"), ("lab/", "3 Practice"), ("notebooks/", "4 Build"),
-       ("kahoot/", "5 Quiz"), ("facilitator/", "Facilitator")]
+# The live session, in order, then everything else under Resources.
+NAV = [("", "Start"), ("slides/", "1 Slides"), ("visual/", "2 Diagrams"), ("video/", "3 Video"), ("notebooks/", "4 Colab"),
+       ("kahoot/", "5 Kahoot"), ("resources/", "Resources")]
 
 
 def page(title, body, depth, active):
     up = "../" * depth
     if active and active not in {href for href, _ in NAV}:
-        active = "facilitator/"  # plan, teach, guide and FAQ live under the facilitator page
+        active = "resources/"  # plan, teach, guide, FAQ and the Practice Lab are listed on the Resources page
     nav = "".join(f'<a href="{up}{href}" class="{"on" if href == active else ""}">{label}</a>' for href, label in NAV)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} · DeepFlow RAG</title>
@@ -76,6 +78,43 @@ def page(title, body, depth, active):
 <main><div class="wrap">{body}</div></main>
 <footer><div class="wrap">DeepFlow AI club · GenAI Session 4 · built automatically from the repository on every push</div></footer>
 </body></html>"""
+
+
+def step_bar(active):
+    """A slim bar with the site's navigation, for the standalone pages copied from docs/ (one folder down)."""
+    links = "".join(f'<a href="../{href}"{" class=on" if href == active else ""}>{label}</a>' for href, label in NAV)
+    return ('<style>.dfbar{position:relative;z-index:50;display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:8px 16px;'
+            'background:#0B183B;border-bottom:1px solid #24407F;font:14px/1.4 Inter,system-ui,sans-serif}'
+            '.dfbar a{color:#9DB0D6;text-decoration:none;padding:4px 10px;border-radius:7px}'
+            '.dfbar a:hover,.dfbar a.on{background:#FF9F40;color:#0B183B}</style>'
+            f'<nav class="dfbar" aria-label="Workshop steps">{links}</nav>')
+
+
+NEXT = {  # where each live step sends you next
+    "visual": ('Your turn: <a href="../simulator/">guess what search finds in the simulator</a>. '
+               'Then step 3: <a href="../video/">the video</a>.'),
+    "simulator": 'Next, step 3: <a href="../video/">the video, RAG in 5 minutes</a>.',
+    "video": 'Next, step 4: <a href="../notebooks/">build your RAG chatbot in Colab</a>.',
+}
+
+
+def add_step_bar(path, active, nxt=""):
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + step_bar(active), text, count=1)
+    if nxt:
+        box = ('<div style="max-width:1100px;margin:32px auto 40px;padding:16px 20px;border:1px solid #FF9F40;border-radius:12px;'
+               f'background:#12275A;color:#F4F7FD;font:16px/1.6 Inter,system-ui,sans-serif" class="dfnext">{nxt}</div>'
+               '<style>.dfnext a{color:#FF9F40}</style>')
+        text = text.replace("</body>", box + "</body>", 1)
+    path.write_text(text, encoding="utf-8")
+
+
+def redirect(folder, target):
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(
+        f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>'
+        f'<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}"></head>'
+        f'<body><p>This page moved: <a href="{target}">{target}</a></p></body></html>\n', encoding="utf-8")
 
 
 def md(text):
@@ -94,7 +133,7 @@ def site_links(text, depth=0):
     text = text.replace("](groq_rag/)", f"]({REPO}/tree/main/groq_rag)")
     text = text.replace("](.github/workflows/site.yml)", f"]({REPO}/blob/main/.github/workflows/site.yml)")
     return (text.replace("](FAQ.md)", f"]({up}faq/)").replace("](RAG_FAQ.md)", f"]({up}faq/#rag-faq-and-troubleshooting)")
-            .replace("](RAG_WORKSHOP_GUIDE.md)", f"]({up}guide/)").replace("](SESSION_PLAN.md)", f"]({up}plan/)"))
+            .replace("](RAG_WORKSHOP_GUIDE.md)", f"]({up}guide/)").replace("](facilitator/)", f"]({up}resources/)").replace("](SESSION_PLAN.md)", f"]({up}plan/)"))
 
 
 def build_notebooks():
@@ -126,14 +165,13 @@ def build_notebooks():
     main = next((r for r in rows if r[0].stem == MAIN), None)
     lead = (f'<div class="card"><b>The one notebook for the session: {html.escape(main[1])}</b>'
             f'<span>15:00–15:40. No API key, no cost. Builds search, measures Hit@3 and Recall@3, tests a question with no answer, '
-            f'and diagnoses retrieval vs generation failures. 8 checks with hints. '
-            f'<a href="../teach/">Teach it cell by cell</a>.</span><p>{buttons(main[0], main[2])}</p></div>') if main else ""
+            f'and diagnoses retrieval vs generation failures. 8 checks with hints.</span><p>{buttons(main[0], main[2])}</p></div>') if main else ""
     items = "".join(
         f'<div class="card"><b>{html.escape(title)}</b><span>{"With outputs from the latest automatic run" if ran else "Without outputs (not executed in this build)"}</span>'
         f'<p>{buttons(nb, ran)}</p></div>' for nb, title, ran in rows if nb.stem != MAIN)
-    body = f"""<h1>4. Build: the notebook</h1>
+    body = f"""<h1>4. Colab: build your RAG chatbot</h1>
 {lead}
-<details class="more" id="extras"><summary>Other notebooks (optional, not used in the session)</summary>
+<details class="more" id="extras"><summary>Other notebooks (optional, after the session)</summary>
 <p>Each notebook runs top to bottom on a CPU machine every time the repository changes, so you can read real outputs here before opening it yourself.
 Cells that call Gemini need the repository's <code>GEMINI_API_KEY</code> secret; without it they show an error and every retrieval and metric cell still runs.</p>
 <div class="cards">{items}</div>
@@ -159,48 +197,51 @@ def main():
     readme = re.sub(r"^<p align=\"center\"><img src=\"assets/deepflow-logo.png\"[^\n]*\n", "", readme)
     cards = f"""<h1>RAG from zero</h1>
 <p style="font-size:18px">RAG lets a chatbot read your documents before it answers, like an open-book exam.
-Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
+Saturday 5 December, 14:00–16:00. Five steps, in this order.</p>
 <div class="cards">
-<a class="card" href="lab/#learn"><i>14:05</i><b>1. Learn</b><span>The slides, then the visual diagrams</span></a>
-<a class="card" href="video/"><i>14:30</i><b>2. Watch</b><span>RAG explained in 5 minutes, then the <u>simulator</u></span></a>
-<a class="card" href="lab/"><i>14:40</i><b>3. Practice</b><span>Lab Stations 1 and 2, in teams</span></a>
-<a class="card" href="{COLAB}RAG_Workshop_Notebook.ipynb"><i>15:00</i><b>4. Build</b><span>Your own RAG chatbot in Colab. No key, no cost</span></a>
-<a class="card" href="kahoot/"><i>15:40</i><b>5. Quiz</b><span>Kahoot, 12 questions</span></a>
+<a class="card" href="slides/"><i>14:05</i><b>1. Slides</b><span>The story of one question: “When is the retake session?”</span></a>
+<a class="card" href="visual/"><i>14:30</i><b>2. Diagrams</b><span>Click through the pipeline together, then the <u>simulator</u></span></a>
+<a class="card" href="video/"><i>14:50</i><b>3. Video</b><span>RAG explained in 5 minutes</span></a>
+<a class="card" href="notebooks/"><i>15:00</i><b>4. Colab</b><span>Build your own RAG chatbot. No key, no cost</span></a>
+<a class="card" href="kahoot/"><i>15:40</i><b>5. Kahoot</b><span>12 questions on your phone</span></a>
 </div>
-<p>The simulator for step 2: <a href="simulator/">guess what search finds, then reveal it</a>. The <a href="lab/#learn">Lab’s Learn page</a> has steps 1 to 4 in one place.</p>
-<p style="color:var(--muted)">Running the session? Everything for the facilitator is on the <a href="facilitator/">Facilitator</a> page.</p>"""
+<p>Step 2 ends in the <a href="simulator/">simulator</a>: guess what search finds, then reveal it.</p>
+<p style="color:var(--muted)">After the session: the <a href="lab/">Practice Lab</a>, the FAQ and more on the <a href="resources/">Resources</a> page.</p>"""
     (SITE / "index.html").write_text(page("Start", cards, 0, ""), encoding="utf-8")
 
-    # relative README links point at the repo root; the facilitator page is one folder down
+    # standalone pages: give them the site's step bar
+    for name, active in (("visual", "visual/"), ("simulator", "visual/"), ("video", "video/"),
+                         ("deep", "resources/"), ("explain", "resources/")):
+        add_step_bar(SITE / name / "index.html", active, NEXT.get(name, ""))
+
+    # relative README links point at the repo root; the resources page is one folder down
     readme_html = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)', r'\1="../', md(readme))
-    fac = f"""<h1>Facilitator</h1>
-<p>What you need to run the session, in the order you need it. Students do not need this page.</p>
-<h2>Run the session</h2>
+    res = f"""<h1>Resources</h1>
+<p>Not part of the live sequence. The five steps are in the menu above.</p>
+<h2>After the session</h2>
 <div class="cards">
-<a class="card" href="../plan/"><b>Session plan</b><span>Minute by minute, and what to cut if you run late</span></a>
-<a class="card" href="../slides/"><b>1 · Slides with speaker notes</b><span>Press N to show what to say on each slide</span></a>
-<a class="card" href="../visual/"><b>1b · Visual diagrams</b><span>Click through the pipeline step by step, right after the slides</span></a>
-<a class="card" href="../video/"><b>2 · Video</b><span>5 minutes, at 14:30 before the simulator</span></a>
-<a class="card" href="../teach/"><b>3 · Teach the notebook</b><span>Cell by cell: what it does, what to say, the answer key</span></a>
-<a class="card" href="../notebooks/RAG_Workshop_Notebook.html"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
-<a class="card" href="../kahoot/"><b>4 · Kahoot file and answers</b><span>Import the spreadsheet into Kahoot</span></a>
-<a class="card" href="../faq/"><b>FAQ</b><span>Questions students ask, and fixes</span></a>
-</div>
-<h2>Go deeper (optional)</h2>
-<div class="cards">
-<a class="card" href="../deep/"><b>RAG in depth</b><span>One question through every step, computed live. Use it if students want more.</span></a>
-</div>
-<details class="more"><summary>Older material, not needed for the session</summary>
-<div class="cards">
+<a class="card" href="../lab/"><b>Practice Lab</b><span>Five stations: name the failure, compute Hit@3 and Recall@3, tune under a budget, hunt a hallucination, spot drift. Plus a warm-up quest and a cheat sheet.</span></a>
+<a class="card" href="../simulator/"><b>Simulator</b><span>The search engine in your browser. Change one setting and watch the results change.</span></a>
+<a class="card" href="../deep/"><b>RAG in depth</b><span>One question through all 8 steps, computed live</span></a>
 <a class="card" href="../explain/"><b>Chunking, embeddings, cosine</b><span>Explained with sliders</span></a>
-<a class="card" href="../guide/"><b>Workshop guide</b><span>When to use RAG, design trade-offs</span></a>
+<a class="card" href="../faq/"><b>FAQ</b><span>Questions students ask, and fixes</span></a>
 <a class="card" href="../notebooks/#extras"><b>Other notebooks</b><span>5-step demo, Python practice, Team and Production notebooks</span></a>
 </div>
-<h2>Resources, communities and sources</h2>
+<h2>For the facilitator</h2>
+<div class="cards">
+<a class="card" href="../plan/"><b>Session plan</b><span>Minute by minute, and what to cut if you run late</span></a>
+<a class="card" href="../slides/"><b>Slides with speaker notes</b><span>Press N to show what to say on each slide</span></a>
+<a class="card" href="../teach/"><b>Teach the notebook</b><span>Cell by cell: what it does, what to say, the answer key</span></a>
+<a class="card" href="../notebooks/RAG_Workshop_Notebook.html"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
+<a class="card" href="../kahoot/"><b>Kahoot file and answers</b><span>Import the spreadsheet into Kahoot</span></a>
+<a class="card" href="../guide/"><b>Workshop guide</b><span>When to use RAG, design trade-offs</span></a>
+</div>
+<details class="more"><summary>Communities, links and sources (the repository README)</summary>
 {readme_html}
 </details>"""
-    (SITE / "facilitator").mkdir()
-    (SITE / "facilitator" / "index.html").write_text(page("Facilitator", fac, 1, "facilitator/"), encoding="utf-8")
+    (SITE / "resources").mkdir()
+    (SITE / "resources" / "index.html").write_text(page("Resources", res, 1, "resources/"), encoding="utf-8")
+    redirect(SITE / "facilitator", "../resources/")  # old links keep working
 
     for name, src, title in (("teach", "TEACHING_GUIDE.md", "Teach the notebook"), ("kahoot", "kahoot/README.md", "Kahoot")):
         (SITE / name).mkdir(exist_ok=True)

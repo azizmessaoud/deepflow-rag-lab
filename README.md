@@ -19,19 +19,18 @@
 
 You need a laptop, a Google account and your phone. Nothing to install, no API key, no cost.
 
-**During the session, in this order:** 1 the [slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) ([PDF](https://azizmessaoud.github.io/deepflow-rag-lab/slides/RAG_from_zero_slides.pdf)) and the visual diagrams, 2 the video [RAG explained, in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/) (by KodeKloud), 3 the Workshop Notebook in Colab, 4 the Kahoot. All four are on the [Lab's Learn page](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#learn).
+**During the session, in this order** (the site's [Start page](https://azizmessaoud.github.io/deepflow-rag-lab/) has all five): 1 the slides, 2 the visual diagrams, 3 the video, 4 the Workshop Notebook in Colab, 5 the Kahoot.
 
 | Step | What you do | Open |
 |---|---|---|
-| 1 | Join with your name and team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) |
-| 2 | Follow the slides, then click through the visual diagrams | [Learn page](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#learn), cards 1 and 1b |
-| 3 | Watch the 5-minute video, then guess in the simulator | [Learn page](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#learn), card 2 |
-| 4 | Do Stations 1 and 2 with your team | [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/#lab) |
-| 5 | Build your chatbot in Python. Finished early? Break it on purpose: a two-part question, an outdated rule, a look-alike document, a question with no answer | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb) |
-| 6 | Play the Kahoot | PIN shown live |
-| 7 | Say one thing you learned and one thing still unclear | session chat |
+| 1 | Follow the story in the slides | [Slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) ([PDF](https://azizmessaoud.github.io/deepflow-rag-lab/slides/RAG_from_zero_slides.pdf)) |
+| 2 | Click through the visual diagrams with Aziz, then guess in the simulator | [Diagrams](https://azizmessaoud.github.io/deepflow-rag-lab/visual/), then the [simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/) |
+| 3 | Watch the 5-minute video | [RAG explained, in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/) (by KodeKloud) |
+| 4 | Build your chatbot in Python. Finished early? Break it on purpose: a two-part question, an outdated rule, a look-alike document, a question with no answer | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb) |
+| 5 | Play the Kahoot | PIN shown live |
+| 6 | Say one thing you learned and one thing still unclear | session chat |
 
-**Lost?** Ask in the session chat, or read the [FAQ](FAQ.md).
+**Lost?** Ask in the session chat, or read the [FAQ](FAQ.md). **After the session:** practise in the [Practice Lab](https://azizmessaoud.github.io/deepflow-rag-lab/lab/) (five stations) and see the [Resources](https://azizmessaoud.github.io/deepflow-rag-lab/resources/) page.
 
 ## Learn more after the session
 
@@ -61,7 +60,7 @@ Today's session follows the same path as the DeepLearning.AI RAG course (Zain Ha
 | Course module | What it adds | Where we met it today |
 |---|---|---|
 | 1. Introduction to RAG | The architecture and real uses | The slides and the 5-step notebook |
-| 2. Information retrieval | Keyword (BM25), semantic and hybrid search, and how to evaluate a retriever | Stations 1 and 2, the simulator |
+| 2. Information retrieval | Keyword (BM25), semantic and hybrid search, and how to evaluate a retriever | the simulator, Practice Lab Stations 1 and 2 |
 | 3. Retrieval in production | Vector databases, approximate nearest neighbours, chunking, query parsing, reranking | Notebook Part A |
 | 4. LLMs and text generation | Transformers, grounding the prompt, iterative workflows | Notebook Part B |
 | 5. Monitoring and evaluation | Metrics and tracing for a system in use | Stations 1 and 2, the AI-judge take-home |
@@ -166,7 +165,7 @@ Run it signed in to GitHub as `azizmessaoud`: the links already point at `azizme
 ```
 notebooks/            Team Notebook and Production Notebook (no outputs, no keys)
 groq_rag/             RAG on your laptop with Groq (Session 3's setup)
-docs/lab/             Practice Lab (Stations, simulator, visual)
+docs/lab/             Practice Lab, for after the session (five stations, warm-up quest, cheat sheet)
 docs/explain/         Chunking, embeddings and cosine similarity, explained
 docs/visual/          RAG, step by step (static page)
 docs/simulator/       RAG under the microscope (static page)

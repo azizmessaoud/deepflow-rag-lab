@@ -31,7 +31,7 @@ Open [RAG, step by step](docs/visual/index.html). Click through the two lanes, r
 3. **Walk the online lane:** question → same embedding model → retrieval → optional reranking → answer with citations or “not found.”
 4. **Pause before generation.** Ask students to predict what happens if the needed passage was not retrieved. The key lesson: a prompt cannot supply evidence that never reached it.
 5. **Use the recommender** to compare a small class project with a multilingual or production system. Treat its suggestions as starting points to test, not universal winners.
-6. **Move to the [Practice Lab](docs/lab/index.html).** Change one setting, predict the result, run it, and explain the evidence.
+6. **After the session, use the [Practice Lab](docs/lab/index.html).** Change one setting, predict the result, run it, and explain the evidence.
 
 The demo's 2D map is an illustration of a high-dimensional vector space. Similarity is useful for ranking candidates; it does not prove that a passage is correct or sufficient.
 
@@ -41,20 +41,20 @@ Use the deck to set the question, the visual diagrams right after it to show the
 
 **The one skill to leave with:** look at a bad answer and name it a **retrieval failure** (the needed fact never reached the model) or a **generation failure** (the fact was retrieved, but the model ignored or changed it), then point to the evidence. Every block below either builds toward that skill or can be cut.
 
-**Success:** the class averages at least 70% on the closing Kahoot. The Practice Lab (joined with a class code) and the notebook's last cell also send each student's scores to the teacher's results sheet.
+**Success:** the class averages at least 70% on the closing Kahoot. The notebook's last cell (and the Practice Lab, joined with a class code, after the session) also send each student's scores to the teacher's results sheet.
 
 | Time | Workshop step | Deck | Use | Learning point |
 |---|---|---:|---|---|
-| 0:00–0:05 | Welcome: join with the class code, pick a team | 1–2 | Practice Lab: Start | Everyone is in the lab before the first idea. |
-| 0:05–0:30 | 1 · Slides, then the visual diagrams | 3–18 | Deck, then the clickable diagram (Learn page, 1b) | Why AI guesses, chunks, embeddings, vector databases, hybrid search, reranking, chat with memory, what broke. |
-| 0:30–0:40 | 2 · Video (5 min), then the simulator | 19 | Video (Learn page, 2), then one simulator run | The same ideas again; guess before each reveal. |
-| 0:40–0:55 | Lab, step by step: Stations 1 and 2 | 20 | Practice Lab | Was the fact in the retrieved chunks? No: retrieval failure. Yes: generation failure. Then Hit@3 and Recall@3 by hand. |
+| 0:00–0:05 | Welcome, pick a team | 1–2 | The site's Start page | Everyone sees the five steps before the first idea. |
+| 0:05–0:30 | 1 · Slides | 3–18 | Deck | Why AI guesses, chunks, embeddings, vector databases, hybrid search, reranking, chat with memory, what broke. |
+| 0:30–0:50 | 2 · Visual diagrams, then the simulator | 19 | The clickable diagram, then two simulator runs | Students guess each step before you click; guess before each reveal. |
+| 0:50–0:55 | 3 · Video (5 min) | 20 | Video page | The same ideas again, on a whiteboard. |
 | 0:55–1:00 | Break, and start the notebook | 21 | Workshop Notebook, first two code cells | Installing happens during the break. |
-| 1:00–1:40 | 3 · Python: build your chatbot | 22 | Workshop Notebook in Colab (no key) | Part A: search. Part B: answers, conversational RAG with LangChain, diagnosis, a question with no answer. 8 checks with hints. |
-| 1:40–1:50 | 4 · Kahoot: 12 questions, podium | 23 | Kahoot (free plan) | The 70% check. |
-| 1:50–2:00 | Finishing block | 24 | Chat | One thing learned, one thing unsure. Teaser: the Secure RAG Capstone is next. |
+| 1:00–1:40 | 4 · Colab: build your chatbot | 22 | Workshop Notebook in Colab (no key) | Part A: search. Part B: answers, conversational RAG with LangChain, diagnosis, a question with no answer. 8 checks with hints. |
+| 1:40–1:50 | 5 · Kahoot: 12 questions, podium | 23 | Kahoot (free plan) | The 70% check. |
+| 1:50–2:00 | Finishing block | 24 | Chat | One thing learned, one thing unsure. Take-home: the Practice Lab stations. Teaser: the Secure RAG Capstone is next. |
 
-**If the session runs late,** cut in this order: (1) Station 2; (2) the notebook's Hit@3 measurement; (3) the notebook's YOUR TURN 5. Station 1 and the Kahoot are never cut. Stations 3 to 5 are homework.
+**If the session runs late,** cut in this order: (1) the simulator at the end of step 2; (2) the notebook's Hit@3 measurement; (3) the notebook's YOUR TURN 5. The diagrams and the Kahoot are never cut. The Practice Lab stations are homework.
 
 **Metric note:** **Hit@3** asks if at least one relevant chunk is in the top three. **Recall@3** is the relevant chunks retrieved divided by all relevant chunks in the corpus. Older decks call the first one “Recall@3 (Hit rate)”; use the names in this guide.
 
@@ -211,9 +211,9 @@ The debugging order is: **corpus and parsing → retrieval coverage → ranking/
 
 ## Current workshop path
 
-Session 4 is a **2-hour online workshop** for beginners. Everyone uses the [Practice Lab](docs/lab/index.html), joined with a class code said live, plus the Workshop Notebook in Colab and a closing Kahoot. Demonstrate the [visual pipeline](docs/visual/index.html), then work in the simulator and the Stations. That is the default path, and it needs no API key: retrieval experiments run without generation. The Team Notebook is optional depth for teams with a coder and a working key.
+Session 4 is a **2-hour online workshop** for beginners. Everyone follows the site's five steps (slides, visual diagrams, video, the Workshop Notebook in Colab, a closing Kahoot); the [Practice Lab](docs/lab/index.html) is for after the session. Demonstrate the [visual pipeline](docs/visual/index.html), then work in the simulator and the Stations. That is the default path, and it needs no API key: retrieval experiments run without generation. The Team Notebook is optional depth for teams with a coder and a working key.
 
-Before presenting, rehearse the current repo's slides and the Practice Lab together. Some supplied PDFs and planning documents describe an earlier Wednesday, 150-minute version; use the current 2-hour run of show for timing. Station 4 uses the student GPU rule (maximum 2 GPUs and 24 hours), contrasted with a master's rule of 72 hours. Keep the example and its source together when presenting.
+Before presenting, rehearse the current repo's slides and the visual diagrams together. Some supplied PDFs and planning documents describe an earlier Wednesday, 150-minute version; use the current 2-hour run of show for timing. Station 4 uses the student GPU rule (maximum 2 GPUs and 24 hours), contrasted with a master's rule of 72 hours. Keep the example and its source together when presenting.
 
 For extended answers, see [FAQ.md](FAQ.md), [RAG_FAQ.md](RAG_FAQ.md), and the private facilitator notes in the workspace.
 
