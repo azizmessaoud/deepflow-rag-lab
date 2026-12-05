@@ -106,9 +106,10 @@ Times are a guide for the 40-minute block: setup runs in the 14:55 break, then 2
 - **Say:** "Look for the fact in the 📄 text first. That one question tells you which half to fix."
 - **YOUR TURN 8:** `case_A = "generation"`, `case_B = "retrieval"`.
 
-### Score and close (cells 44–47)
+### Score, present and close (cells 44–48)
 
 - **Your score** prints how many of the 8 checks passed.
+- **Present what you found** gives each team three sentences to fill in: its best search score, what the model said to the colour question, and its step 8 diagnosis. Pick two teams at 15:35, two minutes each.
 - **Words to know for later** is a short glossary (Naive, Advanced, Corrective, Graph, Agentic RAG). Mention it and move on.
 - **Send results** only sends something if you paste a results-sheet URL into `COLLECT_URL` before the session. Otherwise it does nothing.
 
