@@ -88,7 +88,7 @@ Times are a guide for the 40-minute block: setup runs in the 14:55 break, then 2
 
 - **What it does:** asks "What is the official colour of the faculty?". No page says it. Search still returns 3 chunks, because the closest chunks are not necessarily relevant ones. The cell prints the model's answer and flags it if it did not say "I don't know".
 - **Say:** "The only correct answer here is 'I don't know'. A confident colour is a hallucination."
-- **Ask:** "Is that a retrieval failure or a generation failure?" Retrieval did its job, because nothing relevant exists. If the model invents a colour, generation broke the rule in the prompt.
+- **YOUR TURN 6:** any answer that says "I don't know" and names no colour. "I don't know, but it's blue" fails.
 - **YOUR TURN 6:** any answer that says "I don't know".
 
 **Step 7 · Conversational RAG (cells 34–39)**
