@@ -19,7 +19,7 @@
 
 You need a laptop, a Google account and your phone. Nothing to install, no API key, no cost.
 
-**Before the session:** watch the [3-minute video: RAG from zero](https://azizmessaoud.github.io/deepflow-rag-lab/video/). **During it:** follow the [slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) ([PDF](https://azizmessaoud.github.io/deepflow-rag-lab/slides/RAG_from_zero_slides.pdf)).
+**Before the session:** watch [RAG explained, in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/) (video by KodeKloud). Our own 4-minute deep dive is on the same page. **During it:** follow the [slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) ([PDF](https://azizmessaoud.github.io/deepflow-rag-lab/slides/RAG_from_zero_slides.pdf)).
 
 | Step | What you do | Open |
 |---|---|---|
@@ -37,7 +37,7 @@ You need a laptop, a Google account and your phone. Nothing to install, no API k
 
 | Resource | Good for |
 |---|---|
-| [Video: RAG explained, 4 min](https://azizmessaoud.github.io/deepflow-rag-lab/video/) and [slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) | Today's session, to review |
+| [Video: RAG explained, 5 min](https://azizmessaoud.github.io/deepflow-rag-lab/video/) and [slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) | Today's session, to review |
 | Lewis et al. (2020), [the paper that introduced RAG](https://arxiv.org/abs/2005.11401) ([visual summary](https://www.arxivisual.org/abs/2005.11401)) | Where RAG comes from |
 | Gao et al. (2023), [RAG survey](https://arxiv.org/abs/2312.10997) ([visual summary](https://www.arxivisual.org/abs/2312.10997)) | Naive, Advanced and Modular RAG |
 | [DeepLearning.AI RAG course lecture notes](https://community.deeplearning.ai/t/rag-lecture-notes/852809) | 5 modules, from search to production |
