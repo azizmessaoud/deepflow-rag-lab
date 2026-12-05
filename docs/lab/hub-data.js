@@ -107,7 +107,7 @@ videos: [
 
 resources: [
   ["RAG in depth, on the chalkboard", "../deep/", "One question through all 8 steps, computed live, and the 6 minutes of KodeKloud video worth watching."],
-  ["Video: RAG from zero (3 minutes)", "../video/", "Watch before the session: the whole pipeline, conversational RAG, and how to find what broke."],
+  ["Video: RAG explained (4 minutes)", "../video/", "Watch before the session: one question through all 8 steps, then a retrieval failure, a question with no answer, and calibration. The 3-minute short version is on the same page."],
   ["Session slides", "../slides/", "The 25 slides from the session, with a PDF download."],
   ["Lewis et al. (2020): the paper that introduced RAG", "https://www.arxivisual.org/abs/2005.11401", "Visual summary. Model memory plus a searchable document index."],
   ["Gao et al. (2023): RAG survey", "https://www.arxivisual.org/abs/2312.10997", "Visual summary. Naive, Advanced and Modular RAG."],
