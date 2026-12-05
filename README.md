@@ -19,7 +19,7 @@
 
 You need a laptop, a Google account and your phone. Nothing to install, no API key, no cost.
 
-**Before the session:** watch [RAG explained, in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/) (KodeKloud, used with permission). Our own 4-minute deep dive is on the same page. **During it:** follow the [slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) ([PDF](https://azizmessaoud.github.io/deepflow-rag-lab/slides/RAG_from_zero_slides.pdf)).
+**Before the session:** watch [RAG explained, in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/) (video by KodeKloud). Our own 4-minute deep dive is on the same page. **During it:** follow the [slides](https://azizmessaoud.github.io/deepflow-rag-lab/slides/) ([PDF](https://azizmessaoud.github.io/deepflow-rag-lab/slides/RAG_from_zero_slides.pdf)).
 
 | Step | What you do | Open |
 |---|---|---|

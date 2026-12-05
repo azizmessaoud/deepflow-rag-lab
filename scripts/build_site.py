@@ -141,7 +141,7 @@ def main():
     readme = site_links((ROOT / "README.md").read_text(encoding="utf-8"))
     readme = re.sub(r"^<p align=\"center\"><img src=\"assets/deepflow-logo.png\"[^\n]*\n", "", readme)
     cards = f"""<div class="cards">
-<a class="card" href="video/"><b>Video: RAG explained</b><span>5 minutes, by KodeKloud (used with permission), plus our own 4-minute deep dive. Watch it first</span></a>
+<a class="card" href="video/"><b>Video: RAG explained</b><span>5 minutes, by KodeKloud, plus our own 4-minute deep dive. Watch it first</span></a>
 <a class="card" href="slides/"><b>Slides</b><span>The 25 session slides, plus a PDF</span></a>
 <a class="card" href="lab/"><b>Practice Lab</b><span>During the session: join with the class code, plan, 5 Stations, simulator and visual</span></a>
 <a class="card" href="notebooks/"><b>Workshop Notebook</b><span>No key: build a chatbot that reads documents, 7 checks with hints</span></a>
