@@ -171,6 +171,8 @@ Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
 <p style="color:var(--muted)">Running the session? Everything for the facilitator is on the <a href="facilitator/">Facilitator</a> page.</p>"""
     (SITE / "index.html").write_text(page("Start", cards, 0, ""), encoding="utf-8")
 
+    # relative README links point at the repo root; the facilitator page is one folder down
+    readme_html = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)', r'\1="../', md(readme))
     fac = f"""<h1>Facilitator</h1>
 <p>What you need to run the session, in the order you need it. Students do not need this page.</p>
 <h2>Run the session</h2>
@@ -194,7 +196,7 @@ Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
 <a class="card" href="../notebooks/#extras"><b>Other notebooks</b><span>5-step demo, Python practice, Team and Production notebooks</span></a>
 </div>
 <h2>Resources, communities and sources</h2>
-{re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)', r'\1="../', md(readme))}
+{readme_html}
 </details>"""
     (SITE / "facilitator").mkdir()
     (SITE / "facilitator" / "index.html").write_text(page("Facilitator", fac, 1, "facilitator/"), encoding="utf-8")
