@@ -35,7 +35,7 @@ run: [
   },
   { id: "python", t: "15:00", m: 40, page: "kit", open: [1, 2, 3, 4, 5], slides: [21],
     title: "Python: build your chatbot in Colab",
-    you: "Part A (25 min): chunks, embeddings, vector database, hybrid search, reranking. Part B (15 min): answers, a chat with memory in LangChain, and finding what broke. 7 YOUR TURN checks with hints. Last cell: send your results with the class code. Finished early? Break it on purpose: try a two-part question, an outdated rule, a look-alike document or a question the documents can't answer, and post retrieval or generation failure with the evidence. Colab stuck? Stay in the Lab and the simulator.",
+    you: "Part A (22 min): chunks, embeddings, vector database, hybrid search, reranking, Hit@3 and Recall@3. Part B (15 min): answers, a question with no answer, a chat with memory in LangChain, and finding what broke. 8 YOUR TURN checks with hints. Last cell: send your results with the class code. Finished early? Break it on purpose: try a two-part question, an outdated rule, a look-alike document or a question the documents can't answer, and post retrieval or generation failure with the evidence. Colab stuck? Stay in the Lab and the simulator.",
   },
   { id: "kahoot", t: "15:40", m: 10, page: "start", open: [1, 2, 3, 4, 5], slides: [22],
     title: "Kahoot: 12 questions, podium",
