@@ -52,6 +52,7 @@ Times are a guide for the 40-minute block: setup runs in the 14:55 break, then 2
 
 - **What it does:** turns three sentences into 384 numbers each. A: borrow a book. B: taking items home from the library. C: the bus timetable.
 - **Say:** "An embedding is meaning written as numbers. Same meaning, close numbers, even with no shared word."
+- **Show:** the [Embedding Projector](https://projector.tensorflow.org/) (linked in the step 2 text). Search "exam" and point at its nearest neighbours.
 - **YOUR TURN 2:** answer `"B"`. The cell prints the two similarity scores, and A and B should come out higher.
 
 **Step 3 · Vector database (cells 11–14)**
