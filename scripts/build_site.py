@@ -58,7 +58,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 iframe.nb{width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;background:#fff}
 """
 
-NAV = [("", "Start"), ("video/", "1 Watch"), ("slides/", "2 Learn"), ("lab/", "3 Practice"), ("notebooks/", "4 Build"),
+NAV = [("", "Start"), ("slides/", "1 Learn"), ("video/", "2 Watch"), ("lab/", "3 Practice"), ("notebooks/", "4 Build"),
        ("kahoot/", "5 Quiz"), ("facilitator/", "Facilitator")]
 
 
@@ -161,13 +161,13 @@ def main():
 <p style="font-size:18px">RAG lets a chatbot read your documents before it answers, like an open-book exam.
 Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
 <div class="cards">
-<a class="card" href="video/"><i>Before 14:00</i><b>1. Watch</b><span>RAG explained in 5 minutes</span></a>
-<a class="card" href="slides/"><i>14:05</i><b>2. Learn</b><span>The slides, then the <u>simulator</u> at 14:30</span></a>
+<a class="card" href="slides/"><i>14:05</i><b>1. Learn</b><span>The slides, with a picture for each idea</span></a>
+<a class="card" href="video/"><i>14:30</i><b>2. Watch</b><span>RAG explained in 5 minutes, then the <u>simulator</u></span></a>
 <a class="card" href="lab/"><i>14:40</i><b>3. Practice</b><span>Lab Stations 1 and 2, in teams</span></a>
 <a class="card" href="{COLAB}RAG_Workshop_Notebook.ipynb"><i>15:00</i><b>4. Build</b><span>Your own RAG chatbot in Colab. No key, no cost</span></a>
 <a class="card" href="kahoot/"><i>15:40</i><b>5. Quiz</b><span>Kahoot, 12 questions</span></a>
 </div>
-<p>The simulator for step 2: <a href="simulator/">guess what search finds, then reveal it</a>.</p>
+<p>The simulator for step 2: <a href="simulator/">guess what search finds, then reveal it</a>. The <a href="lab/#learn">Lab’s Learn page</a> has steps 1 to 4 in one place.</p>
 <p style="color:var(--muted)">Running the session? Everything for the facilitator is on the <a href="facilitator/">Facilitator</a> page.</p>"""
     (SITE / "index.html").write_text(page("Start", cards, 0, ""), encoding="utf-8")
 
@@ -178,10 +178,11 @@ Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
 <h2>Run the session</h2>
 <div class="cards">
 <a class="card" href="../plan/"><b>Session plan</b><span>Minute by minute, and what to cut if you run late</span></a>
-<a class="card" href="../slides/"><b>Slides with speaker notes</b><span>Press N to show what to say on each slide</span></a>
-<a class="card" href="../teach/"><b>Teach the notebook</b><span>Cell by cell: what it does, what to say, the answer key</span></a>
+<a class="card" href="../slides/"><b>1 · Slides with speaker notes</b><span>Press N to show what to say on each slide</span></a>
+<a class="card" href="../video/"><b>2 · Video</b><span>5 minutes, at 14:30 before the simulator</span></a>
+<a class="card" href="../teach/"><b>3 · Teach the notebook</b><span>Cell by cell: what it does, what to say, the answer key</span></a>
 <a class="card" href="../notebooks/RAG_Workshop_Notebook.html"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
-<a class="card" href="../kahoot/"><b>Kahoot file and answers</b><span>Import the spreadsheet into Kahoot</span></a>
+<a class="card" href="../kahoot/"><b>4 · Kahoot file and answers</b><span>Import the spreadsheet into Kahoot</span></a>
 <a class="card" href="../faq/"><b>FAQ</b><span>Questions students ask, and fixes</span></a>
 </div>
 <h2>Go deeper (optional)</h2>
