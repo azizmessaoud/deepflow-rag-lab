@@ -179,7 +179,7 @@ Saturday 5 December, 14:00–16:00. Follow the five steps in order.</p>
 <div class="cards">
 <a class="card" href="../plan/"><b>Session plan</b><span>Minute by minute, and what to cut if you run late</span></a>
 <a class="card" href="../slides/"><b>1 · Slides with speaker notes</b><span>Press N to show what to say on each slide</span></a>
-<a class="card" href="../lab/visual/index.html"><b>1b · Visual diagrams</b><span>Click through the pipeline step by step, right after the slides</span></a>
+<a class="card" href="../visual/"><b>1b · Visual diagrams</b><span>Click through the pipeline step by step, right after the slides</span></a>
 <a class="card" href="../video/"><b>2 · Video</b><span>5 minutes, at 14:30 before the simulator</span></a>
 <a class="card" href="../teach/"><b>3 · Teach the notebook</b><span>Cell by cell: what it does, what to say, the answer key</span></a>
 <a class="card" href="../notebooks/RAG_Workshop_Notebook.html"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
