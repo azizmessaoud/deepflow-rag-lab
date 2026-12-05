@@ -27,8 +27,8 @@ For the person leading the session. Students follow the same timeline on the [Pr
 | 14:30–14:40 | 10 | Visual pipeline and simulator | Ask learners to guess what retrieval will return, then reveal it |
 | 14:40–14:55 | 15 | Lab Stations 1 and 2 | Diagnose a failure first (Station 1), then the retrieval metrics (Station 2): score retrieval before the answer |
 | 14:55–15:00 | 5 | Break and notebook setup | Teams run the first cells. If setup stalls, they stay in the Lab |
-| 15:00–15:40 | 40 | Workshop Notebook | Build and inspect the RAG flow together; it needs no key. Teams that finish early take a trap from the bank below or move on to the Team Notebook |
-| 15:40–15:50 | 10 | Kahoot | Check understanding against the 70% target |
+| 15:00–15:40 | 40 | Workshop Notebook ([teach it cell by cell](https://azizmessaoud.github.io/deepflow-rag-lab/teach/)) | Build and inspect the RAG flow together; it needs no key. Teams that finish early take a trap from the bank below or move on to the Team Notebook |
+| 15:40–15:50 | 10 | [Kahoot](https://azizmessaoud.github.io/deepflow-rag-lab/kahoot/) (12 questions, import the spreadsheet) | Check understanding against the 70% target |
 | 15:50–16:00 | 10 | Reflection and close | One thing learned and one question that remains. Take-home: the AI judge |
 
 **Video and visual options.** The [RAG in depth](https://azizmessaoud.github.io/deepflow-rag-lab/deep/) page has a watch guide with three trimmed clips of KodeKloud's *RAG Explained For Beginners*, each with a question for the chat. Clip 1 (3.5 min, the three steps on a whiteboard) can replace three slides in the 14:05 block. In the 14:30 block, step through the chalkboard on the same page with the retake question: it shows the real chunks, scores and the Hit@3 verdict.

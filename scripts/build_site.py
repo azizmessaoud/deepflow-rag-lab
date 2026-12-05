@@ -49,13 +49,17 @@ blockquote{border-left:4px solid var(--orange);margin:16px 0;padding:6px 16px;ba
 .card:hover{border-color:var(--orange)}
 .card b{color:var(--orange);font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px}
 .card span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.card i{display:table;font-style:normal;font-size:12px;font-weight:600;color:var(--bg,#0B183B);background:var(--orange);border-radius:6px;padding:1px 7px;margin-bottom:6px}
+.colab{display:inline-block;background:var(--orange);color:#0B183B;font-weight:700;border-radius:8px;padding:8px 14px;text-decoration:none;margin:6px 8px 6px 0}
+.colab.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+details.more{margin:24px 0;border:1px solid var(--line);border-radius:12px;padding:10px 16px}details.more summary{cursor:pointer;font-weight:600}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:16px 0}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0}
 iframe.nb{width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;background:#fff}
 """
 
-NAV = [("", "Home"), ("video/", "Video"), ("slides/", "Slides"), ("guide/", "Workshop guide"), ("plan/", "Session plan"), ("lab/", "Practice Lab"), ("explain/", "Explained"), ("visual/", "RAG step by step"), ("deep/", "RAG in depth"), ("simulator/", "Simulator"),
-       ("notebooks/", "Notebooks"), ("faq/", "FAQ")]
+NAV = [("", "Home"), ("plan/", "Session plan"), ("video/", "Video"), ("slides/", "Slides"), ("lab/", "Practice Lab"),
+       ("notebooks/", "Notebook"), ("teach/", "Teach it"), ("kahoot/", "Kahoot"), ("faq/", "FAQ")]
 
 
 def page(title, body, depth, active):
@@ -77,6 +81,7 @@ def md(text):
 
 
 REPO = "https://github.com/azizmessaoud/deepflow-rag-lab"
+COLAB = "https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/"
 
 
 def site_links(text, depth=0):
@@ -111,17 +116,26 @@ def build_notebooks():
         title = next(("".join(c["source"]).splitlines()[0].lstrip("# ") for c in cells if c["cell_type"] == "markdown"), nb.stem)
         rows.append((nb, title, ran))
     link = (lambda nb: f"{nb.stem}.html") if exporter else (lambda nb: nb.name)
+    MAIN = "RAG_Workshop_Notebook"
+    def buttons(nb):
+        return (f'<a class="colab" href="{COLAB}{nb.name}">Open in Colab</a>'
+                f'<a class="colab ghost" href="{link(nb)}">Read it with outputs</a>'
+                f'<a class="colab ghost" href="{nb.name}" download>Download .ipynb</a>')
+    main = next((r for r in rows if r[0].stem == MAIN), None)
+    lead = (f'<div class="card"><b>The one notebook for the session: {html.escape(main[1])}</b>'
+            f'<span>15:00–15:40. No API key, no cost. Builds search, measures Hit@3 and Recall@3, tests a question with no answer, '
+            f'and diagnoses retrieval vs generation failures. 8 checks with hints. '
+            f'<a href="../teach/">Teach it cell by cell</a>.</span><p>{buttons(main[0])}</p></div>') if main else ""
     items = "".join(
-        f'<a class="card" href="{link(nb)}"><b>{html.escape(title)}</b>'
-        f'<span>{"With outputs from the latest automatic run" if ran else "Without outputs (not executed in this build)"} · '
-        f'download <u>{nb.name}</u> below</span></a>' for nb, title, ran in rows)
-    downloads = "".join(f'<li><a href="{nb.name}" download>{nb.name}</a></li>' for nb, _, _ in rows)
-    body = f"""<h1>Notebooks</h1>
+        f'<div class="card"><b>{html.escape(title)}</b><span>{"With outputs from the latest automatic run" if ran else "Without outputs (not executed in this build)"}</span>'
+        f'<p>{buttons(nb)}</p></div>' for nb, title, ran in rows if nb.stem != MAIN)
+    body = f"""<h1>Notebook</h1>
+{lead}
+<h2>Extras: other notebooks, optional</h2>
 <p>Each notebook runs top to bottom on a CPU machine every time the repository changes, so you can read real outputs here before opening it yourself.
 Cells that call Gemini need the repository's <code>GEMINI_API_KEY</code> secret; without it they show an error and every retrieval and metric cell still runs.</p>
 <div class="cards">{items}</div>
-<h2>Download or open in Colab</h2><ul>{downloads}</ul>
-<p>Open in Colab from the <a href="../">home page</a> badges, then File → Save a copy in Drive.</p>"""
+<p>In Colab: File → Save a copy in Drive before you start.</p>"""
     groq = EXECUTED / "groq_eval.txt"
     if groq.exists():
         body += ("<h2>groq_rag/evaluate.py, latest automatic run</h2>"
@@ -140,20 +154,47 @@ def main():
 
     readme = site_links((ROOT / "README.md").read_text(encoding="utf-8"))
     readme = re.sub(r"^<p align=\"center\"><img src=\"assets/deepflow-logo.png\"[^\n]*\n", "", readme)
-    cards = f"""<div class="cards">
-<a class="card" href="video/"><b>Video: RAG explained</b><span>5 minutes, by KodeKloud, plus our own 4-minute deep dive. Watch it first</span></a>
-<a class="card" href="slides/"><b>Slides</b><span>The 25 session slides, plus a PDF</span></a>
-<a class="card" href="lab/"><b>Practice Lab</b><span>During the session: join with the class code, plan, 5 Stations, simulator and visual</span></a>
-<a class="card" href="notebooks/"><b>Workshop Notebook</b><span>No key: build a chatbot that reads documents, 7 checks with hints</span></a>
-<a class="card" href="guide/"><b>Workshop guide</b><span>What RAG is, when to use it, design trade-offs and troubleshooting</span></a>
-<a class="card" href="explain/"><b>Chunking, embeddings, cosine</b><span>Explained with sliders, plus the 8 RAG architectures</span></a>
-<a class="card" href="deep/"><b>RAG in depth, on the chalkboard</b><span>One question all the way through, computed live, plus the 6 minutes of video worth showing</span></a>
-<a class="card" href="visual/"><b>RAG, step by step</b><span>The pipeline in 14 steps + a stack picked for your project</span></a>
-<a class="card" href="simulator/"><b>Simulator</b><span>Change chunk size and search method, watch retrieval</span></a>
-<a class="card" href="notebooks/"><b>Notebooks</b><span>Read the outputs, then open them in Colab</span></a>
-<a class="card" href="faq/"><b>FAQ</b><span>RAG questions, short and deep answers, troubleshooting</span></a>
-</div>"""
-    (SITE / "index.html").write_text(page("Home", cards + md(readme), 0, ""), encoding="utf-8")
+    cards = f"""<h1>RAG &amp; Evaluation · Saturday 5 December, 14:00–16:00</h1>
+<p>Everything used in the session, in the order it is used. The rest is under <a href="#extras">Extras</a>.</p>
+<h2>Today, in order</h2>
+<div class="cards">
+<a class="card" href="video/"><i>Before</i><b>1. Video: RAG explained</b><span>5 minutes. Students watch it before 14:00</span></a>
+<a class="card" href="lab/"><i>14:00</i><b>2. Practice Lab: join</b><span>Class code, name, team</span></a>
+<a class="card" href="slides/"><i>14:05</i><b>3. Slides: RAG from zero</b><span>25 slides, with a PDF</span></a>
+<a class="card" href="simulator/"><i>14:30</i><b>4. Simulator</b><span>Guess what retrieval returns, then reveal it</span></a>
+<a class="card" href="lab/"><i>14:40</i><b>5. Lab Stations 1 and 2</b><span>Diagnose a failure, then score retrieval</span></a>
+<a class="card" href="{COLAB}RAG_Workshop_Notebook.ipynb"><i>15:00</i><b>6. Workshop Notebook in Colab</b><span>The one notebook. No key. 8 checks with hints</span></a>
+<a class="card" href="kahoot/"><i>15:40</i><b>7. Kahoot</b><span>12 questions, target 70%</span></a>
+</div>
+<h2>For the facilitator</h2>
+<div class="cards">
+<a class="card" href="plan/"><b>Session plan</b><span>Run of show minute by minute, and what to cut if late</span></a>
+<a class="card" href="teach/"><b>Teach the notebook</b><span>Cell by cell: what it does, what to say, answer key, fixes</span></a>
+<a class="card" href="notebooks/RAG_Workshop_Notebook.html"><b>Notebook with outputs</b><span>Read every result before you run it live</span></a>
+</div>
+<details class="more" id="extras"><summary>Extras: optional, or for after the session</summary>
+<div class="cards">
+<a class="card" href="deep/"><b>RAG in depth, on the chalkboard</b><span>One question through all 8 steps, computed live</span></a>
+<a class="card" href="visual/"><b>RAG, step by step</b><span>The pipeline in 14 steps</span></a>
+<a class="card" href="explain/"><b>Chunking, embeddings, cosine</b><span>Explained with sliders</span></a>
+<a class="card" href="guide/"><b>Workshop guide</b><span>When to use RAG, design trade-offs</span></a>
+<a class="card" href="notebooks/"><b>Other notebooks</b><span>5-step demo, Python practice, Team and Production notebooks</span></a>
+<a class="card" href="faq/"><b>FAQ</b><span>Short and deep answers, troubleshooting</span></a>
+</div>
+<h2>Resources, communities and sources</h2>
+{md(readme)}
+</details>"""
+    (SITE / "index.html").write_text(page("Home", cards, 0, ""), encoding="utf-8")
+
+    for name, src, title in (("teach", "TEACHING_GUIDE.md", "Teach the notebook"), ("kahoot", "kahoot/README.md", "Kahoot")):
+        (SITE / name).mkdir(exist_ok=True)
+        text = site_links((ROOT / src).read_text(encoding="utf-8"), 1)
+        if name == "kahoot":
+            shutil.copy(ROOT / "kahoot" / "rag_session4_kahoot.xlsx", SITE / "kahoot" / "rag_session4_kahoot.xlsx")
+            text = text.replace("Import `rag_session4_kahoot.xlsx`", "Download [rag_session4_kahoot.xlsx](rag_session4_kahoot.xlsx), then import it")
+        else:
+            text = text.replace("Import `kahoot/rag_session4_kahoot.xlsx` from the repository", "Download the [Kahoot spreadsheet](../kahoot/rag_session4_kahoot.xlsx) and import it")
+        (SITE / name / "index.html").write_text(page(title, md(text), 1, name + "/"), encoding="utf-8")
 
     guide = (ROOT / "RAG_WORKSHOP_GUIDE.md").read_text(encoding="utf-8")
     guide = site_links(guide, 1)
