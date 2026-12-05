@@ -250,19 +250,29 @@ details.card[open] summary{margin-bottom:10px}
 <div class="page" data-page="learn" hidden>
  <section>
   <div class="wrap">
-   <div class="sec-head"><span class="num">START HERE</span><h2>RAG, step by step</h2></div>
-   <p class="sub">The whole pipeline in 14 steps, with the default that works and what breaks at each one. Then pick your situation and get a free stack.</p>
-   <div class="iframe-wrap"><iframe src="visual/index.html" title="RAG step by step" loading="lazy" style="height:88vh"></iframe></div>
-   <p class="xs muted" style="margin-top:8px"><a href="visual/index.html" target="_blank" rel="noopener">Open it in its own tab</a> · arrow keys step through it</p>
-   <div class="card" style="margin-top:16px;border-color:var(--orange)"><h3>Explained: chunking, embeddings and cosine similarity</h3>
-    <p class="sm muted" style="margin:6px 0 10px">How a chunk becomes a vector and how the search picks the top 3, with sliders you can move: chunk size and overlap, a toy embedding you can read, the angle behind cosine similarity, a worked formula, and the 8 RAG architectures.</p>
-    <a href="../explain/index.html" target="_blank" rel="noopener"><button class="sm">Open the explainer</button></a></div>
+   <div class="sec-head"><span class="num">LEARN · IN THIS ORDER</span><h2>Slides, video, notebook, Kahoot</h2></div>
+   <p class="sub">Everything you need today, in the order we use it. Follow the numbers.</p>
+   <div class="card" style="border-color:var(--orange)"><h3>1 · Slides with pictures · 14:05</h3>
+    <p class="sm muted" style="margin:6px 0 10px">RAG from zero, one idea per slide, following one question: “When is the retake session?” Click the slide or use the arrow keys.</p>
+    <div class="iframe-wrap"><iframe src="../slides/index.html" title="Slides: RAG from zero" style="height:62vh"></iframe></div>
+    <p class="xs muted" style="margin-top:8px"><a href="../slides/" target="_blank" rel="noopener">Open the slides in their own tab</a> · <a href="../slides/RAG_from_zero_slides.pdf" download>Download the PDF</a></p></div>
+   <div class="card" style="margin-top:16px"><h3>2 · Video: RAG explained in 5 minutes · 14:30</h3>
+    <p class="sm muted" style="margin:6px 0 10px">The same ideas again, drawn on a whiteboard. Watch it after the slides, or again at home.</p>
+    <video controls preload="metadata" playsinline poster="../video/poster_5min.jpg" style="width:100%;border-radius:12px;background:#000">
+     <source src="../video/rag_explained_5min.webm" type="video/webm"><source src="../video/rag_explained_5min.mp4" type="video/mp4"></video>
+    <p class="xs muted" style="margin-top:8px"><a href="../video/" target="_blank" rel="noopener">Open the video page</a> (chapters and notes)</p></div>
+   <div class="card" style="margin-top:16px"><h3>3 · Build it in Colab · 15:00</h3>
+    <p class="sm muted" style="margin:6px 0 10px">Your own RAG chatbot in Python. No key, no cost. First: File, then Save a copy in Drive. 8 checks with hints.</p>
+    <a href="https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_Workshop_Notebook.ipynb" target="_blank" rel="noopener"><button class="sm">Open the notebook in Colab</button></a></div>
+   <div class="card" style="margin-top:16px"><h3>4 · Kahoot · 15:40</h3>
+    <p class="sm muted" style="margin:6px 0 10px">12 questions on your phone. Join with the PIN on the screen. Read twice, answer once.</p></div>
+   <p class="xs muted" style="margin-top:14px">More, if you want it: <a href="visual/index.html" target="_blank" rel="noopener">RAG step by step</a> · <a href="../explain/index.html" target="_blank" rel="noopener">chunking, embeddings and cosine with sliders</a> · <a href="../deep/" target="_blank" rel="noopener">RAG in depth</a></p>
   </div>
  </section>
  <section>
   <div class="wrap">
    <div class="sec-head"><span class="num">SEE IT LIVE</span><h2>RAG under the microscope</h2></div>
-   <p class="sub">The real retrieval engine, running in your browser over 14 faculty documents. Change the chunk size, watch the map, see what comes back. Used live at 0:30, right after the visual diagram.</p>
+   <p class="sub">The real retrieval engine, running in your browser over 14 faculty documents. Change the chunk size, watch the map, see what comes back. Used live at 14:30, right after the video.</p>
    <div class="iframe-wrap"><iframe src="sim/index.html" title="RAG simulator" loading="lazy"></iframe></div>
    <p class="xs muted" style="margin-top:8px"><a href="sim/index.html" target="_blank" rel="noopener">Open the simulator in its own tab</a></p>
   </div>

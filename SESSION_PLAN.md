@@ -24,7 +24,7 @@ For the person leading the session. Students follow the same timeline on the [Pr
 |---|---|---|---|
 | 14:00–14:05 | 5 | Welcome, join the Lab, form teams | Get everyone into the shared activity before the lesson starts |
 | 14:05–14:30 | 25 | Slides: RAG from zero | Explain the core ideas; pause for quick predictions and questions in chat. Optional: run the [5-step notebook](https://colab.research.google.com/github/azizmessaoud/deepflow-rag-lab/blob/main/notebooks/RAG_From_Scratch.ipynb) for 3 minutes so they see the whole loop work, and ask them to bet on its "I don't know" question |
-| 14:30–14:40 | 10 | Visual pipeline and simulator | Ask learners to guess what retrieval will return, then reveal it |
+| 14:30–14:40 | 10 | Video (5 min), then the simulator | Play [RAG explained in 5 minutes](https://azizmessaoud.github.io/deepflow-rag-lab/video/), then ask learners to guess what retrieval will return and reveal it |
 | 14:40–14:55 | 15 | Lab Stations 1 and 2 | Diagnose a failure first (Station 1), then the retrieval metrics (Station 2): score retrieval before the answer |
 | 14:55–15:00 | 5 | Break and notebook setup | Teams run the first cells. If setup stalls, they stay in the Lab |
 | 15:00–15:40 | 40 | Workshop Notebook ([teach it cell by cell](https://azizmessaoud.github.io/deepflow-rag-lab/teach/)) | Build and inspect the RAG flow together; it needs no key. Teams that finish early take a trap from the bank below or move on to the Team Notebook |
