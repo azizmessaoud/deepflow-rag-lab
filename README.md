@@ -2,7 +2,18 @@
 
 # DeepFlow RAG Workshop · GenAI Session 4
 
-**RAG & Evaluation: build, test and break a RAG assistant.** Saturday 5 December 2026, online. Led by Aziz Messaoud, DeepFlow AI club x Pie & AI. Follows Session 3, [Understanding LLMs](https://github.com/Hamzazighni25/groq_llm_demo) by Hamza Zighni.
+**An interactive course that teaches students how to build a RAG assistant, test it, and find out why it fails.**
+
+[Open the course site](https://azizmessaoud.github.io/deepflow-rag-lab/) · [Read the notebooks with results](https://azizmessaoud.github.io/deepflow-rag-lab/notebooks/) · [Try the simulator](https://azizmessaoud.github.io/deepflow-rag-lab/simulator/)
+
+Prepared by [Aziz Messaoud](https://github.com/azizmessaoud) for the DeepFlow AI club x Pie & AI workshop of 5 December 2026. It follows Session 3, [Understanding LLMs](https://github.com/Hamzazighni25/groq_llm_demo) by Hamza Zighni.
+
+| Part | What it does |
+|---|---|
+| Notebooks | Build a chatbot over faculty rules, then score retrieval and answers separately |
+| Simulator | Change chunk size or search type and see the result change |
+| Practice Lab | Five stations on retrieval, evaluation and failure |
+| Automation | GitHub Actions runs the session notebooks and publishes the site on each push to `main` |
 
 ## New here? Start with this
 
